@@ -9,7 +9,7 @@ const errors = [];
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 const assert = (cond, msg) => { if (!cond) throw new Error(msg); console.log('PASS ' + msg); };
 try {
-  for (const width of [375, 768, 1440]) {
+  for (const width of [320, 375, 768, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
     page.on('pageerror', e => errors.push(width + ': ' + e.message));
     for (const item of [
