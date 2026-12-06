@@ -83,6 +83,8 @@ check(file('src/services.ts').includes('https://www.fiverr.com/dylsonator') && f
 check(file('src/components/CurrentProjects.tsx').includes('/games/projects/the-last-service'), 'Latest work points to migrated case study');
 const currentWorkCss = file('src/components/CurrentProjects.css');
 check(currentWorkCss.includes('padding-top: 30px;') && currentWorkCss.includes('min-height: 350px;'), 'Latest work cards no longer reserve an oversized empty header area');
+check(currentWorkCss.includes('width: min(1200px, calc(100% - 72px))') && currentWorkCss.includes('margin-inline: auto;'), 'Latest work section matches centered 1200px site width');
+check(currentWorkCss.includes('width: min(1200px, calc(100% - 36px))'), 'Latest work retains normal mobile side margins');
 check(currentWorkCss.includes('flex-wrap: wrap;') && currentWorkCss.includes('justify-content: space-between;'), 'Latest work action links wrap neatly across responsive widths');
 check(currentWorkCss.includes('.df-current-work__card-content > .df-current-work__card-foot'), 'Single-action card retains aligned footer styling');
 
