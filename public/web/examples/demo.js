@@ -61,12 +61,11 @@ for (const form of all('form')) form.addEventListener('submit', event => {
   const choices = [...form.querySelectorAll('select')].map(s=>s.value);
   form.querySelector('output').textContent = form.dataset.result + ' · ' + choices.join(' / ') + '. ' + (nextSteps[choices[0]] || '') + ' Simulation only.';
 });
-for (const button of all('[data-treatment]')) button.onclick = () => {
-  const select = document.querySelector('form select');
-  select.value = button.dataset.treatment;
-  select.dispatchEvent(new Event('change', {bubbles:true}));
-  select.focus();
-};
+const treatment = new URLSearchParams(location.search).get('treatment');
+const appointment = document.querySelector('.salon form select');
+if (appointment && ['cut','colour'].includes(treatment)) {
+  appointment.value = treatment === 'cut' ? 'Cut & finish · £48' : 'Colour consultation · £20';
+}
 for (const form of all('form')) form.addEventListener('change', () => {
   form.querySelector('output').textContent = '';
 });

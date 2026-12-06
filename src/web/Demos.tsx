@@ -12,7 +12,7 @@ const concepts = [
 export function WebDemos() {
   const [preview, setPreview] = useState('');
   const [width, setWidth] = useState(1024);
-  return <main className="web-container web-demo-page"><header><h1>Explore working website concepts.</h1><p>Six fictional businesses, each designed around a different customer task. Every booking and quote is a local simulation.</p></header><div className="web-demo-grid">{concepts.map(([slug,sector,title,summary,service])=><article key={slug} id={slug}>
+  return <main className="web-container web-demo-page"><header><h1>Explore working website concepts.</h1><p>Explore six multi-page concept sites, from browsing a café menu to planning a roof repair. Every booking and quote is a local simulation.</p></header><div className="web-demo-grid">{concepts.map(([slug,sector,title,summary,service])=><article key={slug} id={slug}>
     <a href={'/web/examples/'+slug+'/'} aria-label={'Explore '+title}><img src={'/web/examples/media/'+slug+'-preview.webp'} alt={title+' demonstration homepage'} width={720} height={450} loading="lazy"/></a>
     <small>{sector}</small><h2>{title}</h2><p>{summary}</p><div className="web-actions"><a href={'/web/examples/'+slug+'/'}>View demonstration</a><Link to={'/web/contact?service='+service}>Request a similar website</Link></div>
     <button type="button" aria-expanded={preview===slug} onClick={()=>setPreview(preview===slug?'':slug)}>{preview===slug?'Close preview':'Preview at different widths'}</button>

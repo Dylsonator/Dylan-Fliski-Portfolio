@@ -44,19 +44,30 @@ with sync_playwright() as w:
  test('Package preselection, blank field, valid draft and copy fallback',service)
  def interact(slug):
   goto('/web/examples/'+slug+'/')
+  nav=p.get_by_role('navigation',name='Primary navigation')
+  links=nav.locator('a').evaluate_all("links=>links.map(a=>a.href)")
+  for url in links[1:]:
+   p.goto(url);assert p.locator('.mast [aria-current=page]').get_attribute('href') in p.url
+   assert p.locator('h1').count()==1
+  goto('/web/examples/'+slug+'/')
   if slug=='trades':
-   assert p.get_by_role('link',name='Our services').is_visible();p.get_by_role('link',name='Plan your roof work').click();assert p.url.endswith('#enquire')
+   p.get_by_role('link',name='Plan your roof work').click();assert p.url.endswith('/project-brief/')
+  if slug in ['retail','hospitality','photography','studio','consultancy']:
+   label={'retail':'Shop the collection','hospitality':'The menu','photography':'Collections','studio':'Treatments','consultancy':'Our approach'}[slug]
+   nav.get_by_role('link',name=label,exact=True).click()
   if slug in ['retail','hospitality','photography']:
    p.locator('[data-filter]').last.click();assert p.locator('[data-category]:visible').count()==1
   if slug=='retail':
    p.locator('[data-filter]').first.click();p.locator('input[type=search]').fill('linen');assert p.locator('[data-category]:visible').count()==1;p.locator('[data-category]:visible summary').click()
    save=p.locator('.save-piece:visible');save.click();assert 'Sage linen' in p.locator('.shortlist p').inner_text();save.click();assert 'Sage linen' not in p.locator('.shortlist p').inner_text()
   if slug=='studio':
-   p.locator('[data-treatment]').last.click();assert p.locator('form select').first.input_value()=='Colour consultation · £20'
+   p.get_by_role('link',name='Select · £20').click();assert p.locator('form select').first.input_value()=='Colour consultation · £20'
   if slug=='photography':
    p.locator('[data-photo]:visible').click();assert p.locator('dialog').is_visible();p.keyboard.press('Escape');assert not p.locator('dialog').is_visible()
    p.locator('[data-filter]').first.click();p.locator('[data-photo]').first.click();p.keyboard.press('ArrowRight');assert p.locator('dialog p').inner_text()=='Wind at the edge';p.keyboard.press('Escape')
   if slug=='consultancy':p.locator('summary').first.click();assert p.locator('details[open]').count()==1
+  if slug in ['hospitality','photography','consultancy']:
+   nav.get_by_role('link',name={'hospitality':'Find a table','photography':'Print enquiries','consultancy':'Plan a consultation'}[slug]).click()
   if p.locator('form').count():
    for s in p.locator('form select').all():s.select_option(index=1)
    p.locator('form button').click();assert 'Simulation only' in p.locator('output').inner_text()
