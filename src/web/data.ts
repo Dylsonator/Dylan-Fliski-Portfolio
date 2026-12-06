@@ -172,7 +172,7 @@ export const webProjects: WebProject[] = [
       },
       {
         image: '/images/portfolio/captures/web-contact.jpg',
-        alt: 'Actual Web Development contact page showing the enquiry area, Cheltenham contact information and a direct-email fallback while the hosted form is not enabled.',
+        alt: 'Browser screenshot of the earlier contact page before the UK-wide enquiry flow upgrade; included as a dated implementation example.',
         title: 'Contact and enquiry journey',
         what: 'The contact page explains how to start a project conversation and offers a direct email action while the hosted form is still being verified.',
         why: 'A potential customer should never be directed to a form that appears functional but cannot deliver their message. The alternative keeps the contact route usable.',
@@ -183,7 +183,7 @@ export const webProjects: WebProject[] = [
       'I designed and built this Web Development section of my own website to explain the services I offer and let prospective customers explore them before making contact.',
       'It presents four website packages, six optional improvements and three monthly care plans, with individual service details and clearly stated scope and exclusions.',
       'A separate green-and-cream design, responsive layouts and route-specific metadata distinguish this section from the Games Programming portfolio while keeping the same underlying website.',
-      'The contact experience supports service-specific enquiries. The hosted form remains disabled until delivery is verified, with a working direct-email alternative in the meantime. Both sections are separate experiences within the same website.',
+      'The contact page offers a structured enquiry form that prepares a draft email until hosted form delivery has been tested. Visitors review and send the email themselves, so no submission is falsely implied. Both sections remain separate experiences within the same website.',
     ],
   },
 ];
