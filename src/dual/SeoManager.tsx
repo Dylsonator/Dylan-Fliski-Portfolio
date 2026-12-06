@@ -31,15 +31,15 @@ const META: Record<string, PageMeta> = {
     description: 'Get in touch with Dylan Fliski about games programming, Unreal Engine, Unity, projects and opportunities.',
   },
   '/web': {
-    title: 'Affordable Web Developer Cheltenham | Dylan Fliski',
-    description: 'Modern, responsive websites for local businesses in Cheltenham, Gloucester and Tewkesbury. Independent developer with clear introductory prices.',
+    title: 'Custom Websites Across the UK | Dylan Fliski Web Development',
+    description: 'Custom websites and practical improvements for businesses across the UK. Cheltenham-based independent developer, clear prices and responsive design.',
   },
   '/web/services': {
-    title: 'Web Design Prices & Packages | Dylan Fliski Cheltenham',
+    title: 'Website Packages & Prices | Dylan Fliski UK',
     description: 'Introductory website packages from £79 to £349, from single-page refreshes to five-page business websites. Clear scope and straightforward pricing.',
   },
   '/web/maintenance': {
-    title: 'Monthly Website Care Plans | Dylan Fliski Cheltenham',
+    title: 'Monthly Website Care Plans | Dylan Fliski UK',
     description: 'Clear monthly website maintenance and small editing allowances: Essential £15, Business £29 and Priority £49 per month. No unlimited support.',
   },
   '/web/projects': {
@@ -47,12 +47,12 @@ const META: Record<string, PageMeta> = {
     description: 'Explore two real portfolio websites built by Dylan Fliski: a Games Programming portfolio and a Web Development services site, with live demos, screenshots and project breakdowns.',
   },
   '/web/about': {
-    title: 'About Your Web Developer | Dylan Fliski Cheltenham',
-    description: 'Meet Dylan, an independent Cheltenham-based web developer building responsive websites with React, TypeScript, JavaScript, HTML and CSS.',
+    title: 'About Dylan Fliski | Independent UK Web Developer',
+    description: 'Meet Dylan, a Cheltenham-based independent web developer creating custom, responsive websites for businesses across the UK.',
   },
   '/web/contact': {
     title: 'Get a Free Website Quote | Dylan Fliski',
-    description: 'Tell Dylan about your business website project, package, budget and requirements. Serving Cheltenham, Gloucester, Tewkesbury and nearby.',
+    description: 'Ask about a custom website, refresh, maintenance or improvements anywhere in the UK. Cheltenham-based developer offering personal, no-obligation quotes.',
   },
   '/web/privacy': {
     title: 'Enquiry Privacy Information | Dylan Fliski',
@@ -116,7 +116,7 @@ export function SeoManager() {
     if (normalised === '/') {
       ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': [provider, { '@type': 'WebSite', name: 'Dylan Fliski', url: SITE }] });
     } else if (normalised === '/web/services') {
-      ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Service', name: 'Small Business Website Development', provider, areaServed: ['Cheltenham', 'Gloucester', 'Tewkesbury'], offers: websitePackages.map(pkg => ({ '@type': 'Offer', name: pkg.name, price: pkg.priceGBP, priceCurrency: 'GBP' })) });
+      ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Service', name: 'Small Business Website Development', provider, areaServed: { '@type': 'Country', name: 'United Kingdom' }, offers: websitePackages.map(pkg => ({ '@type': 'Offer', name: pkg.name, price: pkg.priceGBP, priceCurrency: 'GBP' })) });
     } else {
       ld.textContent = '';
     }

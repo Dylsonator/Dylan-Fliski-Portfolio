@@ -70,7 +70,7 @@ function WebFooter() {
       <div className="web-container web-footer__grid">
         <div>
           <strong>Dylan Fliski<span>.</span></strong>
-          <p>Independent web development for small businesses in Cheltenham, Gloucester, Tewkesbury and nearby.</p>
+          <p>Independent web development based in Cheltenham, serving businesses across the UK.</p>
           <div className="web-footer__other-portfolio">
             <span>ALSO BY DYLAN</span>
             <Link className="web-footer__other-link" to="/">
@@ -83,7 +83,7 @@ function WebFooter() {
           <Link to="/web/services">Services & Pricing</Link>
           <Link to="/web/maintenance">Monthly Care</Link>
           <Link to="/web/projects">Projects</Link>
-          <Link to="/web/contact">Get a Quote</Link>
+          <Link to="/web/about">About</Link>
           <Link to="/web/privacy">Privacy</Link>
         </nav>
         <div className="web-footer__contact">
@@ -106,13 +106,13 @@ export function WebLayout() {
   );
 }
 
-function SectionIntro({ eyebrow, title, description }: {
-  eyebrow: string; title: string; description?: string;
+function SectionIntro({ eyebrow, title, description, id }: {
+  eyebrow: string; title: string; description?: string; id?: string;
 }) {
   return (
     <div className="web-section-heading">
       <span className="web-eyebrow">{eyebrow}</span>
-      <h2>{title}</h2>
+      <h2 id={id}>{title}</h2>
       {description && <p>{description}</p>}
     </div>
   );
@@ -124,14 +124,14 @@ export function WebHome() {
       <section className="web-hero">
         <div className="web-container web-hero__layout">
           <div className="web-hero__copy">
-            <span className="web-eyebrow"><span className="web-signal" /> INDEPENDENT WEB DEVELOPER · CHELTENHAM</span>
-            <h1>Small Business Websites.<br /><em>Clear Prices.</em><br />Made for Mobile.</h1>
-            <p>I build mobile-friendly websites and improve existing pages for businesses around Cheltenham. Whether it's a new site or a focused fix, we'll agree the scope before work starts.</p>
+            <span className="web-eyebrow"><span className="web-signal" /> CHELTENHAM-BASED · WORKING ACROSS THE UK</span>
+            <h1>Small Business Websites.<br /><em>Clear Prices.</em><br />Built Around You.</h1>
+            <p>Custom websites and practical improvements for businesses across the UK. Designed around your brand, your customers and your goals — optimised for desktop, tablet and mobile.</p>
             <div className="web-actions">
               <Link className="web-button web-button--primary" to="/web/contact">Get a Free Quote <ArrowUpRight size={18} aria-hidden="true" /></Link>
               <Link className="web-button web-button--outline" to="/web/services">View Services & Pricing <ArrowRight size={17} aria-hidden="true" /></Link>
             </div>
-            <div className="web-hero__micro"><CheckCircle2 size={17} aria-hidden="true" /> Clear scope, upfront pricing and a site built around your business.</div>
+            <div className="web-hero__micro"><CheckCircle2 size={17} aria-hidden="true" /> Custom designs · clear pricing · responsive across devices.</div>
           </div>
           <div className="web-hero-visual" aria-hidden="true">
             <div className="web-hero-visual__orbit" />
@@ -152,8 +152,8 @@ export function WebHome() {
       <section className="web-section web-container">
         <SectionIntro eyebrow="01 / WHAT I BUILD" title="The right website for where you are." description="Whether you're starting from scratch or your current site needs work, I'll keep the process straightforward." />
         <div className="web-benefit-grid">
-          <article className="web-benefit"><span><LayoutTemplate aria-hidden="true" /></span><h3>Websites that make sense</h3><p>Clear information, useful contact options and a layout that helps visitors find what they need.</p></article>
-          <article className="web-benefit"><span><MonitorSmartphone aria-hidden="true" /></span><h3>Made for every screen</h3><p>Responsive pages that adapt for customers on phones, tablets and desktop devices.</p></article>
+          <article className="web-benefit"><span><LayoutTemplate aria-hidden="true" /></span><h3>Designed around your business</h3><p>Your colours, branding, content and goals shape the design — not a generic, one-size-fits-all layout.</p></article>
+          <article className="web-benefit"><span><MonitorSmartphone aria-hidden="true" /></span><h3>Built for every screen</h3><p>Easy to navigate on desktop, tablet and mobile, with the right layout for each screen.</p></article>
           <article className="web-benefit"><span><Wrench aria-hidden="true" /></span><h3>Help with existing sites</h3><p>Layout fixes, improvements and practical troubleshooting without rebuilding everything.</p></article>
         </div>
       </section>
@@ -173,8 +173,15 @@ export function WebHome() {
       </section>
 
       <section className="web-section web-container web-home-local">
-        <div><span className="web-eyebrow">BASED IN CHELTENHAM</span><h2>Local businesses,<br />real conversations.</h2><p>I work with independent businesses around Cheltenham, Gloucester and Tewkesbury — from trades and garages to cleaners, landscapers and local service providers.</p></div>
-        <div className="web-local-map"><MapPin size={35} aria-hidden="true" /><strong>CHELTENHAM</strong><span>GLOUCESTER · TEWKESBURY · SURROUNDING AREAS</span></div>
+        <div>
+          <span className="web-eyebrow">CHELTENHAM ROOTS · UK-WIDE PROJECTS</span>
+          <h2>Local roots.<br /><em>Nationwide reach.</em></h2>
+          <p>I work with independent businesses across the UK, helping them build a stronger online presence through custom websites and improvements. Whether you're just down the road or on the other side of the country, the process is equally straightforward.</p>
+        </div>
+        <div className="web-reach-panel" aria-label="Where I work">
+          <div className="web-reach-panel__item"><MapPin size={26} aria-hidden="true" /><div><strong>Based in Cheltenham</strong><span>Local businesses are always welcome.</span></div></div>
+          <div className="web-reach-panel__item"><Globe2 size={26} aria-hidden="true" /><div><strong>Available across the UK</strong><span>Remote discussions, design reviews and project updates.</span></div></div>
+        </div>
       </section>
       <CallToAction />
     </main>
@@ -182,7 +189,7 @@ export function WebHome() {
 }
 
 function CallToAction() {
-  return <section className="web-section web-cta"><div className="web-container web-cta__inner"><div><span className="web-eyebrow">LET'S TALK</span><h2>Got a website in mind?</h2><p>Tell me about your business and what you need. No pressure, just a clear starting point.</p></div><Link className="web-button web-button--light" to="/web/contact">Get a Free Quote <ArrowUpRight size={19} aria-hidden="true" /></Link></div></section>;
+  return <section className="web-section web-cta"><div className="web-container web-cta__inner"><div><h2>Ready to discuss your website?</h2><p>Share your idea and get a personalised, no-obligation quote.</p></div><Link className="web-button web-button--light" to="/web/contact">Get a Free Quote <ArrowUpRight size={19} aria-hidden="true" /></Link></div></section>;
 }
 
 export function WebServices() {
@@ -212,7 +219,24 @@ export function WebServices() {
       </section>
       <AdditionalWebsiteServices />
       <CarePlanTeaser />
-      <section className="web-section web-section--tinted"><div className="web-container"><SectionIntro eyebrow="HOW IT WORKS" title="Straightforward from the start." /><div className="web-steps"><div><span>01</span><h3>Tell me the idea</h3><p>Share your business, goals and what needs building or fixing.</p></div><div><span>02</span><h3>Agree the scope</h3><p>We'll confirm pages, features, revisions and the price before work starts.</p></div><div><span>03</span><h3>Build and review</h3><p>I'll build the agreed site and work through the included revisions with you.</p></div></div></div></section>
+      <section className="web-section web-section--tinted" aria-labelledby="web-process-heading">
+        <div className="web-container">
+          <SectionIntro id="web-process-heading" eyebrow="HOW IT WORKS" title="Your website, from first idea to launch." description="You help shape the design. We agree on the scope and costs before work begins." />
+          <div className="web-steps">
+            <article><span>01</span><h3>Tell me about your business</h3><p>Share your audience, goals, current website and the features you need.</p></article>
+            <article><span>02</span><h3>Shape your design</h3><p>Bring example sites, colours, branding, images or layout ideas. No design in mind? I'll help you explore options.</p></article>
+            <article><span>03</span><h3>Agree the proposal</h3><p>We agree on pages, features, timeline, revisions and price in writing. After signing, the initial 50% is due before work starts.</p></article>
+            <article><span>04</span><h3>Design and development</h3><p>I build your agreed design with usability, accessibility, performance and responsive layouts in mind.</p></article>
+            <article><span>05</span><h3>Preview and refine</h3><p>Review a working preview and request included revisions. The final 50% is due after approval, before handover.</p></article>
+            <article><span>06</span><h3>Launch and ongoing care</h3><p>Receive the agreed files and launch help, with a 90-day bug-fix period and optional monthly care. Your domain and hosting remain yours.</p></article>
+          </div>
+          <div className="web-process-faq" aria-label="Common project questions">
+            <details><summary>What if I don't have a logo or a finished design?</summary><p>That's fine. Share any examples or ideas you have and I can suggest a direction. You provide your preferred imagery and branding where available; we can agree on simple alternatives if needed.</p></details>
+            <details><summary>When are payments and revisions due?</summary><p>The initial 50% is paid after approving the quote and contract, before development begins. You review a preview and request the revisions included in your package. The remaining 50% is due after preview approval and before delivery.</p></details>
+            <details><summary>Who owns hosting and what happens after launch?</summary><p>You own your domain and hosting. The project includes a 90-day bug-fix period on agreed work, with optional monthly maintenance for ongoing changes. Third-party subscriptions are priced separately.</p></details>
+          </div>
+        </div>
+      </section>
       <section className="web-section web-container web-platform-section"><SectionIntro eyebrow="ALSO AVAILABLE" title="Find me on freelance platforms." /><div className="web-platforms">{freelanceProfiles.filter(p => p.url).map(p => <a key={p.name} target="_blank" rel="noopener noreferrer" href={p.url!}><Globe2 size={20} aria-hidden="true" /><span><strong>{p.name}</strong><small>{p.description}</small></span><ExternalLink size={19} aria-hidden="true" /></a>)}<Link to="/web/contact"><Mail size={20} aria-hidden="true" /><span><strong>Contact directly</strong><small>Tell me about your project</small></span><ArrowRight size={19} aria-hidden="true" /></Link></div></section>
       <CallToAction />
     </main>
@@ -325,64 +349,87 @@ export function WebProjectDetail() {
 }
 
 export function WebAbout() {
-  return <main><section className="web-page-lead web-container"><span className="web-eyebrow">ABOUT / INDEPENDENT DEVELOPER</span><h1>A developer, not<br /><em>an agency.</em></h1><p>I'm Dylan — a Cheltenham-based freelance developer building responsive websites with React, TypeScript, JavaScript, HTML and CSS.</p></section><section className="web-section web-container web-about"><div><span className="web-eyebrow">WHY I DO THIS</span><h2>Good websites shouldn't be out of reach.</h2><p>I'm starting my freelance web development work with local small businesses in mind. Whether you need a first website or a better existing one, I focus on clear communication, usable design and a realistic scope.</p><p>My programming background gives me experience with problem-solving, interactive systems and debugging. I'm putting those skills to work in web development too, without pretending I've already got a long list of commercial website clients.</p><Link className="web-button web-button--primary" to="/web/contact">Talk About Your Website <ArrowRight size={17} /></Link></div><aside><span className="web-eyebrow">TOOLKIT</span><h3>What I work with</h3><div className="web-about__skills">{['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Responsive Design', 'Frontend Development', 'Accessibility Basics', 'Git / GitHub', 'Bug Fixing'].map(s => <span key={s}>{s}</span>)}</div><div className="web-about__location"><MapPin size={18} /> Cheltenham, Gloucestershire, UK</div></aside></section><CallToAction /></main>;
+  return <main><section className="web-page-lead web-container"><span className="web-eyebrow">ABOUT / INDEPENDENT DEVELOPER</span><h1>A developer, not<br /><em>an agency.</em></h1><p>I'm Dylan — a Cheltenham-based freelance developer designing and building websites for businesses across the UK with React, TypeScript, JavaScript, HTML and CSS.</p></section><section className="web-section web-container web-about"><div><span className="web-eyebrow">WHY I DO THIS</span><h2>Good websites shouldn't be out of reach.</h2><p>I work with independent businesses locally and across the UK. Whether you need a first website or improvements to an existing one, I focus on clear communication, individual design and a realistic agreed scope.</p><p>My programming background gives me experience with problem-solving, interactive systems and debugging. I'm putting those skills to work in web development too, without pretending I've already got a long list of commercial website clients.</p><Link className="web-button web-button--primary" to="/web/contact">Talk About Your Website <ArrowRight size={17} /></Link></div><aside><span className="web-eyebrow">TOOLKIT</span><h3>What I work with</h3><div className="web-about__skills">{['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Responsive Design', 'Frontend Development', 'Accessibility Basics', 'Git / GitHub', 'Bug Fixing'].map(s => <span key={s}>{s}</span>)}</div><div className="web-about__location"><MapPin size={18} aria-hidden="true" /> Cheltenham-based · working across the UK</div></aside></section><CallToAction /></main>;
 }
 
 const formEnabled = import.meta.env.VITE_WEB_FORM_PROVIDER === 'netlify';
 
-/** One list for package, additional service and monthly-care enquiries. */
+/** Keep enquiry choices tied to the packages, add-ons and care plans already published. */
 const serviceChoices = [
-  { value: '', name: 'Select a service' },
+  { value: '', name: 'Choose what you need' },
+  { value: 'new-website', name: 'New website — help me choose a package' },
   ...websitePackages.map(pkg => ({ value: pkg.id, name: `${pkg.name} — £${pkg.priceGBP}` })),
+  { value: 'website-improvements', name: 'Website improvements — advice needed' },
   ...extraServices.map(item => ({ value: item.id, name: `${item.name} — £${item.minGBP}–£${item.maxGBP}` })),
   ...carePlans.map(plan => ({ value: plan.id, name: `${plan.name} — £${plan.monthlyGBP}/month` })),
-  { value: 'unsure', name: 'Other / Not Sure' },
+  { value: 'unsure', name: 'Not sure yet — I would like advice' },
 ];
 
-type FormState = 'idle' | 'submitting' | 'success' | 'error';
+type FormState = 'idle' | 'ready' | 'submitting' | 'success' | 'error';
+type EmailDraft = { subject: string; body: string; href: string };
 
 /**
- * Netlify Forms submission is deliberately off by default. Enable it only after
- * form detection, provider spam controls and delivery notifications are tested.
- * React validation improves UX but does not replace provider-side checks.
+ * Netlify Forms is NOT activated until detection, spam checks and delivery
+ * notifications are tested. Until then this form prepares a genuine email,
+ * which the visitor must review and send using their own email application.
  */
 export function WebContact() {
   const [state, setState] = useState<FormState>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [emailDraft, setEmailDraft] = useState<EmailDraft | null>(null);
+  const [copied, setCopied] = useState(false);
   const { search } = useLocation();
   const query = new URLSearchParams(search);
-  // Legacy links with ?package= remain compatible. All identifiers are allowlisted.
+  // Keep legacy ?package= links and allowlist every preselected option.
   const candidate = query.get('service') ?? query.get('package') ?? '';
   const defaultService = serviceChoices.some(choice => choice.value === candidate) ? candidate : '';
   const [selectedService, setSelectedService] = useState(defaultService);
-  useEffect(() => setSelectedService(defaultService), [defaultService]);
-  const serviceName = defaultService ? serviceChoices.find(choice => choice.value === defaultService)?.name : null;
-  const emailSubject = serviceName ? 'Website enquiry: ' + serviceName : 'Website project enquiry';
-  const emailHref = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(emailSubject);
+  useEffect(() => { setSelectedService(defaultService); setEmailDraft(null); }, [defaultService]);
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!formEnabled || state === 'submitting') return;
+    if (state === 'submitting') return;
     const element = event.currentTarget;
     const data = new FormData(element);
     if (String(data.get('bot-field') ?? '').trim()) {
-      setState('error');
-      setErrorMessage('Please try again or contact me by email.');
-      return;
+      setState('error'); setErrorMessage('Please try again or contact me by email.'); return;
     }
-    // An allowlist here guards against accidental or modified values in the UI.
     const selected = String(data.get('service') ?? '');
     if (!serviceChoices.some(choice => choice.value === selected && selected !== '')) {
-      setState('error');
-      setErrorMessage('Please select a valid service.');
+      setState('error'); setErrorMessage('Please select a valid website service.'); return;
+    }
+    if (String(data.get('description') ?? '').trim().length < 15) {
+      setState('error'); setErrorMessage('Please add a little more detail about the project.'); return;
+    }
+    setErrorMessage('');
+    if (!formEnabled) {
+      const field = (key: string) => String(data.get(key) ?? '').trim() || 'Not provided';
+      const chosen = serviceChoices.find(choice => choice.value === selected)?.name ?? 'Website enquiry';
+      const subject = 'Website enquiry: ' + chosen;
+      const body = [
+        'Hello Dylan,', '',
+        'I would like to enquire about a website project.', '',
+        'Name: ' + field('name'),
+        'Business: ' + field('business'),
+        'Email: ' + field('email'),
+        'Phone: ' + field('phone'),
+        'Existing website: ' + field('website'),
+        'Service: ' + chosen,
+        'Approximate budget: ' + field('budget'),
+        'Preferred deadline: ' + field('deadline'),
+        'Preferred contact: ' + field('contact-method'),
+        '', 'Project details:', field('description'),
+      ].join('\n');
+      setEmailDraft({ subject, body, href: 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body) });
+      setCopied(false);
+      setState('ready');
       return;
     }
     setState('submitting');
-    setErrorMessage('');
     const body = new URLSearchParams();
     data.forEach((value, key) => { if (typeof value === 'string') body.append(key, value); });
     body.set('form-name', 'web-enquiry');
-    body.set('submitted-at', new Date().toISOString()); // Netlify also records its own receipt timestamp.
+    body.set('submitted-at', new Date().toISOString());
 
     try {
       const response = await fetch('/', {
@@ -390,54 +437,58 @@ export function WebContact() {
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: body.toString(),
       });
-      if (!response.ok) throw new Error(`Form provider returned ${response.status}`);
+      if (!response.ok) throw new Error('Submission service returned ' + response.status);
       setState('success');
       element.reset();
+      setEmailDraft(null);
     } catch {
       setState('error');
-      setErrorMessage('Submission could not be confirmed. Please email me directly instead.');
+      setErrorMessage('Your enquiry could not be confirmed. Your details are still here. Please try again or email me directly.');
     }
+  };
+
+  const copyDraft = async () => {
+    if (!emailDraft) return;
+    try {
+      await navigator.clipboard.writeText('Subject: ' + emailDraft.subject + '\n\n' + emailDraft.body);
+      setCopied(true);
+    } catch { setCopied(false); }
   };
 
   return (
     <main>
-      <section className="web-page-lead web-container">
-        <span className="web-eyebrow">CONTACT / FREE QUOTE</span>
-        <h1>Tell me what<br /><em>you have in mind.</em></h1>
-        <p>A few details about your business and the work you need help with. I'll confirm the scope and price before you commit to anything.</p>
+      <section className="web-page-lead web-page-lead--contact web-container">
+        <span className="web-eyebrow">CONTACT / PERSONAL QUOTES</span>
+        <h1>Let's build something<br /><em>for your business.</em></h1>
+        <p>Tell me what you need. I'll review your requirements and provide a personalised, no-obligation quote.</p>
       </section>
       <section className="web-section web-container web-contact-layout">
-        <div className="web-contact-side">
-          <span className="web-eyebrow">LET'S TALK ABOUT IT</span>
-          <h2>A good project starts with a conversation.</h2>
-          <p>Need a website from scratch, a small improvement or ongoing help? Tell me what you're working with.</p>
-          <div className="web-contact-side__item"><Mail size={20} aria-hidden="true" /><div><strong>Email me directly</strong><a href={`mailto:${EMAIL}`}>{EMAIL}</a></div></div>
-          <div className="web-contact-side__item"><MapPin size={20} aria-hidden="true" /><div><strong>Based in Cheltenham</strong><span>Working with local UK businesses</span></div></div>
-          <p className="web-contact-side__note">No obligation to book. A personalised quote depends on your site and what needs doing.</p>
-        </div>
+        <aside className="web-contact-side" aria-label="Contact and next steps">
+          <h2>A straightforward first conversation.</h2>
+          <p>You can contact me directly, or fill in a few project details. You won't need a full design brief to get started.</p>
+          <div className="web-contact-side__item"><Mail size={20} aria-hidden="true" /><div><strong>Direct email</strong><a href={`mailto:${EMAIL}`}>{EMAIL}</a></div></div>
+          <div className="web-contact-side__item"><Globe2 size={20} aria-hidden="true" /><div><strong>Cheltenham-based · UK-wide</strong><span>Local or remote projects across the United Kingdom.</span></div></div>
+          <div className="web-contact-side__next">
+            <strong>What happens after you enquire?</strong>
+            <p>I'll review the details and discuss the design, scope, cost and next steps with you. Any work only begins after you've accepted the written proposal.</p>
+          </div>
+          <div className="web-contact-side__links"><Link to="/web/services">View packages and pricing <ArrowUpRight size={15} aria-hidden="true" /></Link><Link to="/web/maintenance">Monthly website care <ArrowUpRight size={15} aria-hidden="true" /></Link></div>
+          <p className="web-contact-side__note">No obligation to book. You keep ownership of your hosting and domain.</p>
+        </aside>
         <div className="web-contact-form-wrap">
           {state === 'success' ? (
             <div className="web-form-feedback web-form-feedback--success" role="status">
               <CheckCircle2 size={34} aria-hidden="true" />
               <h2>Enquiry received by the form service</h2>
-              <p>Netlify accepted your submission. Email notifications depend on the hosting configuration, so this is not an email-delivery guarantee.</p>
+              <p>The form service accepted your submission. An email notification is only confirmed once hosting notifications are verified.</p>
               <button type="button" className="web-button web-button--outline" onClick={() => setState('idle')}>Send another enquiry</button>
             </div>
           ) : (
             <>
-              <div className="web-contact-form__intro"><h2>Project enquiry</h2>{formEnabled && <span>Fields marked * are required.</span>}</div>
-              {!formEnabled ? (
-                <section className="web-email-fallback" aria-label="Email enquiry">
-                  <span className="web-eyebrow">EMAIL ENQUIRIES</span>
-                  <h3>Tell me what your website needs.</h3>
-                  <p>The online form is being set up. For now, email me about your business, the work you're considering and any budget or deadline. I'll reply when I'm available.</p>
-                  <a className="web-button web-button--primary" href={emailHref}><Mail size={18} aria-hidden="true" /> Start an Email</a>
-                  <p className="web-email-fallback__address">Or write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
-                </section>
-              ) : (
-              <form name="web-enquiry" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" className="web-contact-form" onSubmit={submit}>
+              <div className="web-contact-form__intro"><h2>Tell me about your project</h2><span>Fields marked * are required</span></div>
+              <form name="web-enquiry" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" className="web-contact-form" onSubmit={submit} onChange={() => { if (!formEnabled && emailDraft) { setEmailDraft(null); setState('idle'); } }}>
                 <input type="hidden" name="form-name" value="web-enquiry" />
-                <p className="web-honeypot"><label>Leave this field empty <input name="bot-field" tabIndex={-1} autoComplete="off" /></label></p>
+                <p className="web-honeypot" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabIndex={-1} autoComplete="off" /></label></p>
                 <div className="web-form-two">
                   <label>Full name *<input name="name" type="text" autoComplete="name" maxLength={120} required placeholder="Your name" /></label>
                   <label>Business name <span>(optional)</span><input name="business" type="text" autoComplete="organization" maxLength={120} placeholder="Business name" /></label>
@@ -448,16 +499,30 @@ export function WebContact() {
                 </div>
                 <label>Existing website <span>(optional)</span><input name="website" type="url" maxLength={260} placeholder="https://..." inputMode="url" /></label>
                 <div className="web-form-two">
-                  <label>Service of interest *<select name="service" value={selectedService} onChange={event => setSelectedService(event.target.value)} required>{serviceChoices.map(choice => <option value={choice.value} key={choice.value}>{choice.name}</option>)}</select></label>
-                  <label>Approximate budget <span>(optional)</span><select name="budget" defaultValue=""><option value="">Prefer not to say</option><option value="under-150">Under £150</option><option value="150-250">£150–£250</option><option value="250-350">£250–£350</option><option value="350-plus">Over £350</option><option value="unsure">Not sure yet</option></select></label>
+                  <label>What do you need? *<select name="service" value={selectedService} onChange={event => setSelectedService(event.target.value)} required>{serviceChoices.map(choice => <option value={choice.value} key={choice.value}>{choice.name}</option>)}</select></label>
+                  <label>Approximate budget <span>(optional)</span><select name="budget" defaultValue=""><option value="">Prefer not to say</option><option value="under-79">Under £79</option><option value="79-149">£79–£149</option><option value="150-249">£150–£249</option><option value="250-349">£250–£349</option><option value="over-349">Over £349</option><option value="unsure">Unsure / need advice</option></select></label>
                 </div>
-                <label>Preferred contact method <span>(optional)</span><select name="contact-method" defaultValue="email"><option value="email">Email</option><option value="phone">Phone (if provided)</option><option value="either">Either</option></select></label>
-                <label>Tell me about your project *<textarea name="description" rows={6} minLength={15} maxLength={5000} required placeholder="What does your business do? What needs building, improving or fixing? Any deadlines I should know about?" /></label>
-                <label className="web-consent"><input type="checkbox" name="consent" value="yes" required /><span>I agree to be contacted about this enquiry and understand that my details will be used to respond. See the <Link to="/web/privacy">privacy information</Link>. *</span></label>
-                <button className="web-button web-button--primary web-contact-submit" type="submit" disabled={!formEnabled || state === 'submitting'}>{state === 'submitting' ? 'Sending…' : 'Send Enquiry'} <ArrowUpRight size={18} aria-hidden="true" /></button>
+                <div className="web-form-two">
+                  <label>Preferred deadline <span>(optional)</span><input name="deadline" type="date" /></label>
+                  <label>Preferred contact method <span>(optional)</span><select name="contact-method" defaultValue="email"><option value="email">Email</option><option value="phone">Phone (if provided)</option><option value="either">Either</option></select></label>
+                </div>
+                <label>Tell me about your project *<textarea name="description" rows={5} minLength={15} maxLength={3000} required placeholder="What does your business do? What would you like the website to look like or do?" /></label>
+                <label className="web-consent"><input type="checkbox" name="consent" value="yes" required /><span>I agree to be contacted about this enquiry and understand how my details are used. Read the <Link to="/web/privacy">privacy information</Link>. *</span></label>
+                <button className="web-button web-button--primary web-contact-submit" type="submit" disabled={state === 'submitting'}>{state === 'submitting' ? 'Sending…' : formEnabled ? 'Send Enquiry' : 'Prepare Email Enquiry'} <ArrowUpRight size={18} aria-hidden="true" /></button>
+                {!formEnabled && <p className="web-contact-form__help">Your details stay in your browser until you choose to open your email app and send the message. Nothing is submitted automatically.</p>}
                 {state === 'error' && <p className="web-form-feedback--error" role="alert">{errorMessage}</p>}
                 <p className="web-contact-form__disclaimer">Please don't send passwords, payment details or sensitive personal information.</p>
               </form>
+              {!formEnabled && emailDraft && (
+                <section className="web-contact-draft" aria-label="Prepared email enquiry" aria-live="polite">
+                  <h3>Your enquiry is ready to send</h3>
+                  <p>Open your email application, review the prepared message, then press Send. If no email app opens, you can copy the details instead.</p>
+                  <div className="web-contact-draft__actions">
+                    <a className="web-button web-button--primary" href={emailDraft.href}><Mail size={17} aria-hidden="true" /> Open Email App</a>
+                    <button className="web-button web-button--outline" type="button" onClick={copyDraft}>{copied ? 'Details copied' : 'Copy Enquiry'}</button>
+                  </div>
+                  <details><summary>Preview your message</summary><textarea readOnly rows={7} value={'Subject: ' + emailDraft.subject + '\n\n' + emailDraft.body} aria-label="Prepared email text" /></details>
+                </section>
               )}
             </>
           )}
@@ -468,7 +533,7 @@ export function WebContact() {
 }
 
 export function WebPrivacy() {
-  return <main className="web-container web-privacy"><Link className="web-back-link" to="/web/contact"><ArrowLeft size={16} /> Back to enquiries</Link><span className="web-eyebrow">PRIVACY / WEB ENQUIRIES</span><h1>Privacy information.</h1><div className="web-privacy__content"><h2>Who handles your enquiry?</h2><p>Dylan Fliski, an independent developer based in Cheltenham, United Kingdom. Contact: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p><h2>What do you send?</h2><p>When the website enquiry form is enabled, it asks for your name, email, service of interest and project description, plus optional business name, phone, existing website, budget and preferred contact method. It also asks for consent to follow up about that enquiry.</p><h2>Why and where?</h2><p>I use this information to respond to your enquiry, discuss a possible project and maintain relevant correspondence. The planned form provider is Netlify Forms, which may process and store submissions on its infrastructure when enabled. Delivery integration is not currently guaranteed until tested. If you email me, your email provider and mine process those messages.</p><h2>Retention and your choices</h2><p>I intend to keep enquiry details only for as long as reasonably necessary for the conversation, any agreed work and applicable record-keeping requirements. You can request access, correction or deletion of your enquiry information by emailing me. Requests will be assessed against any legal obligations to retain information.</p><h2>Before submitting</h2><p>Do not include passwords, payment information or sensitive personal details. If the form is disabled, use the direct email option instead.</p></div></main>;
+  return <main className="web-container web-privacy"><Link className="web-back-link" to="/web/contact"><ArrowLeft size={16} /> Back to enquiries</Link><span className="web-eyebrow">PRIVACY / WEB ENQUIRIES</span><h1>Privacy information.</h1><div className="web-privacy__content"><h2>Who handles your enquiry?</h2><p>Dylan Fliski, an independent developer based in Cheltenham, United Kingdom. Contact: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p><h2>What do you send?</h2><p>The enquiry page asks for your name, email, service of interest and project description, plus optional business name, phone, existing website, budget, deadline and preferred contact method. It also asks for consent to respond. Until a hosted form is verified, those details are used in your browser to prepare an email for you to review and send; they are not sent automatically.</p><h2>Why and where?</h2><p>I use enquiry details to respond to you, discuss possible work and keep relevant correspondence. If you choose to send the prepared email, your email provider and mine process that message. When a verified hosted form is enabled, Netlify Forms may process and store submitted data. Netlify email notifications are not guaranteed until configured and tested.</p><h2>Retention and your choices</h2><p>I intend to keep enquiry details only for as long as reasonably necessary for the conversation, any agreed work and applicable record-keeping requirements. You can request access, correction or deletion of your enquiry information by emailing me. Requests will be assessed against any legal obligations to retain information.</p><h2>Before submitting</h2><p>Do not include passwords, payment information or sensitive personal details. Preparing an email does not send it: review the draft and press Send in your email app. You can contact me directly instead.</p></div></main>;
 }
 
 /** Unmatched web URLs stay in the web design without linking to the games portfolio. */
