@@ -6,7 +6,9 @@
   --df-muted: #aaa7b7;
   padding: clamp(48px,7vw,100px) 0;
   color: var(--df-text);
-  width: 100%;
+  /* Respect the same centered 1200px shell as the rest of the games portfolio. */
+  width: min(1200px, calc(100% - 72px));
+  margin-inline: auto;
 }
 
 .df-current-work *, .df-current-work *::before, .df-current-work *::after {
@@ -252,6 +254,10 @@
   margin-left: auto;
   opacity: .55;
   font-size: 18px;
+}
+
+@media (max-width:700px) {
+  .df-current-work { width: min(1200px, calc(100% - 36px)); }
 }
 
 @media (max-width:760px) {
