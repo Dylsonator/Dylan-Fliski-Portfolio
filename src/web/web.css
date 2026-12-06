@@ -436,3 +436,7 @@
 .web-site :is(.web-brand small,.web-package__price span,.web-contact-form__intro span,.web-contact-form label > span,.web-contact-form__help,.web-contact-form__disclaimer,.web-steps article > span,.web-platforms small,.web-mock-browser__top i,.web-mock-browser__nav span,.web-mock-browser__content i,.web-eyebrow) { color:#355c50; }
 .web-site :is(input,textarea)::placeholder { color:#54665f; opacity:1; }
 .web-site :focus-visible { outline:3px solid #a74712; outline-offset:3px; }
+.web-reference { margin-block:1rem; border-block:1px solid #a1b5ab; padding:1rem 0; }
+.web-reference summary { font-weight:700; cursor:pointer; padding:.4rem 0; }
+.web-reference p,.web-reference label { margin-block:.7rem; }
+.web-site .web-page-lead--contact { padding-block:clamp(1.2rem,3vw,3rem); }

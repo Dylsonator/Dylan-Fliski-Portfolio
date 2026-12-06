@@ -163,7 +163,7 @@ export function WebHome() {
           <div>
             <span className="web-eyebrow">02 / INTRODUCTORY PRICES</span>
             <h2>Start small.<br /><em>Look professional.</em></h2>
-            <p>Limited introductory rates from <strong>£79</strong>, with clear packages for one to five-page websites.</p>
+            <p>Refresh one existing page from <strong>£79</strong> or launch a new one-page website from <strong>£149</strong>.</p>
             <Link className="web-button web-button--primary" to="/web/services">Explore Packages <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
           <div className="web-price-stack" aria-label="Available starting packages">
@@ -215,6 +215,7 @@ export function WebServices() {
             </article>
           ))}
         </div>
+        <details className="web-reference"><summary>What will my first year cost?</summary><p>Your one-time build fee covers the agreed package. You own the domain name and hosting account and pay those providers separately. Add any booking subscriptions, paid tools and optional monthly care you choose. Extra functionality is quoted before work begins.</p></details>
         <div className="web-pricing-fine-print"><ShieldCheck size={23} aria-hidden="true" /><div><strong>What's included — and what's not</strong><p>These are limited introductory rates. Hosting, domain registration, premium plugins, ecommerce, advanced booking systems and third-party subscription costs are not included. Scope and any extra costs will be agreed before work starts. Basic SEO means on-page setup, not a promise of search rankings or customers.</p></div></div>
       </section>
       <AdditionalWebsiteServices />
@@ -414,6 +415,8 @@ export function WebContact() {
         'Email: ' + field('email'),
         'Phone: ' + field('phone'),
         'Existing website: ' + field('website'),
+        'Design reference: ' + field('inspiration'),
+        'What I like: ' + field('reference-notes'),
         'Service: ' + chosen,
         'Approximate budget: ' + field('budget'),
         'Preferred deadline: ' + field('deadline'),
@@ -460,17 +463,17 @@ export function WebContact() {
       <section className="web-page-lead web-page-lead--contact web-container">
         <span className="web-eyebrow">CONTACT / PERSONAL QUOTES</span>
         <h1>Let's build something<br /><em>for your business.</em></h1>
-        <p>Tell me what you need. I'll review your requirements and provide a personalised, no-obligation quote.</p>
+        <p>{formEnabled ? 'Send a project brief directly through this form.' : 'This form prepares an email. Review it, then send it from your email app or copy it into webmail.'} You can also email me directly.</p>
       </section>
       <section className="web-section web-container web-contact-layout">
         <aside className="web-contact-side" aria-label="Contact and next steps">
           <h2>A straightforward first conversation.</h2>
           <p>You can contact me directly, or fill in a few project details. You won't need a full design brief to get started.</p>
           <div className="web-contact-side__item"><Mail size={20} aria-hidden="true" /><div><strong>Direct email</strong><a href={`mailto:${EMAIL}`}>{EMAIL}</a></div></div>
-          <div className="web-contact-side__item"><Globe2 size={20} aria-hidden="true" /><div><strong>Cheltenham-based · UK-wide</strong><span>Local or remote projects across the United Kingdom.</span></div></div>
+          <div className="web-contact-side__item"><Globe2 size={20} aria-hidden="true" /><div><strong>Cheltenham-based · UK-wide</strong><span>Cheltenham and remote projects across the UK.</span></div></div>
           <div className="web-contact-side__next">
             <strong>What happens after you enquire?</strong>
-            <p>I'll review the details and discuss the design, scope, cost and next steps with you. Any work only begins after you've accepted the written proposal.</p>
+            <p>We’ll discuss your goals and design preferences, check feasibility and dates, and agree the package or custom scope in writing. Any work only begins after you've accepted the written proposal.</p>
           </div>
           <div className="web-contact-side__links"><Link to="/web/services">View packages and pricing <ArrowUpRight size={15} aria-hidden="true" /></Link><Link to="/web/maintenance">Monthly website care <ArrowUpRight size={15} aria-hidden="true" /></Link></div>
           <p className="web-contact-side__note">No obligation to book. You keep ownership of your hosting and domain.</p>
@@ -506,6 +509,7 @@ export function WebContact() {
                   <label>Preferred deadline <span>(optional)</span><input name="deadline" type="date" /></label>
                   <label>Preferred contact method <span>(optional)</span><select name="contact-method" defaultValue="email"><option value="email">Email</option><option value="phone">Phone (if provided)</option><option value="either">Either</option></select></label>
                 </div>
+                <details className="web-reference"><summary>Add a design reference (optional)</summary><label>Inspiration website<input name="inspiration" type="url" maxLength={260} placeholder="https://…" /></label><label>What do you like about it?<textarea name="reference-notes" rows={2} maxLength={500} /></label></details>
                 <label>Tell me about your project *<textarea name="description" rows={5} minLength={15} maxLength={3000} required placeholder="What does your business do? What would you like the website to look like or do?" /></label>
                 <label className="web-consent"><input type="checkbox" name="consent" value="yes" required /><span>I agree to be contacted about this enquiry and understand how my details are used. Read the <Link to="/web/privacy">privacy information</Link>. *</span></label>
                 <button className="web-button web-button--primary web-contact-submit" type="submit" disabled={state === 'submitting'}>{state === 'submitting' ? 'Sending…' : formEnabled ? 'Send Enquiry' : 'Prepare Email Enquiry'} <ArrowUpRight size={18} aria-hidden="true" /></button>
