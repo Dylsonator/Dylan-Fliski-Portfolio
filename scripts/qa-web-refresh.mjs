@@ -37,10 +37,10 @@ try {
         assert((await page.locator('form.web-contact-form input[name="deadline"]').count())===1, 'Optional deadline field present');
         assert((await page.locator('form.web-contact-form').count())===1, 'Enquiry form visible');
         assert((await page.locator('button[type="submit"]').innerText()).includes('Prepare Email Enquiry'), 'Hosted form remains gated');
-        await page.locator('input[name="name"]').fill('Sample User');
-        await page.locator('input[name="email"]').fill('sample@example.com');
-        await page.locator('textarea[name="description"]').fill('I would like a site with a contact page for my small business.');
-        await page.locator('input[name="consent"]').check();
+        await page.locator('form.web-contact-form input[name="name"]').fill('Sample User');
+        await page.locator('form.web-contact-form input[name="email"]').fill('sample@example.com');
+        await page.locator('form.web-contact-form textarea[name="description"]').fill('I would like a site with a contact page for my small business.');
+        await page.locator('form.web-contact-form input[name="consent"]').check();
         await page.locator('form.web-contact-form button[type="submit"]').click();
         await page.locator('.web-contact-draft').waitFor({ state:'visible' });
         const href=await page.locator('.web-contact-draft__actions a[href^="mailto:"]').getAttribute('href');
