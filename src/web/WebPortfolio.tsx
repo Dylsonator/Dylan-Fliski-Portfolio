@@ -70,7 +70,7 @@ function WebFooter() {
       <div className="web-container web-footer__grid">
         <div>
           <strong>Dylan Fliski<span>.</span></strong>
-          <p>Independent web development for small businesses in Cheltenham, Gloucester, Tewkesbury and nearby.</p>
+          <p>Independent web development based in Cheltenham, serving businesses across the UK.</p>
           <div className="web-footer__other-portfolio">
             <span>ALSO BY DYLAN</span>
             <Link className="web-footer__other-link" to="/">
@@ -83,7 +83,7 @@ function WebFooter() {
           <Link to="/web/services">Services & Pricing</Link>
           <Link to="/web/maintenance">Monthly Care</Link>
           <Link to="/web/projects">Projects</Link>
-          <Link to="/web/contact">Get a Quote</Link>
+          <Link to="/web/about">About</Link>
           <Link to="/web/privacy">Privacy</Link>
         </nav>
         <div className="web-footer__contact">
@@ -124,14 +124,14 @@ export function WebHome() {
       <section className="web-hero">
         <div className="web-container web-hero__layout">
           <div className="web-hero__copy">
-            <span className="web-eyebrow"><span className="web-signal" /> INDEPENDENT WEB DEVELOPER · CHELTENHAM</span>
-            <h1>Small Business Websites.<br /><em>Clear Prices.</em><br />Made for Mobile.</h1>
-            <p>I build mobile-friendly websites and improve existing pages for businesses around Cheltenham. Whether it's a new site or a focused fix, we'll agree the scope before work starts.</p>
+            <span className="web-eyebrow"><span className="web-signal" /> CHELTENHAM-BASED · WORKING ACROSS THE UK</span>
+            <h1>Small Business Websites.<br /><em>Clear Prices.</em><br />Built Around You.</h1>
+            <p>Custom websites and practical improvements for businesses across the UK. Designed around your brand, your customers and your goals — optimised for desktop, tablet and mobile.</p>
             <div className="web-actions">
               <Link className="web-button web-button--primary" to="/web/contact">Get a Free Quote <ArrowUpRight size={18} aria-hidden="true" /></Link>
               <Link className="web-button web-button--outline" to="/web/services">View Services & Pricing <ArrowRight size={17} aria-hidden="true" /></Link>
             </div>
-            <div className="web-hero__micro"><CheckCircle2 size={17} aria-hidden="true" /> Clear scope, upfront pricing and a site built around your business.</div>
+            <div className="web-hero__micro"><CheckCircle2 size={17} aria-hidden="true" /> Custom designs · clear pricing · responsive across devices.</div>
           </div>
           <div className="web-hero-visual" aria-hidden="true">
             <div className="web-hero-visual__orbit" />
@@ -152,8 +152,8 @@ export function WebHome() {
       <section className="web-section web-container">
         <SectionIntro eyebrow="01 / WHAT I BUILD" title="The right website for where you are." description="Whether you're starting from scratch or your current site needs work, I'll keep the process straightforward." />
         <div className="web-benefit-grid">
-          <article className="web-benefit"><span><LayoutTemplate aria-hidden="true" /></span><h3>Websites that make sense</h3><p>Clear information, useful contact options and a layout that helps visitors find what they need.</p></article>
-          <article className="web-benefit"><span><MonitorSmartphone aria-hidden="true" /></span><h3>Made for every screen</h3><p>Responsive pages that adapt for customers on phones, tablets and desktop devices.</p></article>
+          <article className="web-benefit"><span><LayoutTemplate aria-hidden="true" /></span><h3>Designed around your business</h3><p>Your colours, branding, content and goals shape the design — not a generic, one-size-fits-all layout.</p></article>
+          <article className="web-benefit"><span><MonitorSmartphone aria-hidden="true" /></span><h3>Built for every screen</h3><p>Easy to navigate on desktop, tablet and mobile, with the right layout for each screen.</p></article>
           <article className="web-benefit"><span><Wrench aria-hidden="true" /></span><h3>Help with existing sites</h3><p>Layout fixes, improvements and practical troubleshooting without rebuilding everything.</p></article>
         </div>
       </section>
@@ -173,8 +173,15 @@ export function WebHome() {
       </section>
 
       <section className="web-section web-container web-home-local">
-        <div><span className="web-eyebrow">BASED IN CHELTENHAM</span><h2>Local businesses,<br />real conversations.</h2><p>I work with independent businesses around Cheltenham, Gloucester and Tewkesbury — from trades and garages to cleaners, landscapers and local service providers.</p></div>
-        <div className="web-local-map"><MapPin size={35} aria-hidden="true" /><strong>CHELTENHAM</strong><span>GLOUCESTER · TEWKESBURY · SURROUNDING AREAS</span></div>
+        <div>
+          <span className="web-eyebrow">CHELTENHAM ROOTS · UK-WIDE PROJECTS</span>
+          <h2>Local roots.<br /><em>Nationwide reach.</em></h2>
+          <p>I work with independent businesses across the UK, helping them build a stronger online presence through custom websites and improvements. Whether you're just down the road or on the other side of the country, the process is equally straightforward.</p>
+        </div>
+        <div className="web-reach-panel" aria-label="Where I work">
+          <div className="web-reach-panel__item"><MapPin size={26} aria-hidden="true" /><div><strong>Based in Cheltenham</strong><span>Local businesses are always welcome.</span></div></div>
+          <div className="web-reach-panel__item"><Globe2 size={26} aria-hidden="true" /><div><strong>Available across the UK</strong><span>Remote discussions, design reviews and project updates.</span></div></div>
+        </div>
       </section>
       <CallToAction />
     </main>
@@ -182,7 +189,7 @@ export function WebHome() {
 }
 
 function CallToAction() {
-  return <section className="web-section web-cta"><div className="web-container web-cta__inner"><div><span className="web-eyebrow">LET'S TALK</span><h2>Got a website in mind?</h2><p>Tell me about your business and what you need. No pressure, just a clear starting point.</p></div><Link className="web-button web-button--light" to="/web/contact">Get a Free Quote <ArrowUpRight size={19} aria-hidden="true" /></Link></div></section>;
+  return <section className="web-section web-cta"><div className="web-container web-cta__inner"><div><h2>Ready to discuss your website?</h2><p>Share your idea and get a personalised, no-obligation quote.</p></div><Link className="web-button web-button--light" to="/web/contact">Get a Free Quote <ArrowUpRight size={19} aria-hidden="true" /></Link></div></section>;
 }
 
 export function WebServices() {
@@ -212,7 +219,24 @@ export function WebServices() {
       </section>
       <AdditionalWebsiteServices />
       <CarePlanTeaser />
-      <section className="web-section web-section--tinted"><div className="web-container"><SectionIntro eyebrow="HOW IT WORKS" title="Straightforward from the start." /><div className="web-steps"><div><span>01</span><h3>Tell me the idea</h3><p>Share your business, goals and what needs building or fixing.</p></div><div><span>02</span><h3>Agree the scope</h3><p>We'll confirm pages, features, revisions and the price before work starts.</p></div><div><span>03</span><h3>Build and review</h3><p>I'll build the agreed site and work through the included revisions with you.</p></div></div></div></section>
+      <section className="web-section web-section--tinted" aria-labelledby="web-process-heading">
+        <div className="web-container">
+          <SectionIntro eyebrow="HOW IT WORKS" title="Your website, from first idea to launch." description="You help shape the design. We agree on the scope and costs before work begins." />
+          <div className="web-steps">
+            <article><span>01</span><h3>Tell me about your business</h3><p>Share your audience, goals, current website and the features you need.</p></article>
+            <article><span>02</span><h3>Shape your design</h3><p>Bring example sites, colours, branding, images or layout ideas. No design in mind? I'll help you explore options.</p></article>
+            <article><span>03</span><h3>Agree the proposal</h3><p>We agree on pages, features, timeline, revisions and price in writing. After signing, the initial 50% is due before work starts.</p></article>
+            <article><span>04</span><h3>Design and development</h3><p>I build your agreed design with usability, accessibility, performance and responsive layouts in mind.</p></article>
+            <article><span>05</span><h3>Preview and refine</h3><p>Review a working preview and request included revisions. The final 50% is due after approval, before handover.</p></article>
+            <article><span>06</span><h3>Launch and ongoing care</h3><p>Receive the agreed files and launch help, with a 90-day bug-fix period and optional monthly care. Your domain and hosting remain yours.</p></article>
+          </div>
+          <div className="web-process-faq" aria-label="Common project questions">
+            <details><summary>What if I don't have a logo or a finished design?</summary><p>That's fine. Share any examples or ideas you have and I can suggest a direction. You provide your preferred imagery and branding where available; we can agree on simple alternatives if needed.</p></details>
+            <details><summary>When are payments and revisions due?</summary><p>The initial 50% is paid after approving the quote and contract, before development begins. You review a preview and request the revisions included in your package. The remaining 50% is due after preview approval and before delivery.</p></details>
+            <details><summary>Who owns hosting and what happens after launch?</summary><p>You own your domain and hosting. The project includes a 90-day bug-fix period on agreed work, with optional monthly maintenance for ongoing changes. Third-party subscriptions are priced separately.</p></details>
+          </div>
+        </div>
+      </section>
       <section className="web-section web-container web-platform-section"><SectionIntro eyebrow="ALSO AVAILABLE" title="Find me on freelance platforms." /><div className="web-platforms">{freelanceProfiles.filter(p => p.url).map(p => <a key={p.name} target="_blank" rel="noopener noreferrer" href={p.url!}><Globe2 size={20} aria-hidden="true" /><span><strong>{p.name}</strong><small>{p.description}</small></span><ExternalLink size={19} aria-hidden="true" /></a>)}<Link to="/web/contact"><Mail size={20} aria-hidden="true" /><span><strong>Contact directly</strong><small>Tell me about your project</small></span><ArrowRight size={19} aria-hidden="true" /></Link></div></section>
       <CallToAction />
     </main>
@@ -325,7 +349,7 @@ export function WebProjectDetail() {
 }
 
 export function WebAbout() {
-  return <main><section className="web-page-lead web-container"><span className="web-eyebrow">ABOUT / INDEPENDENT DEVELOPER</span><h1>A developer, not<br /><em>an agency.</em></h1><p>I'm Dylan — a Cheltenham-based freelance developer building responsive websites with React, TypeScript, JavaScript, HTML and CSS.</p></section><section className="web-section web-container web-about"><div><span className="web-eyebrow">WHY I DO THIS</span><h2>Good websites shouldn't be out of reach.</h2><p>I'm starting my freelance web development work with local small businesses in mind. Whether you need a first website or a better existing one, I focus on clear communication, usable design and a realistic scope.</p><p>My programming background gives me experience with problem-solving, interactive systems and debugging. I'm putting those skills to work in web development too, without pretending I've already got a long list of commercial website clients.</p><Link className="web-button web-button--primary" to="/web/contact">Talk About Your Website <ArrowRight size={17} /></Link></div><aside><span className="web-eyebrow">TOOLKIT</span><h3>What I work with</h3><div className="web-about__skills">{['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Responsive Design', 'Frontend Development', 'Accessibility Basics', 'Git / GitHub', 'Bug Fixing'].map(s => <span key={s}>{s}</span>)}</div><div className="web-about__location"><MapPin size={18} /> Cheltenham, Gloucestershire, UK</div></aside></section><CallToAction /></main>;
+  return <main><section className="web-page-lead web-container"><span className="web-eyebrow">ABOUT / INDEPENDENT DEVELOPER</span><h1>A developer, not<br /><em>an agency.</em></h1><p>I'm Dylan — a Cheltenham-based freelance developer designing and building websites for businesses across the UK with React, TypeScript, JavaScript, HTML and CSS.</p></section><section className="web-section web-container web-about"><div><span className="web-eyebrow">WHY I DO THIS</span><h2>Good websites shouldn't be out of reach.</h2><p>I work with independent businesses locally and across the UK. Whether you need a first website or improvements to an existing one, I focus on clear communication, individual design and a realistic agreed scope.</p><p>My programming background gives me experience with problem-solving, interactive systems and debugging. I'm putting those skills to work in web development too, without pretending I've already got a long list of commercial website clients.</p><Link className="web-button web-button--primary" to="/web/contact">Talk About Your Website <ArrowRight size={17} /></Link></div><aside><span className="web-eyebrow">TOOLKIT</span><h3>What I work with</h3><div className="web-about__skills">{['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Responsive Design', 'Frontend Development', 'Accessibility Basics', 'Git / GitHub', 'Bug Fixing'].map(s => <span key={s}>{s}</span>)}</div><div className="web-about__location"><MapPin size={18} aria-hidden="true" /> Cheltenham-based · working across the UK</div></aside></section><CallToAction /></main>;
 }
 
 const formEnabled = import.meta.env.VITE_WEB_FORM_PROVIDER === 'netlify';
