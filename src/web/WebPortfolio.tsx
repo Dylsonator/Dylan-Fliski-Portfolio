@@ -354,59 +354,82 @@ export function WebAbout() {
 
 const formEnabled = import.meta.env.VITE_WEB_FORM_PROVIDER === 'netlify';
 
-/** One list for package, additional service and monthly-care enquiries. */
+/** Keep enquiry choices tied to the packages, add-ons and care plans already published. */
 const serviceChoices = [
-  { value: '', name: 'Select a service' },
+  { value: '', name: 'Choose what you need' },
+  { value: 'new-website', name: 'New website — help me choose a package' },
   ...websitePackages.map(pkg => ({ value: pkg.id, name: `${pkg.name} — £${pkg.priceGBP}` })),
+  { value: 'website-improvements', name: 'Website improvements — advice needed' },
   ...extraServices.map(item => ({ value: item.id, name: `${item.name} — £${item.minGBP}–£${item.maxGBP}` })),
   ...carePlans.map(plan => ({ value: plan.id, name: `${plan.name} — £${plan.monthlyGBP}/month` })),
-  { value: 'unsure', name: 'Other / Not Sure' },
+  { value: 'unsure', name: 'Not sure yet — I would like advice' },
 ];
 
-type FormState = 'idle' | 'submitting' | 'success' | 'error';
+type FormState = 'idle' | 'ready' | 'submitting' | 'success' | 'error';
+type EmailDraft = { subject: string; body: string; href: string };
 
 /**
- * Netlify Forms submission is deliberately off by default. Enable it only after
- * form detection, provider spam controls and delivery notifications are tested.
- * React validation improves UX but does not replace provider-side checks.
+ * Netlify Forms is NOT activated until detection, spam checks and delivery
+ * notifications are tested. Until then this form prepares a genuine email,
+ * which the visitor must review and send using their own email application.
  */
 export function WebContact() {
   const [state, setState] = useState<FormState>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [emailDraft, setEmailDraft] = useState<EmailDraft | null>(null);
+  const [copied, setCopied] = useState(false);
   const { search } = useLocation();
   const query = new URLSearchParams(search);
-  // Legacy links with ?package= remain compatible. All identifiers are allowlisted.
+  // Keep legacy ?package= links and allowlist every preselected option.
   const candidate = query.get('service') ?? query.get('package') ?? '';
   const defaultService = serviceChoices.some(choice => choice.value === candidate) ? candidate : '';
   const [selectedService, setSelectedService] = useState(defaultService);
-  useEffect(() => setSelectedService(defaultService), [defaultService]);
-  const serviceName = defaultService ? serviceChoices.find(choice => choice.value === defaultService)?.name : null;
-  const emailSubject = serviceName ? 'Website enquiry: ' + serviceName : 'Website project enquiry';
-  const emailHref = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(emailSubject);
+  useEffect(() => { setSelectedService(defaultService); setEmailDraft(null); }, [defaultService]);
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!formEnabled || state === 'submitting') return;
+    if (state === 'submitting') return;
     const element = event.currentTarget;
     const data = new FormData(element);
     if (String(data.get('bot-field') ?? '').trim()) {
-      setState('error');
-      setErrorMessage('Please try again or contact me by email.');
-      return;
+      setState('error'); setErrorMessage('Please try again or contact me by email.'); return;
     }
-    // An allowlist here guards against accidental or modified values in the UI.
     const selected = String(data.get('service') ?? '');
     if (!serviceChoices.some(choice => choice.value === selected && selected !== '')) {
-      setState('error');
-      setErrorMessage('Please select a valid service.');
+      setState('error'); setErrorMessage('Please select a valid website service.'); return;
+    }
+    if (String(data.get('description') ?? '').trim().length < 15) {
+      setState('error'); setErrorMessage('Please add a little more detail about the project.'); return;
+    }
+    setErrorMessage('');
+    if (!formEnabled) {
+      const field = (key: string) => String(data.get(key) ?? '').trim() || 'Not provided';
+      const chosen = serviceChoices.find(choice => choice.value === selected)?.name ?? 'Website enquiry';
+      const subject = 'Website enquiry: ' + chosen;
+      const body = [
+        'Hello Dylan,', '',
+        'I would like to enquire about a website project.', '',
+        'Name: ' + field('name'),
+        'Business: ' + field('business'),
+        'Email: ' + field('email'),
+        'Phone: ' + field('phone'),
+        'Existing website: ' + field('website'),
+        'Service: ' + chosen,
+        'Approximate budget: ' + field('budget'),
+        'Preferred deadline: ' + field('deadline'),
+        'Preferred contact: ' + field('contact-method'),
+        '', 'Project details:', field('description'),
+      ].join('\n');
+      setEmailDraft({ subject, body, href: 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body) });
+      setCopied(false);
+      setState('ready');
       return;
     }
     setState('submitting');
-    setErrorMessage('');
     const body = new URLSearchParams();
     data.forEach((value, key) => { if (typeof value === 'string') body.append(key, value); });
     body.set('form-name', 'web-enquiry');
-    body.set('submitted-at', new Date().toISOString()); // Netlify also records its own receipt timestamp.
+    body.set('submitted-at', new Date().toISOString());
 
     try {
       const response = await fetch('/', {
@@ -414,54 +437,58 @@ export function WebContact() {
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: body.toString(),
       });
-      if (!response.ok) throw new Error(`Form provider returned ${response.status}`);
+      if (!response.ok) throw new Error('Submission service returned ' + response.status);
       setState('success');
       element.reset();
+      setEmailDraft(null);
     } catch {
       setState('error');
-      setErrorMessage('Submission could not be confirmed. Please email me directly instead.');
+      setErrorMessage('Your enquiry could not be confirmed. Your details are still here. Please try again or email me directly.');
     }
+  };
+
+  const copyDraft = async () => {
+    if (!emailDraft) return;
+    try {
+      await navigator.clipboard.writeText('Subject: ' + emailDraft.subject + '\n\n' + emailDraft.body);
+      setCopied(true);
+    } catch { setCopied(false); }
   };
 
   return (
     <main>
-      <section className="web-page-lead web-container">
-        <span className="web-eyebrow">CONTACT / FREE QUOTE</span>
-        <h1>Tell me what<br /><em>you have in mind.</em></h1>
-        <p>A few details about your business and the work you need help with. I'll confirm the scope and price before you commit to anything.</p>
+      <section className="web-page-lead web-page-lead--contact web-container">
+        <span className="web-eyebrow">CONTACT / PERSONAL QUOTES</span>
+        <h1>Let's build something<br /><em>for your business.</em></h1>
+        <p>Tell me what you need. I'll review your requirements and provide a personalised, no-obligation quote.</p>
       </section>
       <section className="web-section web-container web-contact-layout">
-        <div className="web-contact-side">
-          <span className="web-eyebrow">LET'S TALK ABOUT IT</span>
-          <h2>A good project starts with a conversation.</h2>
-          <p>Need a website from scratch, a small improvement or ongoing help? Tell me what you're working with.</p>
-          <div className="web-contact-side__item"><Mail size={20} aria-hidden="true" /><div><strong>Email me directly</strong><a href={`mailto:${EMAIL}`}>{EMAIL}</a></div></div>
-          <div className="web-contact-side__item"><MapPin size={20} aria-hidden="true" /><div><strong>Based in Cheltenham</strong><span>Working with local UK businesses</span></div></div>
-          <p className="web-contact-side__note">No obligation to book. A personalised quote depends on your site and what needs doing.</p>
-        </div>
+        <aside className="web-contact-side" aria-label="Contact and next steps">
+          <h2>A straightforward first conversation.</h2>
+          <p>You can contact me directly, or fill in a few project details. You won't need a full design brief to get started.</p>
+          <div className="web-contact-side__item"><Mail size={20} aria-hidden="true" /><div><strong>Direct email</strong><a href={`mailto:${EMAIL}`}>{EMAIL}</a></div></div>
+          <div className="web-contact-side__item"><Globe2 size={20} aria-hidden="true" /><div><strong>Cheltenham-based · UK-wide</strong><span>Local or remote projects across the United Kingdom.</span></div></div>
+          <div className="web-contact-side__next">
+            <strong>What happens after you enquire?</strong>
+            <p>I'll review the details and discuss the design, scope, cost and next steps with you. Any work only begins after you've accepted the written proposal.</p>
+          </div>
+          <div className="web-contact-side__links"><Link to="/web/services">View packages and pricing <ArrowUpRight size={15} aria-hidden="true" /></Link><Link to="/web/maintenance">Monthly website care <ArrowUpRight size={15} aria-hidden="true" /></Link></div>
+          <p className="web-contact-side__note">No obligation to book. You keep ownership of your hosting and domain.</p>
+        </aside>
         <div className="web-contact-form-wrap">
           {state === 'success' ? (
             <div className="web-form-feedback web-form-feedback--success" role="status">
               <CheckCircle2 size={34} aria-hidden="true" />
               <h2>Enquiry received by the form service</h2>
-              <p>Netlify accepted your submission. Email notifications depend on the hosting configuration, so this is not an email-delivery guarantee.</p>
+              <p>The form service accepted your submission. An email notification is only confirmed once hosting notifications are verified.</p>
               <button type="button" className="web-button web-button--outline" onClick={() => setState('idle')}>Send another enquiry</button>
             </div>
           ) : (
             <>
-              <div className="web-contact-form__intro"><h2>Project enquiry</h2>{formEnabled && <span>Fields marked * are required.</span>}</div>
-              {!formEnabled ? (
-                <section className="web-email-fallback" aria-label="Email enquiry">
-                  <span className="web-eyebrow">EMAIL ENQUIRIES</span>
-                  <h3>Tell me what your website needs.</h3>
-                  <p>The online form is being set up. For now, email me about your business, the work you're considering and any budget or deadline. I'll reply when I'm available.</p>
-                  <a className="web-button web-button--primary" href={emailHref}><Mail size={18} aria-hidden="true" /> Start an Email</a>
-                  <p className="web-email-fallback__address">Or write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
-                </section>
-              ) : (
-              <form name="web-enquiry" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" className="web-contact-form" onSubmit={submit}>
+              <div className="web-contact-form__intro"><h2>Tell me about your project</h2><span>Fields marked * are required</span></div>
+              <form name="web-enquiry" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" className="web-contact-form" onSubmit={submit} onChange={() => { if (!formEnabled && emailDraft) { setEmailDraft(null); setState('idle'); } }}>
                 <input type="hidden" name="form-name" value="web-enquiry" />
-                <p className="web-honeypot"><label>Leave this field empty <input name="bot-field" tabIndex={-1} autoComplete="off" /></label></p>
+                <p className="web-honeypot" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabIndex={-1} autoComplete="off" /></label></p>
                 <div className="web-form-two">
                   <label>Full name *<input name="name" type="text" autoComplete="name" maxLength={120} required placeholder="Your name" /></label>
                   <label>Business name <span>(optional)</span><input name="business" type="text" autoComplete="organization" maxLength={120} placeholder="Business name" /></label>
@@ -472,16 +499,30 @@ export function WebContact() {
                 </div>
                 <label>Existing website <span>(optional)</span><input name="website" type="url" maxLength={260} placeholder="https://..." inputMode="url" /></label>
                 <div className="web-form-two">
-                  <label>Service of interest *<select name="service" value={selectedService} onChange={event => setSelectedService(event.target.value)} required>{serviceChoices.map(choice => <option value={choice.value} key={choice.value}>{choice.name}</option>)}</select></label>
-                  <label>Approximate budget <span>(optional)</span><select name="budget" defaultValue=""><option value="">Prefer not to say</option><option value="under-150">Under £150</option><option value="150-250">£150–£250</option><option value="250-350">£250–£350</option><option value="350-plus">Over £350</option><option value="unsure">Not sure yet</option></select></label>
+                  <label>What do you need? *<select name="service" value={selectedService} onChange={event => setSelectedService(event.target.value)} required>{serviceChoices.map(choice => <option value={choice.value} key={choice.value}>{choice.name}</option>)}</select></label>
+                  <label>Approximate budget <span>(optional)</span><select name="budget" defaultValue=""><option value="">Prefer not to say</option><option value="under-79">Under £79</option><option value="79-149">£79–£149</option><option value="150-249">£150–£249</option><option value="250-349">£250–£349</option><option value="over-349">Over £349</option><option value="unsure">Unsure / need advice</option></select></label>
                 </div>
-                <label>Preferred contact method <span>(optional)</span><select name="contact-method" defaultValue="email"><option value="email">Email</option><option value="phone">Phone (if provided)</option><option value="either">Either</option></select></label>
-                <label>Tell me about your project *<textarea name="description" rows={6} minLength={15} maxLength={5000} required placeholder="What does your business do? What needs building, improving or fixing? Any deadlines I should know about?" /></label>
-                <label className="web-consent"><input type="checkbox" name="consent" value="yes" required /><span>I agree to be contacted about this enquiry and understand that my details will be used to respond. See the <Link to="/web/privacy">privacy information</Link>. *</span></label>
-                <button className="web-button web-button--primary web-contact-submit" type="submit" disabled={!formEnabled || state === 'submitting'}>{state === 'submitting' ? 'Sending…' : 'Send Enquiry'} <ArrowUpRight size={18} aria-hidden="true" /></button>
+                <div className="web-form-two">
+                  <label>Preferred deadline <span>(optional)</span><input name="deadline" type="date" /></label>
+                  <label>Preferred contact method <span>(optional)</span><select name="contact-method" defaultValue="email"><option value="email">Email</option><option value="phone">Phone (if provided)</option><option value="either">Either</option></select></label>
+                </div>
+                <label>Tell me about your project *<textarea name="description" rows={5} minLength={15} maxLength={3000} required placeholder="What does your business do? What would you like the website to look like or do?" /></label>
+                <label className="web-consent"><input type="checkbox" name="consent" value="yes" required /><span>I agree to be contacted about this enquiry and understand how my details are used. Read the <Link to="/web/privacy">privacy information</Link>. *</span></label>
+                <button className="web-button web-button--primary web-contact-submit" type="submit" disabled={state === 'submitting'}>{state === 'submitting' ? 'Sending…' : formEnabled ? 'Send Enquiry' : 'Prepare Email Enquiry'} <ArrowUpRight size={18} aria-hidden="true" /></button>
+                {!formEnabled && <p className="web-contact-form__help">Your details stay in your browser until you choose to open your email app and send the message. Nothing is submitted automatically.</p>}
                 {state === 'error' && <p className="web-form-feedback--error" role="alert">{errorMessage}</p>}
                 <p className="web-contact-form__disclaimer">Please don't send passwords, payment details or sensitive personal information.</p>
               </form>
+              {!formEnabled && emailDraft && (
+                <section className="web-contact-draft" aria-label="Prepared email enquiry" aria-live="polite">
+                  <h3>Your enquiry is ready to send</h3>
+                  <p>Open your email application, review the prepared message, then press Send. If no email app opens, you can copy the details instead.</p>
+                  <div className="web-contact-draft__actions">
+                    <a className="web-button web-button--primary" href={emailDraft.href}><Mail size={17} aria-hidden="true" /> Open Email App</a>
+                    <button className="web-button web-button--outline" type="button" onClick={copyDraft}>{copied ? 'Details copied' : 'Copy Enquiry'}</button>
+                  </div>
+                  <details><summary>Preview your message</summary><textarea readOnly rows={7} value={'Subject: ' + emailDraft.subject + '\n\n' + emailDraft.body} aria-label="Prepared email text" /></details>
+                </section>
               )}
             </>
           )}
