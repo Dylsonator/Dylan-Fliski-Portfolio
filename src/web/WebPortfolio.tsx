@@ -1,3 +1,4 @@
+import { demoCatalog } from './demoCatalog';
 import { measure } from './measurement';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
@@ -396,11 +397,12 @@ export function WebContact() {
   const started = useRef(false);
   const { search } = useLocation();
   const query = new URLSearchParams(search);
+  const demo = demoCatalog.find(item => item.slug === query.get('demo'));
   // Keep legacy ?package= links and allowlist every preselected option.
   const candidate = query.get('service') ?? query.get('package') ?? '';
   const defaultService = serviceChoices.some(choice => choice.value === candidate) ? candidate : '';
   const [selectedService, setSelectedService] = useState(defaultService);
-  useEffect(() => { setSelectedService(defaultService); setEmailDraft(null); }, [defaultService]);
+  useEffect(() => { setSelectedService(defaultService); setEmailDraft(null); }, [defaultService, demo]);
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -507,6 +509,7 @@ export function WebContact() {
               <div className="web-contact-form__intro"><h2>Tell me about your project</h2><span>Fields marked * are required</span></div>
               <form onFocus={()=>{ if (!started.current) { started.current=true; measure('form-start'); } }} name="web-enquiry"  method="POST" data-netlify="true" data-netlify-honeypot="bot-field" className="web-contact-form" onSubmit={submit} onChange={() => { if (!formEnabled && emailDraft) { setEmailDraft(null); setState('idle'); } }}>
                 <input type="hidden" name="form-name" value="web-enquiry" />
+                {demo && <p><strong>Demo reference: {demo.title}</strong><br/>{demo.scope}</p>}
                 <p className="web-honeypot" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabIndex={-1} autoComplete="off" /></label></p>
                 <div className="web-form-two">
                   <label>Full name *<input name="name" type="text" autoComplete="name" maxLength={120} required placeholder="Your name" /></label>
@@ -525,7 +528,7 @@ export function WebContact() {
                   <label>Preferred deadline <span>(optional)</span><input name="deadline" type="date" /></label>
                   <label>Preferred contact method <span>(optional)</span><select name="contact-method" defaultValue="email"><option value="email">Email</option><option value="phone">Phone (if provided)</option><option value="either">Either</option></select></label>
                 </div>
-                <details className="web-reference"><summary>Add a design reference (optional)</summary><label>Inspiration website<input name="inspiration" type="url" maxLength={260} placeholder="https://…" /></label><label>What do you like about it?<textarea name="reference-notes" rows={2} maxLength={500} /></label></details>
+                <details className="web-reference"><summary>Add a design reference (optional)</summary><label>Inspiration website<input key={demo?.slug || 'manual'} defaultValue={demo ? 'https://dylanfliski.com/web/examples/'+demo.slug+'/' : ''} name="inspiration" type="url" maxLength={260} placeholder="https://…" /></label><label>What do you like about it?<textarea name="reference-notes" rows={2} maxLength={500} /></label></details>
                 <label>Tell me about your project *<textarea name="description" rows={5} minLength={15} maxLength={3000} required placeholder="What does your business do? What would you like the website to look like or do?" /></label>
                 <label className="web-consent"><input type="checkbox" name="consent" value="yes" required /><span>I agree to be contacted about this enquiry and understand how my details are used. Read the <Link to="/web/privacy">privacy information</Link>. *</span></label>
                 <button className="web-button web-button--primary web-contact-submit" type="submit" disabled={state === 'submitting'}>{state === 'submitting' ? 'Sending…' : formEnabled ? 'Send Enquiry' : 'Prepare Email Enquiry'} <ArrowUpRight size={18} aria-hidden="true" /></button>
