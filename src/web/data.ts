@@ -158,7 +158,7 @@ export const webProjects: WebProject[] = [
         image: '/images/portfolio/captures/web-home.jpg',
         alt: 'Actual Web Development homepage with cream and green styling, small-business website headline, quote action and responsive-site illustration.',
         title: 'Service-focused homepage',
-        what: 'The landing page introduces bespoke website development for UK businesses, shows the developer's Cheltenham base and provides direct routes to pricing and enquiries.',
+        what: 'The landing page introduces bespoke website development for UK businesses, shows my Cheltenham base and provides direct routes to pricing and enquiries.',
         why: 'Small-business visitors need to understand the service and next step quickly, rather than navigate a technical programmer résumé or a vague agency-style pitch.',
         how: 'I created a separate React layout for the web business, with its own cream-and-green CSS design system, responsive grid, decorative desktop-and-phone illustration and React Router calls to action.',
       },
