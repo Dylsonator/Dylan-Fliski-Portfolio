@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import handle from '../netlify/functions/web-enquiry.mjs';
+const data={name:'Example',email:'audit@example.invalid',service:'starter',description:'Example enquiry for testing',consent:'yes'};
+const send=(values)=>handle(new Request('https://preview.example/api/web-enquiry',{method:'POST',headers:{origin:'https://preview.example','content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams(values)}));
+delete process.env.ENQUIRY_DELIVERY_ENABLED;
+assert.equal((await send(data)).status,503);
+for(const bad of [{email:'bad'},{consent:''},{service:'unknown'},{'bot-field':'filled'},{inspiration:'javascript:alert(1)'},{description:'x'}]) assert.equal((await send({...data,...bad})).status,422);
+Object.assign(process.env,{ENQUIRY_DELIVERY_ENABLED:'true',ENQUIRY_FROM:'test@example.invalid',ENQUIRY_API_KEY:'mock'});
+globalThis.fetch=async()=>Response.json({id:'simulated-receipt'});
+assert.equal((await send(data)).status,202);
+globalThis.fetch=async()=>new Response('<html>Unrelated SPA response</html>');
+assert.equal((await send(data)).status,502);
+console.log('9 adapter scenarios passed, including non-JSON upstream response rejection.');

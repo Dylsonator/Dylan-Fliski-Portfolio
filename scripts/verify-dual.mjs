@@ -57,8 +57,8 @@ check(file('src/style.css').includes('.project-work-tabs button.active'), 'Games
 for (const p of [79, 149, 249, 349]) check(data.includes(`priceGBP: ${p}`), `Introductory rate £${p}`);
 check(html.includes('data-netlify="true"') && html.includes('name="web-enquiry"'), 'Static hosted form blueprint detected');
 for (const input of ['name','business','email','phone','website','service','budget','deadline','contact-method','description','consent','bot-field']) check(html.includes(`name="${input}"`) && web.includes(`name="${input}"`), `Form field present in HTML blueprint and React: ${input}`);
-check(web.includes("import.meta.env.VITE_WEB_FORM_PROVIDER === 'netlify'"), 'Form disabled unless explicitly configured');
-check(html.includes('name="submitted-at"') && web.includes("body.set('submitted-at'"), 'Submission timestamp sent to Netlify');
+check(web.includes("import.meta.env.VITE_WEB_FORM_PROVIDER === 'verified-api'"), 'Form disabled unless explicitly configured');
+check(html.includes('name="submitted-at"') && web.includes("body.set('submitted-at'"), 'Submission timestamp present in hosted request');
 check(web.includes("query.get('service') ?? query.get('package')") && web.includes('serviceChoices.some'), 'Service selection is allowlisted and accepts legacy package links');
 check(web.includes('value={selectedService}') && web.includes('setSelectedService(defaultService)'), 'Service choice updates when contact URL changes');
 check(web.includes('web-contact-draft') && web.includes('emailDraft') && web.includes('mailto:'), 'Before Netlify verification, enquiry form prepares a reviewable email for users to send');
@@ -95,7 +95,7 @@ for (const [id, price] of [['essential-care',15],['business-care',29],['priority
 }
 check(routes.includes('path="maintenance"') && catalog.includes('WebMaintenance'), 'Monthly care route enabled');
 check(catalog.includes('quotePath(service.id)') && catalog.includes('quotePath(plan.id)'), 'Every optional service and care plan has a quote action');
-check(file('src/dual/SeoManager.tsx').includes("normalised.startsWith('/web/services/')"), 'Dedicated SEO metadata for each service page');
+check(file('src/dual/metadata.ts').includes("normalised.startsWith('/web/services/')"), 'Dedicated SEO metadata for each service page');
 for (const name of ['bus-stop.webp','bus-interior.webp','ticket.webp','fire-wide.webp','fire-detail.webp']) {
   check(existsSync(join(root, gameMedia, name)) && projects.includes(`/images/gallery/last-service/${name}`), `Authentic Last Service screenshot: ${name}`);
 }

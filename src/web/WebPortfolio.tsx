@@ -367,7 +367,7 @@ export function WebAbout() {
   return <main><section className="web-page-lead web-container"><span className="web-eyebrow">ABOUT / INDEPENDENT DEVELOPER</span><h1>A developer, not<br /><em>an agency.</em></h1><p>I'm Dylan — a Cheltenham-based freelance developer designing and building websites for businesses across the UK with React, TypeScript, JavaScript, HTML and CSS.</p></section><section className="web-section web-container web-about"><div><span className="web-eyebrow">WHY I DO THIS</span><h2>Good websites shouldn't be out of reach.</h2><p>I work with independent businesses locally and across the UK. Whether you need a first website or improvements to an existing one, I focus on clear communication, individual design and a realistic agreed scope.</p><p>My programming background gives me experience with problem-solving, interactive systems and debugging. I'm putting those skills to work in web development too, without pretending I've already got a long list of commercial website clients.</p><Link className="web-button web-button--primary" to="/web/contact">Talk About Your Website <ArrowRight size={17} /></Link></div><aside><span className="web-eyebrow">TOOLKIT</span><h3>What I work with</h3><div className="web-about__skills">{['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Responsive Design', 'Frontend Development', 'Accessibility Basics', 'Git / GitHub', 'Bug Fixing'].map(s => <span key={s}>{s}</span>)}</div><div className="web-about__location"><MapPin size={18} aria-hidden="true" /> Cheltenham-based · working across the UK</div></aside></section><CallToAction /></main>;
 }
 
-const formEnabled = import.meta.env.VITE_WEB_FORM_PROVIDER === 'netlify';
+const formEnabled = import.meta.env.VITE_WEB_FORM_PROVIDER === 'verified-api';
 
 /** Keep enquiry choices tied to the packages, add-ons and care plans already published. */
 const serviceChoices = [
@@ -450,12 +450,12 @@ export function WebContact() {
     body.set('submitted-at', new Date().toISOString());
 
     try {
-      const response = await fetch('/', {
+      const response = await fetch('/api/web-enquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: body.toString(),
       });
-      if (!response.ok) throw new Error('Submission service returned ' + response.status);
+      if (response.status !== 202 || (await response.json()).accepted !== true) throw new Error('Submission service returned ' + response.status);
       measure('submission-accepted', selected);
       setState('success');
       element.reset();
@@ -499,7 +499,7 @@ export function WebContact() {
             <div className="web-form-feedback web-form-feedback--success" role="status">
               <CheckCircle2 size={34} aria-hidden="true" />
               <h2>Enquiry received by the form service</h2>
-              <p>The form service accepted your submission. An email notification is only confirmed once hosting notifications are verified.</p>
+              <p>The form service accepted your submission. Your enquiry was accepted for email delivery to Dylan.</p>
               <button type="button" className="web-button web-button--outline" onClick={() => setState('idle')}>Send another enquiry</button>
             </div>
           ) : (
@@ -553,7 +553,7 @@ export function WebContact() {
 }
 
 export function WebPrivacy() {
-  return <main className="web-container web-privacy"><Link className="web-back-link" to="/web/contact"><ArrowLeft size={16} /> Back to enquiries</Link><span className="web-eyebrow">PRIVACY / WEB ENQUIRIES</span><h1>Privacy information.</h1><div className="web-privacy__content"><h2>Who handles your enquiry?</h2><p>Dylan Fliski, an independent developer based in Cheltenham, United Kingdom. Contact: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p><h2>What do you send?</h2><p>The enquiry page asks for your name, email, service of interest and project description, plus optional business name, phone, existing website, budget, deadline, preferred contact method and design references. It also asks for consent to respond. Until a hosted form is verified, those details are used in your browser to prepare an email for you to review and send; they are not sent automatically.</p><h2>Why and where?</h2><p>I use enquiry details to respond to you, discuss possible work and keep relevant correspondence. If you choose to send the prepared email, your email provider and mine process that message. When a verified hosted form is enabled, Netlify Forms may process and store submitted data. Netlify email notifications are not guaranteed until configured and tested.</p><h2>Retention and your choices</h2><p>I intend to keep enquiry details only for as long as reasonably necessary for the conversation, any agreed work and applicable record-keeping requirements. You can request access, correction or deletion of your enquiry information by emailing me. Requests will be assessed against any legal obligations to retain information.</p><h2>Before submitting</h2><p>Do not include passwords, payment information or sensitive personal details. Preparing an email does not send it: review the draft and press Send in your email app. You can contact me directly instead.</p></div></main>;
+  return <main className="web-container web-privacy"><Link className="web-back-link" to="/web/contact"><ArrowLeft size={16} /> Back to enquiries</Link><span className="web-eyebrow">PRIVACY / WEB ENQUIRIES</span><h1>Privacy information.</h1><div className="web-privacy__content"><h2>Who handles your enquiry?</h2><p>Dylan Fliski, an independent developer based in Cheltenham, United Kingdom. Contact: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p><h2>What do you send?</h2><p>The enquiry page asks for your name, email, service of interest and project description, plus optional business name, phone, existing website, budget, deadline, preferred contact method and design references. It also asks for consent to respond. Until a hosted form is verified, those details are used in your browser to prepare an email for you to review and send; they are not sent automatically.</p><h2>Why and where?</h2><p>I use enquiry details to respond to you, discuss possible work and keep relevant correspondence. If you choose to send the prepared email, your email provider and mine process that message. If direct submission is enabled, Netlify processes the request and Resend transfers the enquiry to my email provider.</p><h2>Retention and your choices</h2><p>I intend to keep enquiry details only for as long as reasonably necessary for the conversation, any agreed work and applicable record-keeping requirements. You can request access, correction or deletion of your enquiry information by emailing me. Requests will be assessed against any legal obligations to retain information.</p><h2>Before submitting</h2><p>Do not include passwords, payment information or sensitive personal details. Preparing an email does not send it: review the draft and press Send in your email app. You can contact me directly instead.</p></div></main>;
 }
 
 /** Unmatched web URLs stay in the web design without linking to the games portfolio. */
