@@ -5,5 +5,22 @@
 /contact /games/contact 301
 /services /web/services 301
 
+/web /web/index.html 200
+/web/about /web/about/index.html 200
+/web/contact /web/contact/index.html 200
+/web/demos /web/demos/index.html 200
+/web/maintenance /web/maintenance/index.html 200
+/web/privacy /web/privacy/index.html 200
+/web/projects /web/projects/index.html 200
+/web/projects/games-programming-portfolio /web/projects/games-programming-portfolio/index.html 200
+/web/projects/web-development-portfolio /web/projects/web-development-portfolio/index.html 200
+/web/services /web/services/index.html 200
+/web/services/booking-systems /web/services/booking-systems/index.html 200
+/web/services/contact-forms /web/services/contact-forms/index.html 200
+/web/services/galleries /web/services/galleries/index.html 200
+/web/services/google-business-profile /web/services/google-business-profile/index.html 200
+/web/services/local-seo /web/services/local-seo/index.html 200
+/web/services/speed-optimisation /web/services/speed-optimisation/index.html 200
+
 # React Router handles the new dual-portfolio routes.
 /* /index.html 200

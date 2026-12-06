@@ -7,6 +7,14 @@ function routeDocuments(): Plugin {
   return {
     name: 'freelance-route-documents',
     enforce: 'post',
+    configurePreviewServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        const url = new URL(req.url || '/', 'http://localhost');
+        const path = url.pathname.replace(/\/$/, '');
+        if (freelancePaths.includes(path)) req.url = path + '/index.html' + url.search;
+        next();
+      });
+    },
     generateBundle(_, bundle) {
       const index = bundle['index.html'];
       if (!index || index.type !== 'asset') throw new Error('Missing SPA entry document');

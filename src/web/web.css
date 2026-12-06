@@ -287,7 +287,7 @@
 .web-about h3 { font-size: 27px; margin: 12px 0 20px; }
 .web-about__skills { display: flex; flex-wrap: wrap; gap: 8px; }
 .web-about__skills > span { padding: 7px 11px; background: #fff; border: 1px solid #d7e2d8; border-radius: 7px; font-size: 12px; font-weight: 700; color: #386859; }
-.web-about__location { display: flex; align-items: center; gap: 9px; color: #447b69; font-size: 12px; font-weight: 700; margin-top: 27px; }
+.web-about__location { display: flex; align-items: center; gap: 9px; color: #345b4d; font-size: 12px; font-weight: 700; margin-top: 27px; }
 .web-page-lead--contact { padding-block: 48px 12px; }
 .web-page-lead--contact h1 { font-size: clamp(40px, 5vw, 61px); margin: 12px 0 15px; }
 .web-contact-layout { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 6%; padding-top: 24px; padding-bottom: 72px; }
