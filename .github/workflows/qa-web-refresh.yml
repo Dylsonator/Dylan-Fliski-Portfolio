@@ -1,0 +1,56 @@
+name: Temporary web portfolio visual QA
+
+on:
+  push:
+    branches: [uk-wide-web-conversion-refresh-2026-12-06]
+    paths:
+      - scripts/qa-web-refresh.mjs
+      - .github/workflows/qa-web-refresh.yml
+
+permissions:
+  contents: write
+
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout feature branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Install temporary browser tooling
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Build portfolio
+        run: npm run build
+      - name: Screenshot current site and test 3 viewport widths
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 >/tmp/portfolio-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          node scripts/capture-portfolio-pages.mjs
+          node scripts/qa-web-refresh.mjs
+      - name: Upload mobile, tablet and desktop QA screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: uk-wide-web-responsive-qa
+          path: tmp/web-qa/*.jpg
+          if-no-files-found: warn
+      - name: Commit updated web case-study captures to feature branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images/portfolio/captures/web-home.jpg public/images/portfolio/captures/web-services.jpg public/images/portfolio/captures/web-contact.jpg
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh authentic web portfolio screenshots after UK-wide redesign"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
