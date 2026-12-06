@@ -1,7 +1,7 @@
 """Run against a local production preview. AXE_JS optionally points to axe-core. No emails sent."""
 import os,json,sys
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 base=os.environ.get('PREVIEW_URL','http://127.0.0.1:4188')
 dest=Path(os.environ.get('REVIEW_OUTPUT','../verification')); (dest/'screenshots').mkdir(parents=True,exist_ok=True)
 widths=[(1920,1080),(1440,900),(1024,800),(768,1024),(390,844),(360,800)]
@@ -91,7 +91,7 @@ with sync_playwright() as w:
    p.keyboard.press('ArrowRight');assert 'Fold in white' in p.locator('dialog p').inner_text()
    p.keyboard.press('Escape');assert opener.evaluate('e=>e===document.activeElement')
    visit('built-lines/#plate-8');p.locator('#print-frame').click()
-   assert p.locator('[name=frame]').input_value()=='8'
+   expect(p.locator('[name=frame]')).to_have_value('8')
    choose('size','A2 matte');submit();assert 'Blue arcades' in p.locator('output').inner_text()
   if slug == 'studio':
    visit('stylists/');p.get_by_role('link',name='Choose Eden').click()
