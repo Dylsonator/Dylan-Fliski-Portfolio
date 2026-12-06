@@ -113,3 +113,34 @@ dialog img{object-fit:contain;max-height:65dvh;margin:.5rem 0}dialog .controls{m
 @media(prefers-reduced-motion:no-preference){#basket-drawer[open]{animation:arrive .2s ease-out}.seasonal[open] p{animation:appear .15s ease-out}@keyframes arrive{from{transform:translateX(12%)}}@keyframes appear{from{opacity:.4}}}
 @media(max-width:600px){.look-options{grid-template-columns:1fr}}
 .planner{grid-template-columns:minmax(0,1fr)}.planner label,.planner select{min-width:0}.planner select{width:100%}
+
+/* Keep the portfolio exit reachable on long pages and inside the gallery preview. */
+.portfolio-return {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: flex-end;
+  padding-inline: max(4%, calc((100% - 1520px) / 2));
+  pointer-events: none;
+}
+.portfolio-return a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .4rem .9rem;
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 .65rem .65rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: .87rem;
+  font-weight: 600;
+  text-decoration: none;
+  pointer-events: auto;
+}
+.portfolio-return a:hover { text-decoration: underline; }
+.portfolio-return a:focus-visible { outline-offset: -4px; }
+html { scroll-padding-top: 48px; }
+@media print { .portfolio-return { display: none; } }
