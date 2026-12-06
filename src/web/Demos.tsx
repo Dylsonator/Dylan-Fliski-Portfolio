@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 const concepts = [
-  ['trades','Trades','Ridge & Fell Roofing','Compare an original and revised quote page, then build a roof repair brief.','refresh'],
+  ['trades','Trades','Ridge & Fell Roofing','Explore slate repairs, roof renewals and rainwater work. Build a brief around your property.','refresh'],
   ['hospitality','Hospitality','Apricot Table','Filter the café menu and preview a table request.','starter'],
   ['consultancy','Professional services','Column House Advisory','Explore service choices and build a consultation agenda.','small-business'],
   ['photography','Creative portfolio','Field Index','Filter the image collections and open full-frame studies of light and form.','galleries'],

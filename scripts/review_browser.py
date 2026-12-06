@@ -45,13 +45,17 @@ with sync_playwright() as w:
  def interact(slug):
   goto('/web/examples/'+slug+'/')
   if slug=='trades':
-   p.get_by_role('button',name='Original').click();assert p.locator('.old').is_visible();p.get_by_role('button',name='Redesigned').click();p.locator('#size').select_option('compact')
+   assert p.get_by_role('link',name='Our services').is_visible();p.get_by_role('link',name='Plan your roof work').click();assert p.url.endswith('#enquire')
   if slug in ['retail','hospitality','photography']:
    p.locator('[data-filter]').last.click();assert p.locator('[data-category]:visible').count()==1
   if slug=='retail':
    p.locator('[data-filter]').first.click();p.locator('input[type=search]').fill('linen');assert p.locator('[data-category]:visible').count()==1;p.locator('[data-category]:visible summary').click()
+   save=p.locator('.save-piece:visible');save.click();assert 'Sage linen' in p.locator('.shortlist p').inner_text();save.click();assert 'Sage linen' not in p.locator('.shortlist p').inner_text()
+  if slug=='studio':
+   p.locator('[data-treatment]').last.click();assert p.locator('form select').first.input_value()=='Colour consultation · £20'
   if slug=='photography':
    p.locator('[data-photo]:visible').click();assert p.locator('dialog').is_visible();p.keyboard.press('Escape');assert not p.locator('dialog').is_visible()
+   p.locator('[data-filter]').first.click();p.locator('[data-photo]').first.click();p.keyboard.press('ArrowRight');assert p.locator('dialog p').inner_text()=='Wind at the edge';p.keyboard.press('Escape')
   if slug=='consultancy':p.locator('summary').first.click();assert p.locator('details[open]').count()==1
   if p.locator('form').count():
    for s in p.locator('form select').all():s.select_option(index=1)
