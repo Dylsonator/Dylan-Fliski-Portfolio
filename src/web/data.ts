@@ -140,7 +140,7 @@ export const webProjects: WebProject[] = [
       'I built the Games Programming section of my own website to present released games, technical experiments and software projects in one navigable portfolio.',
       'The site includes a searchable and filterable project archive, individual case-study routes, project imagery, technical breakdowns and links to public demos or repositories where available.',
       'The dark visual design uses red accents to give this portfolio a distinct identity, with responsive layouts, accessible navigation and reduced-motion support.',
-      'It is one part of the same React, TypeScript and Vite application as my Web Development portfolio. Both sections share a codebase but have different presentation and navigation.',
+      'The archive keeps filters as keyboard-operable buttons. The main challenge was giving a long list structure while retaining direct links to each project. It is one part of the same React, TypeScript and Vite application as my Web Development portfolio. Both sections share a codebase but have different presentation and navigation.',
     ],
   },
   {
@@ -182,7 +182,7 @@ export const webProjects: WebProject[] = [
     description: [
       'I designed and built this Web Development section of my own website to explain the services I offer and let prospective customers explore them before making contact.',
       'It presents four website packages, six optional improvements and three monthly care plans, plus a six-step design-to-launch process with written scope, preview revisions and follow-up support.',
-      'A separate green-and-cream design, responsive layouts and route-specific metadata distinguish this section from the Games Programming portfolio while keeping the same underlying website.',
+      'Keyboard users can open the navigation and follow a package-specific enquiry link. The challenge was keeping the chosen service when moving from a pricing card into the form. A separate green-and-cream design, responsive layouts and route-specific metadata distinguish this section from the Games Programming portfolio while keeping the same underlying website.',
       'The contact page offers a structured enquiry form that prepares a draft email until hosted form delivery has been tested. Visitors review and send the email themselves, so no submission is falsely implied. Both sections remain separate experiences within the same website.',
     ],
   },

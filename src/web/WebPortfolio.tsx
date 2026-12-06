@@ -1,3 +1,4 @@
+import { measure } from './measurement';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, Check, CheckCircle2, ChevronRight,
@@ -32,6 +33,7 @@ function WebHeader() {
     ['/web', 'Home'],
     ['/web/services', 'Services & Pricing'],
     ['/web/projects', 'Projects'],
+    ['/web/demos', 'Demos'],
     ['/web/about', 'About'],
     ['/web/contact', 'Contact'],
   ] as const;
@@ -97,8 +99,13 @@ function WebFooter() {
 }
 
 export function WebLayout() {
+  const {pathname} = useLocation();
+  useEffect(() => { measure('page'); }, [pathname]);
   return (
-    <div className="web-site">
+    <div className="web-site" onClick={event=>{
+      const link=(event.target as Element).closest<HTMLAnchorElement>('a[href]');
+      if (link?.pathname === '/web/contact') measure('quote-click',new URL(link.href).searchParams.get('service') || undefined);
+    }}>
       <WebHeader />
       <Outlet />
       <WebFooter />
@@ -131,7 +138,7 @@ export function WebHome() {
               <Link className="web-button web-button--primary" to="/web/contact">Get a Free Quote <ArrowUpRight size={18} aria-hidden="true" /></Link>
               <Link className="web-button web-button--outline" to="/web/services">View Services & Pricing <ArrowRight size={17} aria-hidden="true" /></Link>
             </div>
-            <div className="web-hero__micro"><CheckCircle2 size={17} aria-hidden="true" /> Custom designs · clear pricing · responsive across devices.</div>
+            <div className="web-hero__micro"><CheckCircle2 size={17} aria-hidden="true" /> Explore a <Link to="/web/services#starter">new website from £149</Link> or <Link to="/web/services#refresh">refresh one page from £79</Link>.</div>
           </div>
           <div className="web-hero-visual" aria-hidden="true">
             <div className="web-hero-visual__orbit" />
@@ -152,9 +159,9 @@ export function WebHome() {
       <section className="web-section web-container">
         <SectionIntro eyebrow="01 / WHAT I BUILD" title="The right website for where you are." description="Whether you're starting from scratch or your current site needs work, I'll keep the process straightforward." />
         <div className="web-benefit-grid">
-          <article className="web-benefit"><span><LayoutTemplate aria-hidden="true" /></span><h3>Designed around your business</h3><p>Your colours, branding, content and goals shape the design — not a generic, one-size-fits-all layout.</p></article>
-          <article className="web-benefit"><span><MonitorSmartphone aria-hidden="true" /></span><h3>Built for every screen</h3><p>Easy to navigate on desktop, tablet and mobile, with the right layout for each screen.</p></article>
-          <article className="web-benefit"><span><Wrench aria-hidden="true" /></span><h3>Help with existing sites</h3><p>Layout fixes, improvements and practical troubleshooting without rebuilding everything.</p></article>
+          <article className="web-benefit"><span><LayoutTemplate aria-hidden="true" /></span><h3>Explore design ideas</h3><p>Try a working menu, booking flow or gallery in a fictional small-business website.</p><Link to="/web/demos">Explore six concepts →</Link></article>
+          <article className="web-benefit"><span><MonitorSmartphone aria-hidden="true" /></span><h3>Review work I’ve built</h3><p>Explore my two personal portfolio sites and the design decisions behind them.</p><Link to="/web/projects">View case studies →</Link></article>
+          <article className="web-benefit"><span><Wrench aria-hidden="true" /></span><h3>Help with existing sites</h3><p>Triage a broken layout or enquiry form, or arrange regular care.</p><Link to="/web/services#repairs">Explore repairs →</Link> · <Link to="/web/maintenance">Monthly care</Link></article>
         </div>
       </section>
 
@@ -211,6 +218,7 @@ export function WebServices() {
               <div className="web-package__price">£{pkg.priceGBP}<span> / project</span></div>
               <ul>{pkg.deliverables.map(item => <li key={item}><Check size={16} aria-hidden="true" />{item}</li>)}</ul>
               <p>Indicative build time: approximately {({refresh:2,starter:4,'small-business':7,complete:14} as Record<string,number>)[pkg.id]} days.</p>
+              <Link to={'/web/demos#'+({refresh:'trades',starter:'hospitality','small-business':'consultancy',complete:'retail'} as Record<string,string>)[pkg.id]}>Explore a working example</Link>
               <div className="web-package__revisions"><CheckCircle2 size={17} aria-hidden="true" /> {pkg.revisions}</div>
               <Link className={`web-button ${pkg.featured ? 'web-button--primary' : 'web-button--outline'}`} to={quotePath(pkg.id)}>Ask About This Package <ArrowUpRight size={17} aria-hidden="true" /></Link>
             </article>
@@ -219,6 +227,7 @@ export function WebServices() {
         <details className="web-reference"><summary>What will my first year cost?</summary><p>Your one-time build fee covers the agreed package. You own the domain name and hosting account and pay those providers separately. Add any booking subscriptions, paid tools and optional monthly care you choose. Extra functionality is quoted before work begins.</p></details>
         <div className="web-pricing-fine-print"><ShieldCheck size={23} aria-hidden="true" /><div><strong>What's included — and what's not</strong><p>These are limited introductory rates. Hosting, domain registration, premium plugins, ecommerce, advanced booking systems and third-party subscription costs are not included. Scope and any extra costs will be agreed before work starts. Basic SEO means on-page setup, not a promise of search rankings or customers.</p></div></div>
       </section>
+      <section id="repairs" className="web-section web-container"><h2>Something broken on your site?</h2><p>Send the affected page URL, what went wrong, your platform if known and any deadline. For sites built elsewhere, suitability depends on the implementation and available permissions. I’ll confirm availability, feasibility, timing and cost after assessment. Keep passwords out of the enquiry.</p><Link className="web-button web-button--outline" to={quotePath('website-improvements')}>Discuss a website problem</Link></section>
       <AdditionalWebsiteServices />
       <CarePlanTeaser />
       <section className="web-section web-section--tinted" aria-labelledby="web-process-heading">
@@ -229,7 +238,7 @@ export function WebServices() {
             <article><span>02</span><h3>Shape your design</h3><p>Bring example sites, colours, branding, images or layout ideas. No design in mind? I'll help you explore options.</p></article>
             <article><span>03</span><h3>Agree the proposal</h3><p>We agree on pages, features, timeline, revisions and price in writing. After signing, the initial 50% is due before work starts.</p></article>
             <article><span>04</span><h3>Design and development</h3><p>I build your agreed design with usability, accessibility, performance and responsive layouts in mind.</p></article>
-            <article><span>05</span><h3>Preview and refine</h3><p>Review a working preview and request included revisions. The final 50% is due after approval, before handover.</p></article>
+            <article><span>05</span><h3>Preview and refine</h3><p>Review a working preview and request included revisions within the agreed 21-day period. The final 50% is due after approval, before handover.</p></article>
             <article><span>06</span><h3>Launch and ongoing care</h3><p>Receive the agreed files and launch help, with a 90-day bug-fix period and optional monthly care. Your domain and hosting remain yours.</p></article>
           </div>
           <div className="web-process-faq" aria-label="Common project questions">
@@ -239,7 +248,7 @@ export function WebServices() {
             <details><summary>What does basic SEO cover?</summary><p>Page titles, descriptions, meaningful headings, indexable pages and appropriate image descriptions. Local SEO Setup also looks at service areas and local business information. Google Business Profile assistance is a separate option.</p></details>
             <details><summary>What if I don't have a logo or a finished design?</summary><p>That's fine. Share any examples or ideas you have and I can suggest a direction. You provide your preferred imagery and branding where available; we can agree on simple alternatives if needed.</p></details>
             <details><summary>When are payments and revisions due?</summary><p>The initial 50% is paid after approving the quote and contract, before development begins. You review a preview and request the revisions included in your package. The remaining 50% is due after preview approval and before delivery.</p></details>
-            <details><summary>Who owns hosting and what happens after launch?</summary><p>You own your domain and hosting. The project includes a 90-day bug-fix period on agreed work, with optional monthly maintenance for ongoing changes. Third-party subscriptions are priced separately.</p></details>
+            <details><summary>Who owns hosting and what happens after launch?</summary><p>You own your domain and hosting. The 90-day bug-fix period starts at launch, or 30 days after handover if the site has yet to launch, with optional monthly maintenance for ongoing changes. Third-party subscriptions are priced separately.</p></details>
           </div>
         </div>
       </section>
@@ -384,6 +393,7 @@ export function WebContact() {
   const [errorMessage, setErrorMessage] = useState('');
   const [emailDraft, setEmailDraft] = useState<EmailDraft | null>(null);
   const [copied, setCopied] = useState(false);
+  const started = useRef(false);
   const { search } = useLocation();
   const query = new URLSearchParams(search);
   // Keep legacy ?package= links and allowlist every preselected option.
@@ -446,6 +456,7 @@ export function WebContact() {
         body: body.toString(),
       });
       if (!response.ok) throw new Error('Submission service returned ' + response.status);
+      measure('submission-accepted', selected);
       setState('success');
       element.reset();
       setEmailDraft(null);
@@ -494,7 +505,7 @@ export function WebContact() {
           ) : (
             <>
               <div className="web-contact-form__intro"><h2>Tell me about your project</h2><span>Fields marked * are required</span></div>
-              <form name="web-enquiry" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" className="web-contact-form" onSubmit={submit} onChange={() => { if (!formEnabled && emailDraft) { setEmailDraft(null); setState('idle'); } }}>
+              <form onFocus={()=>{ if (!started.current) { started.current=true; measure('form-start'); } }} name="web-enquiry"  method="POST" data-netlify="true" data-netlify-honeypot="bot-field" className="web-contact-form" onSubmit={submit} onChange={() => { if (!formEnabled && emailDraft) { setEmailDraft(null); setState('idle'); } }}>
                 <input type="hidden" name="form-name" value="web-enquiry" />
                 <p className="web-honeypot" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabIndex={-1} autoComplete="off" /></label></p>
                 <div className="web-form-two">
@@ -542,7 +553,7 @@ export function WebContact() {
 }
 
 export function WebPrivacy() {
-  return <main className="web-container web-privacy"><Link className="web-back-link" to="/web/contact"><ArrowLeft size={16} /> Back to enquiries</Link><span className="web-eyebrow">PRIVACY / WEB ENQUIRIES</span><h1>Privacy information.</h1><div className="web-privacy__content"><h2>Who handles your enquiry?</h2><p>Dylan Fliski, an independent developer based in Cheltenham, United Kingdom. Contact: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p><h2>What do you send?</h2><p>The enquiry page asks for your name, email, service of interest and project description, plus optional business name, phone, existing website, budget, deadline and preferred contact method. It also asks for consent to respond. Until a hosted form is verified, those details are used in your browser to prepare an email for you to review and send; they are not sent automatically.</p><h2>Why and where?</h2><p>I use enquiry details to respond to you, discuss possible work and keep relevant correspondence. If you choose to send the prepared email, your email provider and mine process that message. When a verified hosted form is enabled, Netlify Forms may process and store submitted data. Netlify email notifications are not guaranteed until configured and tested.</p><h2>Retention and your choices</h2><p>I intend to keep enquiry details only for as long as reasonably necessary for the conversation, any agreed work and applicable record-keeping requirements. You can request access, correction or deletion of your enquiry information by emailing me. Requests will be assessed against any legal obligations to retain information.</p><h2>Before submitting</h2><p>Do not include passwords, payment information or sensitive personal details. Preparing an email does not send it: review the draft and press Send in your email app. You can contact me directly instead.</p></div></main>;
+  return <main className="web-container web-privacy"><Link className="web-back-link" to="/web/contact"><ArrowLeft size={16} /> Back to enquiries</Link><span className="web-eyebrow">PRIVACY / WEB ENQUIRIES</span><h1>Privacy information.</h1><div className="web-privacy__content"><h2>Who handles your enquiry?</h2><p>Dylan Fliski, an independent developer based in Cheltenham, United Kingdom. Contact: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p><h2>What do you send?</h2><p>The enquiry page asks for your name, email, service of interest and project description, plus optional business name, phone, existing website, budget, deadline, preferred contact method and design references. It also asks for consent to respond. Until a hosted form is verified, those details are used in your browser to prepare an email for you to review and send; they are not sent automatically.</p><h2>Why and where?</h2><p>I use enquiry details to respond to you, discuss possible work and keep relevant correspondence. If you choose to send the prepared email, your email provider and mine process that message. When a verified hosted form is enabled, Netlify Forms may process and store submitted data. Netlify email notifications are not guaranteed until configured and tested.</p><h2>Retention and your choices</h2><p>I intend to keep enquiry details only for as long as reasonably necessary for the conversation, any agreed work and applicable record-keeping requirements. You can request access, correction or deletion of your enquiry information by emailing me. Requests will be assessed against any legal obligations to retain information.</p><h2>Before submitting</h2><p>Do not include passwords, payment information or sensitive personal details. Preparing an email does not send it: review the draft and press Send in your email app. You can contact me directly instead.</p></div></main>;
 }
 
 /** Unmatched web URLs stay in the web design without linking to the games portfolio. */

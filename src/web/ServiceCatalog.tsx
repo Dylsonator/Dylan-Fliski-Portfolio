@@ -84,6 +84,7 @@ export function ExtraServiceDetail() {
         <div className="web-service-detail__title"><span className="web-extra-card__icon"><Icon size={25} aria-hidden="true" /></span><h1>{service.name}</h1></div>
         <p>{service.description}</p>
         {service.id === 'booking-systems' && <p>Tell me your provider, subscription, staff count and appointment types. I’ll check compatibility, fees and scheduling requirements before quoting.</p>}
+        {(service.id === 'galleries' || service.id === 'booking-systems') && <Link to={'/web/demos#'+(service.id === 'galleries' ? 'photography' : 'studio')}>Try the interactive example</Link>}
         <div className="web-service-detail__offer"><strong>£{service.minGBP}–£{service.maxGBP}</strong><span>Indicative introductory estimate, subject to scope</span></div>
         <Link to={quotePath(service.id)} className="web-button web-button--primary">Request a Quote <ArrowUpRight size={17} aria-hidden="true" /></Link>
       </header>

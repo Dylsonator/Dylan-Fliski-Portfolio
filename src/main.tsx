@@ -1,3 +1,4 @@
+import { WebDemos } from './web/Demos';
 import React, { useEffect, useRef, useState, useLayoutEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, NavLink, Navigate, Outlet, Route, Routes, useParams, useLocation } from 'react-router-dom';
@@ -862,6 +863,7 @@ function App() {
           <Route index element={<WebHome />} />
           <Route path="services" element={<WebServices />} />
           <Route path="services/:slug" element={<ExtraServiceDetail />} />
+          <Route path="demos" element={<WebDemos />} />
           <Route path="maintenance" element={<WebMaintenance />} />
           <Route path="projects" element={<WebProjects />} />
           <Route path="projects/:slug" element={<WebProjectDetail />} />
