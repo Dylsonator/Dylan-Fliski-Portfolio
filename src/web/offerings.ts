@@ -75,7 +75,7 @@ export const extraServices: readonly ExtraService[] = [
     ],
     suitableFor: ['Tradespeople and local services', 'Businesses covering several towns', 'Sites missing basic SEO information'],
     note: 'SEO setup does not guarantee improved rankings, visitors or enquiries.',
-    seoDescription: 'Local SEO setup for small businesses in Cheltenham, Gloucester and Tewkesbury. Titles, headings, indexing and on-page improvements from £59–£119.',
+    seoDescription: 'Local SEO setup for eligible businesses across the UK, including location-relevant titles, indexing and on-page improvements from £59–£119.',
   },
   {
     id: 'google-business-profile',
@@ -148,7 +148,7 @@ export const extraServices: readonly ExtraService[] = [
     ],
     suitableFor: ['Landscapers showing past jobs', 'Tradespeople with before-and-after photos', 'Independent makers and service businesses'],
     note: 'You must own or have permission to use the images. Third-party watermarks and copyright notices are not removed without authorisation.',
-    seoDescription: 'Responsive galleries, image optimisation and simple before-and-after layouts for local businesses. Indicative introductory price £39–£79.',
+    seoDescription: 'Responsive galleries, image optimisation and simple before-and-after layouts for UK businesses. Indicative introductory price £39–£79.',
   },
   {
     id: 'booking-systems',
