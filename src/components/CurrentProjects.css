@@ -67,9 +67,9 @@
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  min-height: 410px;
+  min-height: 350px;
   overflow: hidden;
-  padding: 27px;
+  padding: 26px;
   border: 1px solid #393442;
   background: #19171e;
   border-radius: 18px;
@@ -155,7 +155,7 @@
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding-top: 88px;
+  padding-top: 30px;
 }
 
 .df-current-work__kicker {
@@ -207,7 +207,7 @@
   flex-wrap: wrap;
   gap: 7px;
   margin-top: auto;
-  margin-bottom: 25px;
+  margin-bottom: 18px;
 }
 
 .df-current-work__meta span {
@@ -222,13 +222,17 @@
 }
 
 .df-current-work__card-foot {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(255,255,255,.1);
+  min-width: 0;
   font-size: 12px;
   color: #d4c9d4;
+}
+.df-current-work__card-content > .df-current-work__card-foot {
+  padding: 13px 0;
+  border-top: 1px solid rgba(255,255,255,.1);
+  min-height: 45px;
 }
 
 .df-current-work__live-dot {
@@ -255,11 +259,11 @@
     grid-template-columns: 1fr;
   }
   .df-current-work__card {
-    min-height: 365px;
+    min-height: 0;
     padding: 22px;
   }
   .df-current-work__card-content {
-    padding-top: 68px;
+    padding-top: 24px;
   }
 }
 
@@ -288,8 +292,13 @@
 
 .df-current-work__actions {
   display: flex;
-  flex-direction: column;
-  gap: 13px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 45px;
+  gap: 12px 18px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(255,255,255,.1);
 }
 
 .df-current-work__itch-link {
@@ -297,7 +306,7 @@
   align-self: flex-start;
   align-items: center;
   gap: 10px;
-  padding: 11px 15px;
+  padding: 10px 13px;
   border-radius: 9px;
   background: #ba354b;
   border: 1px solid #ec566d;
@@ -316,4 +325,17 @@
 .df-current-work__itch-link:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
+}
+
+@media (max-width: 1100px) {
+  .df-current-work__actions {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 440px) {
+  .df-current-work__card-top { flex-wrap: wrap; }
+  .df-current-work__card h3 { overflow-wrap: anywhere; }
+  .df-current-work__actions { justify-content: flex-start; }
+  .df-current-work__card-foot { line-height: 1.5; }
 }

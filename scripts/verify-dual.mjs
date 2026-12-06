@@ -81,6 +81,11 @@ check(file('src/web/web.css').includes('.web-cta { background: #1c5549; color: #
 check(existsSync(join(root, 'public/robots.txt')) && sitemap.includes('dylanfliski.com'), 'SEO discovery files present');
 check(file('src/services.ts').includes('https://www.fiverr.com/dylsonator') && file('src/services.ts').includes('www.upwork.com/services/product'), 'Known public freelance links retained');
 check(file('src/components/CurrentProjects.tsx').includes('/games/projects/the-last-service'), 'Latest work points to migrated case study');
+const currentWorkCss = file('src/components/CurrentProjects.css');
+check(currentWorkCss.includes('padding-top: 30px;') && currentWorkCss.includes('min-height: 350px;'), 'Latest work cards no longer reserve an oversized empty header area');
+check(currentWorkCss.includes('flex-wrap: wrap;') && currentWorkCss.includes('justify-content: space-between;'), 'Latest work action links wrap neatly across responsive widths');
+check(currentWorkCss.includes('.df-current-work__card-content > .df-current-work__card-foot'), 'Single-action card retains aligned footer styling');
+
 for (const [id,lo,hi] of [
   ['speed-optimisation',49,99],['local-seo',59,119],
   ['google-business-profile',39,69],['contact-forms',29,59],
