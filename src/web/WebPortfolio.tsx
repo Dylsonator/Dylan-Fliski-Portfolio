@@ -106,13 +106,13 @@ export function WebLayout() {
   );
 }
 
-function SectionIntro({ eyebrow, title, description }: {
-  eyebrow: string; title: string; description?: string;
+function SectionIntro({ eyebrow, title, description, id }: {
+  eyebrow: string; title: string; description?: string; id?: string;
 }) {
   return (
     <div className="web-section-heading">
       <span className="web-eyebrow">{eyebrow}</span>
-      <h2>{title}</h2>
+      <h2 id={id}>{title}</h2>
       {description && <p>{description}</p>}
     </div>
   );
@@ -221,7 +221,7 @@ export function WebServices() {
       <CarePlanTeaser />
       <section className="web-section web-section--tinted" aria-labelledby="web-process-heading">
         <div className="web-container">
-          <SectionIntro eyebrow="HOW IT WORKS" title="Your website, from first idea to launch." description="You help shape the design. We agree on the scope and costs before work begins." />
+          <SectionIntro id="web-process-heading" eyebrow="HOW IT WORKS" title="Your website, from first idea to launch." description="You help shape the design. We agree on the scope and costs before work begins." />
           <div className="web-steps">
             <article><span>01</span><h3>Tell me about your business</h3><p>Share your audience, goals, current website and the features you need.</p></article>
             <article><span>02</span><h3>Shape your design</h3><p>Bring example sites, colours, branding, images or layout ideas. No design in mind? I'll help you explore options.</p></article>
