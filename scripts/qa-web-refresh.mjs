@@ -34,7 +34,7 @@ try {
       }
       if (item.file==='contact') {
         assert((await page.locator('select[name="service"]').inputValue())==='starter', 'Quote link preselects Starter package');
-        assert((await page.locator('input[name="deadline"]').count())===1, 'Optional deadline field present');
+        assert((await page.locator('form.web-contact-form input[name="deadline"]').count())===1, 'Optional deadline field present');
         assert((await page.locator('form.web-contact-form').count())===1, 'Enquiry form visible');
         assert((await page.locator('button[type="submit"]').innerText()).includes('Prepare Email Enquiry'), 'Hosted form remains gated');
         await page.locator('input[name="name"]').fill('Sample User');
