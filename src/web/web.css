@@ -432,3 +432,7 @@
 @media (prefers-reduced-motion: reduce) {
   .web-site *, .web-site *::before, .web-site *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+.web-site :is(.web-brand small,.web-package__price span,.web-contact-form__intro span,.web-contact-form label > span,.web-contact-form__help,.web-contact-form__disclaimer,.web-steps article > span,.web-platforms small,.web-mock-browser__top i,.web-mock-browser__nav span,.web-mock-browser__content i,.web-eyebrow) { color:#355c50; }
+.web-site :is(input,textarea)::placeholder { color:#54665f; opacity:1; }
+.web-site :focus-visible { outline:3px solid #a74712; outline-offset:3px; }
