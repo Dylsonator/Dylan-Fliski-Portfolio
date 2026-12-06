@@ -180,7 +180,7 @@ export function WebHome() {
         </div>
         <div className="web-reach-panel" aria-label="Where I work">
           <div className="web-reach-panel__item"><MapPin size={26} aria-hidden="true" /><div><strong>Based in Cheltenham</strong><span>Local businesses are always welcome.</span></div></div>
-          <div className="web-reach-panel__item"><Globe2 size={26} aria-hidden="true" /><div><strong>Available across the UK</strong><span>Remote discussions, design reviews and project updates.</span></div></div>
+          <div className="web-reach-panel__item"><Globe2 size={26} aria-hidden="true" /><div><strong>Available across the UK</strong><span>Remote discussions, a written scope, a working preview and consolidated feedback before approval and handover.</span></div></div>
         </div>
       </section>
       <CallToAction />
@@ -210,6 +210,7 @@ export function WebServices() {
               <p>{pkg.description}</p>
               <div className="web-package__price">£{pkg.priceGBP}<span> / project</span></div>
               <ul>{pkg.deliverables.map(item => <li key={item}><Check size={16} aria-hidden="true" />{item}</li>)}</ul>
+              <p>Indicative build time: approximately {({refresh:2,starter:4,'small-business':7,complete:14} as Record<string,number>)[pkg.id]} days.</p>
               <div className="web-package__revisions"><CheckCircle2 size={17} aria-hidden="true" /> {pkg.revisions}</div>
               <Link className={`web-button ${pkg.featured ? 'web-button--primary' : 'web-button--outline'}`} to={quotePath(pkg.id)}>Ask About This Package <ArrowUpRight size={17} aria-hidden="true" /></Link>
             </article>
@@ -224,7 +225,7 @@ export function WebServices() {
         <div className="web-container">
           <SectionIntro id="web-process-heading" eyebrow="HOW IT WORKS" title="Your website, from first idea to launch." description="You help shape the design. We agree on the scope and costs before work begins." />
           <div className="web-steps">
-            <article><span>01</span><h3>Tell me about your business</h3><p>Share your audience, goals, current website and the features you need.</p></article>
+            <article><span>01</span><h3>Tell me about your business</h3><p>Complete a requirements questionnaire and, if useful, arrange a discovery call.</p></article>
             <article><span>02</span><h3>Shape your design</h3><p>Bring example sites, colours, branding, images or layout ideas. No design in mind? I'll help you explore options.</p></article>
             <article><span>03</span><h3>Agree the proposal</h3><p>We agree on pages, features, timeline, revisions and price in writing. After signing, the initial 50% is due before work starts.</p></article>
             <article><span>04</span><h3>Design and development</h3><p>I build your agreed design with usability, accessibility, performance and responsive layouts in mind.</p></article>
@@ -232,6 +233,10 @@ export function WebServices() {
             <article><span>06</span><h3>Launch and ongoing care</h3><p>Receive the agreed files and launch help, with a 90-day bug-fix period and optional monthly care. Your domain and hosting remain yours.</p></article>
           </div>
           <div className="web-process-faq" aria-label="Common project questions">
+            <details><summary>When could my site launch?</summary><p>The package durations are estimates from an agreed start. Availability, content, feedback, integrations and complexity affect timing. We agree the schedule in your proposal.</p></details>
+            <details><summary>Can I update the site myself?</summary><p>We agree editing access and handover instructions for your platform. With an editor you can usually update text and images. A custom-coded page may need developer help. Optional care covers small changes within your plan.</p></details>
+            <details><summary>Can I display products or take payments?</summary><p>A catalogue can present product information and enquiries. Checkout, payment processing and stock management require separate scoping. Tell me about future shop plans before we choose a platform.</p></details>
+            <details><summary>What does basic SEO cover?</summary><p>Page titles, descriptions, meaningful headings, indexable pages and appropriate image descriptions. Local SEO Setup also looks at service areas and local business information. Google Business Profile assistance is a separate option.</p></details>
             <details><summary>What if I don't have a logo or a finished design?</summary><p>That's fine. Share any examples or ideas you have and I can suggest a direction. You provide your preferred imagery and branding where available; we can agree on simple alternatives if needed.</p></details>
             <details><summary>When are payments and revisions due?</summary><p>The initial 50% is paid after approving the quote and contract, before development begins. You review a preview and request the revisions included in your package. The remaining 50% is due after preview approval and before delivery.</p></details>
             <details><summary>Who owns hosting and what happens after launch?</summary><p>You own your domain and hosting. The project includes a 90-day bug-fix period on agreed work, with optional monthly maintenance for ongoing changes. Third-party subscriptions are priced separately.</p></details>

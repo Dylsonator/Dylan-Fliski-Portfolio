@@ -83,6 +83,7 @@ export function ExtraServiceDetail() {
         <span className="web-eyebrow">ADDITIONAL WEBSITE SERVICES</span>
         <div className="web-service-detail__title"><span className="web-extra-card__icon"><Icon size={25} aria-hidden="true" /></span><h1>{service.name}</h1></div>
         <p>{service.description}</p>
+        {service.id === 'booking-systems' && <p>Tell me your provider, subscription, staff count and appointment types. I’ll check compatibility, fees and scheduling requirements before quoting.</p>}
         <div className="web-service-detail__offer"><strong>£{service.minGBP}–£{service.maxGBP}</strong><span>Indicative introductory estimate, subject to scope</span></div>
         <Link to={quotePath(service.id)} className="web-button web-button--primary">Request a Quote <ArrowUpRight size={17} aria-hidden="true" /></Link>
       </header>
@@ -121,6 +122,8 @@ export function WebMaintenance() {
             </article>
           ))}
         </div>
+        <details className="web-reference"><summary>Can you look after a site someone else built?</summary><p>Send the site address, platform if known and changes you need. I’ll review the implementation and permissions before confirming suitability. Keep passwords out of the enquiry.</p></details>
+        <details className="web-reference"><summary>What can fit into 30 or 60 minutes?</summary><p>A change to opening hours or an image may fit a short edit. Replacing a menu or adjusting its mobile layout can take longer. I’ll check the platform and scope before agreeing the work. Essential Care covers checks; editing allowances apply to Business and Priority Care.</p></details>
         <p className="web-extras__disclaimer">Hosting, domain registration, paid subscriptions and work beyond each plan's allowance are not included unless separately agreed. Plans do not include unlimited changes, guaranteed response times, immediate fixes or 24/7 support. Emergency help is best-efforts only.</p>
         <Link to="/web/services" className="web-back-link"><ArrowLeft size={16} aria-hidden="true" /> Back to website services</Link>
       </section>
