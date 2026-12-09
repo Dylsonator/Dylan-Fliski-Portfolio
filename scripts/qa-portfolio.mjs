@@ -44,7 +44,12 @@ try {
       if (width===375 || width===1440) {
         const report = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
         const severe=report.violations.filter(v=>v.impact==='critical'||v.impact==='serious');
-        if (severe.length) issues.push(route+' at '+width+'px: '+severe.map(v=>v.id+' ('+v.impact+')').join(', '));
+        if (severe.length) {
+          issues.push(route+' at '+width+'px: '+severe.map(v=>v.id+' ('+v.impact+')').join(', '));
+          for (const violation of severe) {
+            console.error('axe detail '+route+' @'+width+' '+violation.id+': '+violation.nodes.slice(0,12).map(node=>JSON.stringify({target:node.target,summary:node.failureSummary?.slice(0,280),html:node.html?.slice(0,180)})).join(' | '));
+          }
+        }
         console.log('axe '+route+' @'+width+': '+report.violations.length+' total findings, '+severe.length+' serious/critical');
       }
       console.log('Checked '+route+' @'+width+'px');
