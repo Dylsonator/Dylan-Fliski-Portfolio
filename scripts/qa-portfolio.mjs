@@ -83,13 +83,16 @@ try {
   console.log('Verified offline mailto enquiry path (no message sent)');
 
   for (const [route,hash] of [['/','#games-main-content'],['/web','#web-main-content']]) {
-    await page.goto(base+route,{waitUntil:'domcontentloaded'});
-    await page.keyboard.press('Tab');
-    const link=page.locator('a.df-skip-link');
+    // A fresh browser page gives each route a clean initial keyboard focus.
+    const skipPage=await interactionContext.newPage();
+    await skipPage.goto(base+route,{waitUntil:'domcontentloaded'});
+    await skipPage.keyboard.press('Tab');
+    const link=skipPage.locator('a.df-skip-link');
     assert(await link.evaluate(el=>el===document.activeElement),'Skip link must be first keyboard target on '+route);
-    await page.keyboard.press('Enter');
-    assert.equal(new URL(page.url()).hash,hash,'Skip link should navigate to route content');
+    await skipPage.keyboard.press('Enter');
+    assert.equal(new URL(skipPage.url()).hash,hash,'Skip link should navigate to route content');
     console.log('Verified keyboard skip link on '+route);
+    await skipPage.close();
   }
   await interactionContext.close();
 } finally {
