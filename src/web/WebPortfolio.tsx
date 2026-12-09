@@ -107,8 +107,11 @@ export function WebLayout() {
       const link=(event.target as Element).closest<HTMLAnchorElement>('a[href]');
       if (link?.pathname === '/web/contact') measure('quote-click',new URL(link.href).searchParams.get('service') || undefined);
     }}>
+      <a className="df-skip-link" href="#web-main-content">Skip to web content</a>
       <WebHeader />
-      <Outlet />
+      <div className="web-page-outlet" id="web-main-content" tabIndex={-1}>
+        <Outlet />
+      </div>
       <WebFooter />
     </div>
   );
