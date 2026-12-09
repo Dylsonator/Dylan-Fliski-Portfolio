@@ -239,7 +239,7 @@ button {
 }
 
 .primary {
-  background: #df3c51;
+  background: #d33348;
   color: white;
 }
 
@@ -1048,7 +1048,7 @@ button {
 
 .footer small {
   display: block;
-  color: #777984;
+  color: #838592;
   font-size: 9px;
   letter-spacing: .12em;
   margin-top: 7px;
@@ -1063,7 +1063,7 @@ button {
 
 .copyright {
   font-size: 10px;
-  color: #737580;
+  color: #838592;
 }
 
 /* Discreet link to the separate web development portfolio. */
