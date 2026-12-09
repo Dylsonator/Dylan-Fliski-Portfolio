@@ -27,7 +27,8 @@ await waitForPreview();
 const browser = await chromium.launch({headless:true,args:['--no-sandbox']});
 try {
   for (const width of widths) {
-    const page = await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+    const context = await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
+    const page = await context.newPage();
     const runtimeErrors=[];
     page.on('pageerror',error=>runtimeErrors.push(error.message));
     for (const route of routes) {
@@ -49,10 +50,11 @@ try {
       console.log('Checked '+route+' @'+width+'px');
     }
     if (runtimeErrors.length) issues.push(width+'px: browser runtime errors: '+[...new Set(runtimeErrors)].join('; '));
-    await page.close();
+    await context.close();
   }
 
-  const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+  const interactionContext=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
+  const page=await interactionContext.newPage();
   await page.goto(base+'/web/demos',{waitUntil:'domcontentloaded'});
   await page.getByRole('button',{name:'Preview at different widths'}).first().click();
   const region=page.getByRole('region',{name:/responsive website preview/}).first();
@@ -84,7 +86,7 @@ try {
     assert.equal(new URL(page.url()).hash,hash,'Skip link should navigate to route content');
     console.log('Verified keyboard skip link on '+route);
   }
-  await page.close();
+  await interactionContext.close();
 } finally {
   await browser.close();
 }
