@@ -111,5 +111,17 @@ check(projects.includes('"image": "/images/gallery/last-service/bus-stop.webp"')
 check(projects.includes('"fallbackImage": "/images/gallery/last-service/bus-interior.webp"'), 'Last Service fallback is also an in-game screenshot');
 
 
+
+// Toolkit-led quality: accessible skip links, responsive demo previews and safe local workflow.
+const demos = file('src/web/Demos.tsx');
+const webCss = file('src/web/web.css');
+const securityHeaders = file('public/_headers');
+check(routes.includes('href="#games-main-content"') && routes.includes('id="games-main-content"'), 'Games pages provide a skip-to-content target');
+check(web.includes('href="#web-main-content"') && web.includes('id="web-main-content"'), 'Web pages provide a skip-to-content target');
+check(demos.includes("aria-expanded={isOpen}") && demos.includes("tabIndex={0} role=\"region\""), 'Demo preview is keyboard-operable and has a labelled scroll region');
+check(demos.includes("width: width + 'px'") && webCss.includes('.web-demo-preview__scroll {'), 'Demo preview preserves selected width without page overflow');
+check(securityHeaders.includes('X-Content-Type-Options: nosniff') && securityHeaders.includes('Referrer-Policy: strict-origin-when-cross-origin'), 'Static host receives basic defensive headers');
+check(existsSync(join(root,'scripts/preview-local.ps1')) && existsSync(join(root,'docs/LOCAL_BRANCH_PREVIEW.md')), 'Documented Windows localhost preview workflow included');
+
 console.log(`\n${failures ? `${failures} failure(s)` : 'All architecture smoke checks passed'}.`);
 if (failures) process.exitCode = 1;
