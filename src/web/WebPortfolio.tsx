@@ -331,11 +331,23 @@ export function WebProjectDetail() {
         </aside>
       </div>
       {!!project.walkthrough?.length && (
+        <nav className="web-case-study__contents" aria-label="Jump to case study sections">
+          <strong>Explore this build</strong>
+          <ol>
+            {project.walkthrough.map((section, index) => (
+              <li key={section.image}>
+                <a href={`#feature-${project.slug}-${index + 1}`}>{section.title}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      {!!project.walkthrough?.length && (
         <section className="web-section web-case-study__walkthrough" aria-label="Website features and implementation">
           <SectionIntro eyebrow="BEHIND THE WEBSITE" title="What I built and why." description="Three real screenshots from this website build, with the purpose and implementation of each section." />
           <div className="web-case-study__feature-list">
             {project.walkthrough.map((section, index) => (
-              <article className="web-case-study__feature" key={section.image}>
+              <article className="web-case-study__feature" key={section.image} id={`feature-${project.slug}-${index + 1}`}>
                 <figure>
                   <img src={section.image} alt={section.alt} width={1365} height={900} loading="lazy" decoding="async" />
                   <figcaption>Real website capture · {section.title}</figcaption>
