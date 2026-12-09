@@ -3,6 +3,11 @@
  * to avoid changing the existing dark Games Programming portfolio.
  */
 .web-site {
+  /* Theme tokens remain independent of the Games Programming portfolio. */
+  --web-space-1: .5rem;
+  --web-space-2: 1rem;
+  --web-space-3: 1.5rem;
+  --web-card-radius: 1rem;
   --web-ink: #1e3036;
   --web-muted: #5c6d73;
   --web-green: #215b51;
@@ -24,6 +29,8 @@
 .web-site button, .web-site input, .web-site select, .web-site textarea { font: inherit; }
 .web-site a:focus-visible, .web-site button:focus-visible, .web-site input:focus-visible,
 .web-site select:focus-visible, .web-site textarea:focus-visible { outline: 3px solid #e4a866; outline-offset: 3px; }
+.web-site .df-skip-link:focus-visible { color:#fff; background:var(--web-green); outline:3px solid #e4a866; }
+.web-page-outlet:focus { outline:none; }
 .web-container { width: min(1180px, calc(100% - 64px)); margin-inline: auto; }
 .web-header { position: relative; z-index: 20; background: #f9faf6; border-bottom: 1px solid var(--web-line); }
 .web-header__inner { min-height: 90px; display: flex; align-items: center; gap: 24px; }
@@ -448,8 +455,26 @@
 .web-demo-grid img {width:100%;height:auto;border-radius:.5rem;margin-bottom:1rem}
 .web-demo-grid a,.web-package > a:not(.web-button),.web-service-detail__lead > a:not(.web-button){text-decoration:underline;text-underline-offset:.2em}
 .web-demo-grid article:has(.web-demo-preview) {grid-column:1/-1}
-.web-demo-preview iframe {display:block;max-width:100%;height:34rem;margin:1rem auto;border:1px solid #79978a;background:white}
-.web-demo-grid button,.web-demo-preview select {margin-top:1rem;border:1px solid #547066;border-radius:5px;padding:.55rem .8rem;background:#fafaf6;color:#204739}
+.web-demo-grid article > small { display:block; margin:0 0 .45rem; color:#527668; font-size:.74rem; font-weight:700; }
+.web-demo-grid article > p { color:var(--web-muted); font-size:.94rem; line-height:1.7; }
+.web-demo-grid article > button { margin-top:.5rem; border:1px solid #547066; border-radius:9px; padding:.7rem 1rem; background:#f6faf6; color:#204739; font-size:.86rem; font-weight:700; }
+.web-demo-grid article > button:hover { background:#e7f1e9; }
+.web-demo-preview { padding:clamp(14px,2vw,24px); margin-top:1rem; border:1px solid #c5d5ca; background:#f7faf7; border-radius:12px; }
+.web-demo-preview__toolbar { display:flex; align-items:end; flex-wrap:wrap; gap:.5rem 1.5rem; justify-content:space-between; }
+.web-demo-preview__toolbar label { display:flex; flex-direction:column; gap:.4rem; font-size:.8rem; font-weight:700; }
+.web-demo-preview__toolbar p { max-width:50ch; color:var(--web-muted); font-size:.82rem; }
+.web-demo-preview select { border:1px solid #547066; border-radius:8px; padding:.65rem .8rem; background:white; color:#204739; font:inherit; }
+.web-demo-preview__scroll { width:100%; max-width:100%; overflow-x:auto; overscroll-behavior-inline:contain; border:1px solid #79978a; border-radius:9px; margin:1rem 0; background:#ecf0ec; }
+.web-demo-preview__scroll:focus-visible { outline:3px solid #d39248; outline-offset:3px; }
+.web-demo-preview iframe { display:block; max-width:none; height:34rem; margin:0; border:0; background:#fff; }
+.web-demo-preview > a { display:inline-flex; color:var(--web-green); font-size:.9rem; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+@media (max-width:520px) {
+  .web-demo-grid { gap:1.2rem; }
+  .web-demo-grid article { padding:.9rem; }
+  .web-demo-preview { padding:12px; }
+  .web-demo-preview__toolbar { align-items:start; }
+  .web-demo-preview iframe { height:28rem; }
+}
 .web-hero__micro {display:block!important}.web-hero__micro svg {display:inline;vertical-align:middle;margin-right:.4em}
 .web-hero__micro a,.web-benefit a {text-decoration:underline;text-underline-offset:3px;color:#235346}
 #repairs,.web-package {scroll-margin-top:6rem}
