@@ -1,0 +1,8 @@
+# Non-disruptive baseline response headers for Netlify's static files.
+# Review a full CSP separately against real forms, styles, demos and deployment.
+# SAMEORIGIN permits portfolio-hosted demo iframes on the same origin.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
