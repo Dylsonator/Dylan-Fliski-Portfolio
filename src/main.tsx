@@ -798,10 +798,15 @@ function Footer() {
 }
 // Standalone Games Programming portfolio, with a discreet footer link to web development.
 function GamePortfolioLayout() {
+  const { pathname } = useLocation();
+  const isHome = pathname === '/' || pathname === '/games';
   return (
     <div className="games-site">
+      <a className="df-skip-link" href="#games-main-content">Skip to games content</a>
       <Header />
-      <div className="route"><Outlet /></div>
+      <div className="route" id="games-main-content" tabIndex={-1} role={isHome ? 'main' : undefined}>
+        <Outlet />
+      </div>
       <Footer />
     </div>
   );
