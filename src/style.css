@@ -41,6 +41,31 @@ button {
   margin: auto;
 }
 
+/* Toolkit-inspired keyboard skip links used by both independent portfolios. */
+.df-skip-link {
+  position: fixed;
+  z-index: 1000;
+  top: 12px;
+  left: 12px;
+  display: inline-block;
+  padding: 12px 16px;
+  border-radius: 9px;
+  background: #f8f8fc;
+  color: #1a1b22;
+  font: 700 14px/1.4 'DM Sans', sans-serif;
+  box-shadow: 0 5px 22px #0004;
+  transform: translateY(-180%);
+}
+.df-skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 3px solid #f26982;
+  outline-offset: 3px;
+}
+#games-main-content:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  .df-skip-link { transition: none; }
+}
+
 /* Navigation and site header */
 /* Navigation and site header */
 .site-header {
