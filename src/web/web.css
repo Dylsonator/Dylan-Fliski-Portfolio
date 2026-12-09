@@ -217,6 +217,26 @@
 .web-project-card__actions a:focus-visible { outline: 3px solid #e4a866; outline-offset: 4px; }
 .web-case-study__columns aside .web-button { display: flex; margin-top: 14px; }
 
+.web-case-study__contents {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px 24px;
+  margin-top:clamp(28px,4vw,50px);
+  padding:clamp(16px,2vw,24px);
+  border:1px solid var(--web-line);
+  border-radius:var(--web-card-radius);
+  background:var(--web-soft);
+}
+.web-case-study__contents > strong { color:var(--web-green); font-size:13px; }
+.web-case-study__contents ol { display:flex; flex-wrap:wrap; gap:10px 22px; list-style:none; padding:0; margin:0; }
+.web-case-study__contents a { font-size:13px; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.web-case-study__contents a:hover { color:var(--web-green); }
+.web-case-study__feature { scroll-margin-top:24px; }
+@media (max-width:520px) {
+  .web-case-study__contents { align-items:flex-start; flex-direction:column; }
+  .web-case-study__contents ol { flex-direction:column; gap:7px; }
+}
 .web-case-study__walkthrough { border-top: 1px solid var(--web-line); }
 .web-case-study__walkthrough .web-section-heading { max-width: 790px; margin-bottom: 32px; }
 .web-case-study__feature-list { display: grid; gap: 32px; }
