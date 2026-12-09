@@ -1,0 +1,96 @@
+/**
+ * Toolkit-inspired browser QA against a local Vite production preview.
+ * Browser dependencies are installed in CI as optional test-only packages.
+ * No customer records, analytics or production backend are involved.
+ */
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
+
+const base = process.env.PREVIEW_URL || 'http://127.0.0.1:4173';
+const routes = ['/', '/games/projects', '/web', '/web/services', '/web/projects', '/web/demos', '/web/contact'];
+const widths = [320, 375, 768, 1440];
+const issues = [];
+
+async function waitForPreview() {
+  for (let attempt=0; attempt<40; attempt++) {
+    try {
+      const response=await fetch(base);
+      if (response.ok) return;
+    } catch { /* Vite preview not ready yet */ }
+    await new Promise(resolve=>setTimeout(resolve,500));
+  }
+  throw new Error('No local preview server at ' + base);
+}
+
+await waitForPreview();
+const browser = await chromium.launch({headless:true,args:['--no-sandbox']});
+try {
+  for (const width of widths) {
+    const page = await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+    const runtimeErrors=[];
+    page.on('pageerror',error=>runtimeErrors.push(error.message));
+    for (const route of routes) {
+      const response=await page.goto(base+route,{waitUntil:'domcontentloaded',timeout:30000});
+      assert(response?.ok(), 'Non-success HTTP status on ' + route + ' at ' + width + 'px');
+      await page.locator('h1').first().waitFor({state:'visible',timeout:10000});
+      await page.evaluate(()=>document.fonts.ready);
+      const overflow=await page.evaluate(()=>Math.max(
+        document.documentElement.scrollWidth-document.documentElement.clientWidth,
+        document.body.scrollWidth-document.body.clientWidth
+      ));
+      if (overflow>2) issues.push(route+' at '+width+'px: '+overflow+'px horizontal page overflow');
+      if (width===375 || width===1440) {
+        const report = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+        const severe=report.violations.filter(v=>v.impact==='critical'||v.impact==='serious');
+        if (severe.length) issues.push(route+' at '+width+'px: '+severe.map(v=>v.id+' ('+v.impact+')').join(', '));
+        console.log('axe '+route+' @'+width+': '+report.violations.length+' total findings, '+severe.length+' serious/critical');
+      }
+      console.log('Checked '+route+' @'+width+'px');
+    }
+    if (runtimeErrors.length) issues.push(width+'px: browser runtime errors: '+[...new Set(runtimeErrors)].join('; '));
+    await page.close();
+  }
+
+  const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+  await page.goto(base+'/web/demos',{waitUntil:'domcontentloaded'});
+  await page.getByRole('button',{name:'Preview at different widths'}).first().click();
+  const region=page.getByRole('region',{name:/responsive website preview/}).first();
+  await region.locator('select').selectOption('1024');
+  const frame=region.locator('iframe');
+  assert.equal(await frame.evaluate(el=>el.getBoundingClientRect().width),1024,'Demo should keep selected 1024px viewport');
+  const scroll=region.locator('.web-demo-preview__scroll');
+  assert(await scroll.evaluate(el=>el.scrollWidth>el.clientWidth),'Narrow screen should provide an internal horizontal scroll');
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)<=2,'Demo preview must not overflow the page');
+  console.log('Verified demo 1024px internal viewport at phone width');
+
+  await page.goto(base+'/web/contact?service=starter',{waitUntil:'domcontentloaded'});
+  assert.equal(await page.locator('form.web-contact-form select[name="service"]').inputValue(),'starter','Service URL preselection should work');
+  await page.locator('form.web-contact-form input[name="name"]').fill('Browser Test');
+  await page.locator('form.web-contact-form input[name="email"]').fill('example@example.invalid');
+  await page.locator('form.web-contact-form textarea[name="description"]').fill('Fictional browser test enquiry; no message should be sent.');
+  await page.locator('form.web-contact-form input[name="consent"]').check();
+  await page.getByRole('button',{name:/Prepare Email Enquiry/i}).click();
+  await page.getByRole('region',{name:'Prepared email enquiry'}).waitFor({state:'visible'});
+  assert(await page.getByText('Your enquiry is ready to send').isVisible(),'Fallback should prepare an email without claiming delivery');
+  console.log('Verified offline mailto enquiry path (no message sent)');
+
+  for (const [route,hash] of [['/','#games-main-content'],['/web','#web-main-content']]) {
+    await page.goto(base+route,{waitUntil:'domcontentloaded'});
+    await page.keyboard.press('Tab');
+    const link=page.locator('a.df-skip-link');
+    assert(await link.evaluate(el=>el===document.activeElement),'Skip link must be first keyboard target on '+route);
+    await page.keyboard.press('Enter');
+    assert.equal(new URL(page.url()).hash,hash,'Skip link should navigate to route content');
+    console.log('Verified keyboard skip link on '+route);
+  }
+  await page.close();
+} finally {
+  await browser.close();
+}
+if (issues.length) {
+  for (const issue of issues) console.error('QA FAILURE: '+issue);
+  process.exitCode=1;
+} else {
+  console.log('Portfolio QA passed: 7 routes, 4 widths, accessibility scans, demos, contact and skip navigation');
+}
