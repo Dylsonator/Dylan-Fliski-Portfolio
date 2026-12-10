@@ -22,6 +22,14 @@ export function AmbientScene({ variant, theme }: {variant: AmbientVariant; theme
     let py = 0.5;
     let pending = false;
     let active = true;
+    const organic = scene.querySelector<SVGGElement>('.df-ambient__organic');
+    const technical = scene.querySelector<SVGGElement>('.df-ambient__technical');
+    const streaks = scene.querySelector<SVGGElement>('.df-ambient__streaks');
+    const weights: Record<AmbientVariant, [number, number, number]> = {
+      contour: [.30,.08,0], lattice: [.09,.34,0], wave: [.15,0,.38],
+      cinematic: [.12,.16,.26], signal: [.05,.30,.09], horizon: [.09,.08,.37],
+    };
+    const [organicStrength, technicalStrength, streakStrength] = weights[variant];
     const update = () => {
       pending = false;
       const rect = section.getBoundingClientRect();
@@ -34,6 +42,10 @@ export function AmbientScene({ variant, theme }: {variant: AmbientVariant; theme
       scene.style.setProperty('--scene-travel-geometry', ((progress - 0.5) * -33).toFixed(1) + 'px');
       scene.style.setProperty('--scene-travel-mesh', ((progress - 0.5) * 20).toFixed(1) + 'px');
       scene.style.setProperty('--scene-morph', progress.toFixed(3));
+      // Scroll naturally shifts the composition from flowing curves to structured lines.
+      if (organic) organic.style.opacity = (organicStrength * (1.12 - progress * .52)).toFixed(3);
+      if (technical) technical.style.opacity = (technicalStrength * (.70 + progress * .62)).toFixed(3);
+      if (streaks) streaks.style.opacity = (streakStrength * (.84 + progress * .28)).toFixed(3);
       scene.style.setProperty('--scene-shift-x', ((px - 0.5) * 35).toFixed(1) + 'px');
       scene.style.setProperty('--scene-shift-x-light', ((px - 0.5) * 10).toFixed(1) + 'px');
       scene.style.setProperty('--scene-shift-x-mesh', ((px - 0.5) * -9).toFixed(1) + 'px');
@@ -67,7 +79,7 @@ export function AmbientScene({ variant, theme }: {variant: AmbientVariant; theme
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
     };
-  }, []);
+  }, [variant]);
 
   return (
     <div className={`df-ambient df-ambient--${theme} df-ambient--${variant}`} ref={sceneRef} aria-hidden="true">
