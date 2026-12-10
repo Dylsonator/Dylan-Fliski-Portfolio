@@ -65,30 +65,35 @@ try {
   const interactionContext=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
   const page=await interactionContext.newPage();
   await page.goto(base+'/web',{waitUntil:'domcontentloaded'});
-  const initialSite=await page.locator('.web-showcase__details strong').textContent();
-  await page.getByRole('button',{name:'Next website concept'}).click();
-  const nextSite=await page.locator('.web-showcase__details strong').textContent();
-  assert.notEqual(initialSite,nextSite,'The homepage gallery should change its real preview');
-  assert.equal(await page.locator('.web-work-showcase__projects > a').count(),2,'Homepage should show both authentic self-built case studies');
-  console.log('Verified six-concept hero carousel and two real project features');
+  const initialProject=await page.locator('.web-showcase__details strong').textContent();
+  await page.getByRole('button',{name:'Next portfolio project'}).click();
+  const nextProject=await page.locator('.web-showcase__details strong').textContent();
+  assert.notEqual(initialProject,nextProject,'Real homepage portfolio showcase must change');
+  assert.equal(await page.locator('.web-home-care__plan').count(),3,'All three optional care plans should be visible on homepage');
+  assert.equal(await page.locator('.web-work-showcase__projects').count(),0,'Do not repeat the two real projects in an extra homepage gallery');
+  console.log('Verified real-project carousel, simple homepage and three monthly care plans');
 
   await page.goto(base+'/web/demos',{waitUntil:'domcontentloaded'});
+  assert.equal(await page.locator('.web-demo-card').count(),6,'Show six clean demo cards');
   await page.getByRole('button',{name:'Creative',exact:true}).click();
-  assert.equal(await page.locator('.web-demo-tile').count(),1,'Creative filter should show the one matching example');
-  await page.getByRole('button',{name:'All six concepts'}).click();
-  assert.equal(await page.locator('.web-demo-tile').count(),6,'All filter should restore six demos');
-  console.log('Verified meaningful demo gallery filters');
-  await page.getByRole('button',{name:'Preview at different widths'}).first().click();
-  const region=page.getByRole('region',{name:/responsive website preview/}).first();
-  await region.locator('select').selectOption('1024');
+  assert.equal(await page.locator('.web-demo-card').count(),1,'Creative category should show only the matching example');
+  await page.getByRole('button',{name:'All six'}).click();
+  assert.equal(await page.locator('.web-demo-card').count(),6,'All filter should restore six demos');
+  assert.equal(await page.locator('.web-demo-tile__body').count(),0,'Demo gallery should not display long per-card detail panels');
+  await page.getByText('Preview a demo at different screen sizes').click();
+  const region=page.getByRole('region',{name:'Scrollable responsive website preview'});
+  await page.getByLabel('Screen width').selectOption('1024');
   const frame=region.locator('iframe');
   assert.equal(await frame.evaluate(el=>el.getBoundingClientRect().width),1024,'Demo should keep selected 1024px viewport');
-  const scroll=region.locator('.web-demo-preview__scroll');
-  assert(await scroll.evaluate(el=>el.scrollWidth>el.clientWidth),'Narrow screen should provide an internal horizontal scroll');
-  assert(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)<=2,'Demo preview must not overflow the page');
-  console.log('Verified demo 1024px internal viewport at phone width');
+  assert(await region.evaluate(el=>el.scrollWidth>el.clientWidth),'Narrow screen must provide an internally scrollable preview');
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)<=2,'Demo preview must not overflow page');
+  console.log('Verified simplified demo gallery, filters and optional internal device preview');
 
   await page.goto(base+'/web/projects',{waitUntil:'domcontentloaded'});
+  const previewToggle=page.getByRole('button',{name:'Expand preview'}).first();
+  await previewToggle.click();
+  assert.equal(await page.locator('.web-project-card.is-expanded').count(),1,'Explicit project preview should expand the selected card');
+  console.log('Verified project enlargement works without requiring hover');
   const projectImageLink=page.locator('.web-project-card__image-link').first();
   assert.equal(await page.locator('.web-project-card__image-link').count(),2,'Both real Web project images must be clickable');
   await projectImageLink.click();
@@ -118,6 +123,11 @@ try {
   const pricingColumns=await desktopPage.locator('.web-pricing-grid').evaluate(el => getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
   assert.equal(pricingColumns,4,'Website packages must return to the original four-column desktop layout');
   assert.equal(await desktopPage.locator('.web-extra-card').count(),6,'All six additional service cards should be present');
+  const packageCard=desktopPage.locator('.web-package').first();
+  await packageCard.hover();
+  await desktopPage.waitForTimeout(300);
+  assert(await packageCard.locator('.web-package__reveal').evaluate(el=>getComputedStyle(el).visibility==='visible'),'Desktop package should reveal detailed scope on hover');
+  assert.equal(await desktopPage.locator('.web-care-teaser__plan').count(),3,'Services page should show all three care plan prices');
   const extraCard=desktopPage.locator('.web-extra-card').first();
   const before=await extraCard.evaluate(el => getComputedStyle(el).transform);
   await extraCard.hover();
@@ -143,6 +153,10 @@ try {
 
   await page.goto(base+'/web/contact?service=starter',{waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('form.web-contact-form select[name="service"]').inputValue(),'starter','Service URL preselection should work');
+  assert(await page.locator('.web-field-caption').count()>=5,'All contact field captions should use aligned labels');
+  assert(await page.locator('details.web-contact-optional').count()===1,'Optional form details should be grouped');
+  assert.equal(await page.locator('form.web-contact-form').count(),1,'Enquiry form must stay available');
+
   await page.locator('form.web-contact-form input[name="name"]').fill('Browser Test');
   await page.locator('form.web-contact-form input[name="email"]').fill('example@example.invalid');
   await page.locator('form.web-contact-form textarea[name="description"]').fill('Fictional browser test enquiry; no message should be sent.');
