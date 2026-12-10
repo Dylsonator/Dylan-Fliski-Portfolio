@@ -561,17 +561,9 @@ export function WebContact() {
         <p>{formEnabled ? 'Send a project brief directly through this form.' : 'This form prepares an email. Review it, then send it from your email app or copy it into webmail.'} You can also email me directly.</p>
       </section>
       <section className="web-section web-container web-contact-layout">
-        <aside className="web-contact-side" aria-label="Contact and next steps">
-          <h2>A straightforward first conversation.</h2>
-          <p>You can contact me directly, or fill in a few project details. You won't need a full design brief to get started.</p>
-          <div className="web-contact-side__item"><Mail size={20} aria-hidden="true" /><div><strong>Direct email</strong><a href={`mailto:${EMAIL}`}>{EMAIL}</a></div></div>
-          <div className="web-contact-side__item"><Globe2 size={20} aria-hidden="true" /><div><strong>Cheltenham-based · UK-wide</strong><span>Cheltenham and remote projects across the UK.</span></div></div>
-          <div className="web-contact-side__next">
-            <strong>What happens after you enquire?</strong>
-            <p>We’ll discuss your goals and design preferences, check feasibility and dates, and agree the package or custom scope in writing. Any work only begins after you've accepted the written proposal.</p>
-          </div>
-          <div className="web-contact-side__links"><Link to="/web/services">View packages and pricing <ArrowUpRight size={15} aria-hidden="true" /></Link><Link to="/web/maintenance">Monthly website care <ArrowUpRight size={15} aria-hidden="true" /></Link></div>
-          <p className="web-contact-side__note">No obligation to book. You keep ownership of your hosting and domain.</p>
+        <aside className="web-contact-side" aria-label="Contact information">
+          <span><Mail size={19} aria-hidden="true"/> Prefer email? <a href={`mailto:${EMAIL}`}>{EMAIL}</a></span>
+          <span><MapPin size={18} aria-hidden="true"/> Based in Cheltenham · working across the UK</span>
         </aside>
         <div className="web-contact-form-wrap">
           {state === 'success' ? (
@@ -589,24 +581,42 @@ export function WebContact() {
                 {demo && <p><strong>Demo reference: {demo.title}</strong><br/>{demo.scope}</p>}
                 <p className="web-honeypot" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabIndex={-1} autoComplete="off" /></label></p>
                 <div className="web-form-two">
-                  <label>Full name *<input name="name" type="text" autoComplete="name" maxLength={120} required placeholder="Your name" /></label>
-                  <label>Business name <span>(optional)</span><input name="business" type="text" autoComplete="organization" maxLength={120} placeholder="Business name" /></label>
+                  <label><span className="web-field-caption">Full name <strong>*</strong></span><input name="name" type="text" autoComplete="name" maxLength={120} required placeholder="Your name"/></label>
+                  <label><span className="web-field-caption">Business name <small>(optional)</small></span><input name="business" type="text" autoComplete="organization" maxLength={120} placeholder="Business name"/></label>
                 </div>
                 <div className="web-form-two">
-                  <label>Email address *<input name="email" type="email" autoComplete="email" maxLength={160} required placeholder="you@business.co.uk" /></label>
-                  <label>Phone number <span>(optional)</span><input name="phone" type="tel" autoComplete="tel" maxLength={40} placeholder="Optional" /></label>
+                  <label><span className="web-field-caption">Email address <strong>*</strong></span><input name="email" type="email" autoComplete="email" maxLength={160} required placeholder="you@business.co.uk"/></label>
+                  <label><span className="web-field-caption">Phone number <small>(optional)</small></span><input name="phone" type="tel" autoComplete="tel" maxLength={40} placeholder="Your phone number"/></label>
                 </div>
-                <label>Existing website <span>(optional)</span><input name="website" type="url" maxLength={260} placeholder="https://..." inputMode="url" /></label>
-                <div className="web-form-two">
-                  <label>What do you need? *<select name="service" value={selectedService} onChange={event => setSelectedService(event.target.value)} required>{serviceChoices.map(choice => <option value={choice.value} key={choice.value}>{choice.name}</option>)}</select></label>
-                  <label>Approximate budget <span>(optional)</span><select name="budget" defaultValue=""><option value="">Prefer not to say</option><option value="under-79">Under £79</option><option value="79-149">£79–£149</option><option value="150-249">£150–£249</option><option value="250-349">£250–£349</option><option value="over-349">Over £349</option><option value="unsure">Unsure / need advice</option></select></label>
-                </div>
-                <div className="web-form-two">
-                  <label>Preferred deadline <span>(optional)</span><input name="deadline" type="date" /></label>
-                  <label>Preferred contact method <span>(optional)</span><select name="contact-method" defaultValue="email"><option value="email">Email</option><option value="phone">Phone (if provided)</option><option value="either">Either</option></select></label>
-                </div>
-                <details className="web-reference"><summary>Add a design reference (optional)</summary><label>Inspiration website<input key={demo?.slug || 'manual'} defaultValue={demo ? 'https://dylanfliski.com/web/examples/'+demo.slug+'/' : ''} name="inspiration" type="url" maxLength={260} placeholder="https://…" /></label><label>What do you like about it?<textarea name="reference-notes" rows={2} maxLength={500} /></label></details>
-                <label>Tell me about your project *<textarea name="description" rows={5} minLength={15} maxLength={3000} required placeholder="What does your business do? What would you like the website to look like or do?" /></label>
+                <label><span className="web-field-caption">What do you need? <strong>*</strong></span>
+                  <select name="service" value={selectedService} onChange={event=>setSelectedService(event.target.value)} required>
+                    {serviceChoices.map(choice=><option value={choice.value} key={choice.value}>{choice.name}</option>)}
+                  </select>
+                </label>
+                <label><span className="web-field-caption">Tell me about your project <strong>*</strong></span>
+                  <textarea name="description" rows={5} minLength={15} maxLength={3000} required placeholder="What does your business do? What would you like the website to look like or do?"/>
+                </label>
+                <details className="web-reference web-contact-optional">
+                  <summary>More project details (optional)</summary>
+                  <div className="web-contact-optional__fields">
+                    <label><span className="web-field-caption">Existing website <small>(optional)</small></span>
+                      <input name="website" type="url" maxLength={260} placeholder="https://…" inputMode="url"/>
+                    </label>
+                    <div className="web-form-two">
+                      <label><span className="web-field-caption">Approximate budget <small>(optional)</small></span>
+                        <select name="budget" defaultValue=""><option value="">Prefer not to say</option><option value="under-79">Under £79</option><option value="79-149">£79–£149</option><option value="150-249">£150–£249</option><option value="250-349">£250–£349</option><option value="over-349">Over £349</option><option value="unsure">Unsure / need advice</option></select>
+                      </label>
+                      <label><span className="web-field-caption">Preferred deadline <small>(optional)</small></span><input name="deadline" type="date"/></label>
+                    </div>
+                    <label><span className="web-field-caption">Preferred contact method <small>(optional)</small></span>
+                      <select name="contact-method" defaultValue="email"><option value="email">Email</option><option value="phone">Phone (if provided)</option><option value="either">Either</option></select>
+                    </label>
+                    <label><span className="web-field-caption">Design reference <small>(optional)</small></span>
+                      <input key={demo?.slug || 'manual'} defaultValue={demo ? 'https://dylanfliski.com/web/examples/'+demo.slug+'/' : ''} name="inspiration" type="url" maxLength={260} placeholder="A website you like"/>
+                    </label>
+                    <label><span className="web-field-caption">What do you like about it? <small>(optional)</small></span><textarea name="reference-notes" rows={2} maxLength={500}/></label>
+                  </div>
+                </details>
                 <label className="web-consent"><input type="checkbox" name="consent" value="yes" required /><span>I agree to be contacted about this enquiry and understand how my details are used. Read the <Link to="/web/privacy">privacy information</Link>. *</span></label>
                 <button className="web-button web-button--primary web-contact-submit" type="submit" disabled={state === 'submitting'}>{state === 'submitting' ? 'Sending…' : formEnabled ? 'Send Enquiry' : 'Prepare Email Enquiry'} <ArrowUpRight size={18} aria-hidden="true" /></button>
                 {!formEnabled && <p className="web-contact-form__help">Your details stay in your browser until you choose to open your email app and send the message. Nothing is submitted automatically.</p>}
