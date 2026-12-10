@@ -43,13 +43,13 @@ export function WebDemos() {
           onClick={() => changeFilter(tab.id)}>{tab.label}</button>)}
       </div>
       <div className="web-demo-grid">
-        {visible.map((demo, index) => {
+        {visible.map(demo => {
           const home = '/web/examples/' + demo.slug + '/';
           const isOpen = preview === demo.slug;
           const panelId = 'demo-preview-' + demo.slug;
           return (
             <article key={demo.slug} id={demo.slug} className="web-demo-tile">
-              <a href={home} className="web-demo-tile__media" aria-label={'Explore '+demo.title+' interactive example'}>
+              <a href={home} className="web-demo-tile__media">
                 <img src={'/web/examples/media/' + demo.slug + '-preview.webp'}
                   alt={demo.title + ' example website homepage'} width={720} height={450} loading="lazy" decoding="async" />
                 <span className="web-demo-tile__sector">{demo.sector}</span>
