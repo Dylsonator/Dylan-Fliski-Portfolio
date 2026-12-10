@@ -1,0 +1,49 @@
+/*
+ * Games Programming cinematic / technical overhaul.
+ * Project images and real footage remain the actual portfolio evidence.
+ * Atmospheric SVG scenes complement rather than obscure project information.
+ */
+.games-site .hero.df-has-ambient {
+  min-height:660px;gap:clamp(26px,4.2vw,72px);
+  padding-block:clamp(53px,6vw,106px);
+  border-bottom:1px solid #8f40554d;
+  box-shadow:inset 0 -60px 90px #0d0d13a1;
+}
+.games-site .hero.df-has-ambient .df-ambient__veil {background:linear-gradient(90deg,#101115cc 4%,#10111544 51%,#1011151a)}
+.games-site .hero-copy {max-width:700px}
+.games-site .hero-copy h1 {font-size:clamp(47px,5.6vw,84px);line-height:1.04;letter-spacing:-.055em}
+.games-site .hero-subtitle {letter-spacing:.055em}
+.games-site .hero-actions {margin-top:24px}
+.games-site .hero-feature {border:1px solid #694657;box-shadow:0 23px 65px #0009,0 0 70px #c1355630}
+.games-site .hero-feature:hover,.games-site .hero-feature:focus-within {border-color:#c56982}
+.games-site .hero-feature-media {min-height:250px}
+.games-site .games-feature-scene.df-has-ambient {padding:clamp(27px,4vw,52px) clamp(15px,3vw,42px);margin-top:clamp(25px,4vw,48px);background:linear-gradient(150deg,#1b1a21,#15161b);border:1px solid #704b5c57}
+.games-site .games-feature-scene .df-ambient__veil {background:linear-gradient(180deg,#17181bcc,transparent 76%,#17181bd9)}
+.games-site .games-feature-scene .featured-grid {gap:clamp(13px,2vw,23px)}
+.games-site .games-feature-scene .section-heading h2 {font-size:clamp(30px,4vw,51px)}
+.games-site .games-feature-scene .project-card {box-shadow:0 13px 42px #0005}
+.games-site .games-feature-scene .project-card:hover,.games-site .games-feature-scene .project-card:focus-visible {box-shadow:0 20px 48px #000a,0 0 0 1px #ca6982aa}
+.games-site .games-cta-scene.df-has-ambient {padding:clamp(32px,4vw,57px);background:linear-gradient(116deg,#241f2b,#17171d);border:1px solid #7337507c}
+.games-site .games-cta-scene .df-ambient__veil {background:linear-gradient(90deg,#211b28d9,#211b2840)}
+.games-site .games-page-scene.df-has-ambient {background:linear-gradient(180deg,#1d1b24,#101115 760px);border-top:1px solid #733f5644;border-radius:0 0 18px 18px}
+.games-site .games-page-scene.df-has-ambient .df-ambient__veil {background:linear-gradient(180deg,#15151b8f,transparent 720px)}
+.games-site .games-page-scene .page-title {font-size:clamp(39px,5vw,71px);max-width:1050px}
+.games-site .games-page-scene .page-intro {max-width:830px;line-height:1.78}
+.games-site .games-page-scene .detail-header h1 {font-size:clamp(34px,4.5vw,67px);line-height:1.12}
+.games-site .games-page-scene .detail-cover {border:1px solid #64384975;border-radius:12px;box-shadow:0 22px 65px #0008}
+.games-site .filterbar {background:#1c1d23c9;border:1px solid #5e405154;border-radius:11px;padding:12px}
+.games-site .filter-pills button {transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.games-site .filter-pills button:hover,.games-site .filter-pills button:focus-visible {transform:translateY(-2px);outline-offset:3px}
+.games-site .skill-group {background:linear-gradient(150deg,#201e27,#1a1b20)}
+.games-site .section-link a:hover,.games-site .section-link a:focus-visible {text-underline-offset:6px;text-decoration-thickness:2px}
+@media(max-width:760px) {
+  .games-site .hero.df-has-ambient {min-height:0;padding:45px 19px;gap:27px}
+  .games-site .hero-copy h1 {font-size:clamp(43px,11vw,61px)}
+  .games-site .games-feature-scene.df-has-ambient {padding:24px 15px}
+  .games-site .games-cta-scene.df-has-ambient {padding:27px 21px}
+  .games-site .games-page-scene.df-has-ambient {padding-inline:18px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .games-site .hero-feature,.games-site .filter-pills button,.games-site .project-card {transition:none!important}
+  .games-site .filter-pills button:hover {transform:none}
+}
