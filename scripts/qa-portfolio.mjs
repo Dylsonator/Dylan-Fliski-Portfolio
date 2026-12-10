@@ -102,6 +102,12 @@ try {
   assert((await page.locator('.project-card video.project-preview-video').count())>0,'Game cards should use an existing real gameplay video');
   console.log('Verified genuine gameplay preview video assets are wired into project cards');
 
+  await page.goto(base+'/games/projects/twisted-guardians',{waitUntil:'domcontentloaded'});
+  assert.equal(await page.locator('iframe[src*="youtube-nocookie.com"]').count(),0,'Third-party video should not load before a deliberate click');
+  await page.getByRole('button',{name:/Play video:/}).first().click();
+  assert.equal(await page.locator('iframe[src*="youtube-nocookie.com"]').count(),1,'Third-party video should load only on user activation');
+  console.log('Verified explicit YouTube opt-in before external iframe loads');
+
   await page.goto(base+'/',{waitUntil:'domcontentloaded'});
   assert(await page.locator('.hero-aside').isVisible(),'Featured game should be visible on mobile');
   console.log('Verified mobile Games homepage featured project remains visible');
