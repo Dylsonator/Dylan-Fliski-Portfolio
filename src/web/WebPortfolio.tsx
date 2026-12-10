@@ -103,6 +103,23 @@ function WebFooter() {
 export function WebLayout() {
   const {pathname} = useLocation();
   useEffect(() => { measure('page'); }, [pathname]);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        typeof IntersectionObserver === 'undefined') return;
+    const elements = document.querySelectorAll(
+      '.web-site main .web-section, .web-site main .web-home-offerings, .web-site main .web-home-care, .web-site main .web-steps > article, .web-site main .web-extra-card'
+    );
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('web-is-visible');
+          observer.unobserve(entry.target);
+        }
+      }
+    }, {threshold: 0.08});
+    elements.forEach(element => observer.observe(element));
+    return () => observer.disconnect();
+  }, [pathname]);
   return (
     <div className="web-site" onClick={event=>{
       const link=(event.target as Element).closest<HTMLAnchorElement>('a[href]');
