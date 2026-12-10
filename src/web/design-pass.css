@@ -99,6 +99,7 @@
 /* Website case studies: prominent imagery; project identity stays legible. */
 .web-site .web-project-card { border:0; border-radius:0; padding:0 0 16px; background:transparent; }
 .web-site .web-project-card > img { border-radius:13px; width:100%; aspect-ratio:16/10; border:1px solid #d0ded2; }
+.web-site .web-project-card > span { color:#31634f; }
 .web-site .web-project-card h3 { font-size:clamp(23px,2.6vw,32px); }
 .web-site .web-project-card > p { max-width:55ch; line-height:1.75; }
 
@@ -164,7 +165,7 @@
 .web-demo-tile__body { padding:17px 2px 0; }
 .web-demo-tile__kicker { display:flex; gap:12px; align-items:center; justify-content:space-between; color:#397463; font:800 10px/1.5 'DM Sans',sans-serif; letter-spacing:.08em; }
 .web-site .web-demo-tile__kicker > small { font:inherit; color:inherit; }
-.web-demo-tile__kicker > span { white-space:nowrap; color:#607c6f; }
+.web-demo-tile__kicker > span { white-space:nowrap; color:#486458; }
 .web-site .web-demo-tile h2 { font-size:clamp(23px,2.65vw,33px); margin:9px 0 9px; line-height:1.16; }
 .web-site .web-demo-tile__body > p { max-width:60ch; color:#5d7064; font-size:14px; line-height:1.7; }
 .web-demo-tile__actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px 17px; margin:16px 0 12px; }
