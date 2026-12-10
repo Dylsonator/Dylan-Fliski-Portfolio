@@ -296,7 +296,7 @@ export function WebProjects() {
         <div className="web-project-grid web-project-grid--interactive">
           {publishedWebProjects.map(project=>(
             <article key={project.slug} className={`web-project-card${expanded===project.slug?' is-expanded':''}`}>
-              {project.coverImage && <Link className="web-project-card__image-link" to={`/web/projects/${project.slug}`}>
+              {project.coverImage && <Link className="web-project-card__image-link" viewTransition style={{viewTransitionName: `web-project-${project.slug}`}} to={`/web/projects/${project.slug}`}>
                 <img src={project.coverImage} alt={`${project.title} real website screenshot`} width={1365} height={900} loading="lazy" decoding="async"/>
                 <span className="web-project-card__image-action">Explore case study <ArrowUpRight size={18} aria-hidden="true"/></span>
               </Link>}
@@ -346,12 +346,13 @@ export function WebProjectDetail() {
 
   return (
     <main className="web-container web-case-study">
-      <Link className="web-back-link" to="/web/projects"><ArrowLeft size={17} aria-hidden="true" /> Back to web projects</Link>
+      <Link className="web-back-link" viewTransition to="/web/projects"><ArrowLeft size={17} aria-hidden="true" /> Back to web projects</Link>
       <span className="web-eyebrow">{project.sector} · {project.type === 'Client' ? 'CLIENT PROJECT' : 'PERSONAL PROJECT'}</span>
       <h1>{project.title}</h1>
       <p className="web-case-study__lead">{project.summary}</p>
       {project.coverImage && (
         <button type="button" className="web-case-study__image-button web-case-study__cover-button"
+          style={{viewTransitionName: `web-project-${project.slug}`}}
           onClick={() => setExpandedImage({ src: project.coverImage!, alt: `Screenshot of ${project.title}` })}>
           <img className="web-case-study__cover" src={project.coverImage} alt={`Screenshot of ${project.title}`} width={1365} height={900} />
           <span className="web-case-study__zoom-label">Enlarge screenshot <ExternalLink size={16} aria-hidden="true" /></span>
