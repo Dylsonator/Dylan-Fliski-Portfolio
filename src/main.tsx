@@ -29,6 +29,7 @@ import {
 } from 'lucide-react';
 import { projects, Project } from './projects';
 import './style.css';
+import './games/design-pass.css';
 import CurrentProjects from './components/CurrentProjects';
 import { SeoManager } from './dual/SeoManager';
 import { WebLayout, WebHome, WebServices, WebProjects, WebProjectDetail, WebAbout, WebContact, WebPrivacy, WebNotFound } from './web/WebPortfolio';
@@ -826,7 +827,7 @@ function GamePortfolioLayout() {
     <div className="games-site">
       <a className="df-skip-link" href="#games-main-content">Skip to games content</a>
       <Header />
-      <div className="route" id="games-main-content" tabIndex={-1} role={isHome ? 'main' : undefined}>
+      <div key={pathname} className="route" id="games-main-content" tabIndex={-1} role={isHome ? 'main' : undefined}>
         <Outlet />
       </div>
       <Footer />
