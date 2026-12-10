@@ -310,7 +310,12 @@ export function WebProjects() {
         <div className="web-project-grid">
           {publishedWebProjects.map(project => (
             <article key={project.slug} className="web-project-card">
-              {project.coverImage && <img src={project.coverImage} alt={`${project.title} actual website screenshot`} width={1365} height={900} loading="lazy" decoding="async" />}
+              {project.coverImage && (
+                <Link className="web-project-card__image-link" to={`/web/projects/${project.slug}`}>
+                  <img src={project.coverImage} alt={`${project.title} actual website screenshot`} width={1365} height={900} loading="lazy" decoding="async" />
+                  <span className="web-project-card__image-action">Explore case study <ArrowUpRight size={18} aria-hidden="true" /></span>
+                </Link>
+              )}
               <span>{project.sector} · {project.type === 'Client' ? 'CLIENT PROJECT' : 'PERSONAL PROJECT'}</span>
               <h3>{project.title}</h3>
               <p>{project.summary}</p>
@@ -331,7 +336,15 @@ export function WebProjectDetail() {
   const { slug } = useParams();
   const project = publishedWebProjects.find(p => p.slug === slug);
   const [activeFeature, setActiveFeature] = useState(0);
+  const [expandedImage, setExpandedImage] = useState<{ src: string; alt: string } | null>(null);
+  const imageDialogRef = useRef<HTMLDialogElement>(null);
   useEffect(() => setActiveFeature(0), [slug]);
+  useEffect(() => {
+    const dialog = imageDialogRef.current;
+    if (!dialog) return;
+    if (expandedImage && !dialog.open) dialog.showModal();
+    if (!expandedImage && dialog.open) dialog.close();
+  }, [expandedImage]);
 
   if (!project) {
     return <main className="web-section web-container web-project-notfound">
@@ -349,7 +362,11 @@ export function WebProjectDetail() {
       <h1>{project.title}</h1>
       <p className="web-case-study__lead">{project.summary}</p>
       {project.coverImage && (
-        <img className="web-case-study__cover" src={project.coverImage} alt={`Screenshot of ${project.title}`} width={1365} height={900} />
+        <button type="button" className="web-case-study__image-button web-case-study__cover-button"
+          onClick={() => setExpandedImage({ src: project.coverImage!, alt: `Screenshot of ${project.title}` })}>
+          <img className="web-case-study__cover" src={project.coverImage} alt={`Screenshot of ${project.title}`} width={1365} height={900} />
+          <span className="web-case-study__zoom-label">Enlarge screenshot <ExternalLink size={16} aria-hidden="true" /></span>
+        </button>
       )}
       <div className="web-case-study__columns">
         <article>
@@ -389,7 +406,11 @@ export function WebProjectDetail() {
               {project.walkthrough.map((section, index) => index === activeFeature && (
                 <article key={section.image} aria-label={section.title+' implementation details'}>
                   <figure>
-                    <img src={section.image} alt={section.alt} width={1365} height={900} loading="lazy" decoding="async" />
+                    <button type="button" className="web-case-study__image-button"
+                      onClick={() => setExpandedImage({ src: section.image, alt: section.alt })}>
+                      <img src={section.image} alt={section.alt} width={1365} height={900} loading="lazy" decoding="async" />
+                      <span className="web-case-study__zoom-label">Enlarge screenshot <ExternalLink size={16} aria-hidden="true" /></span>
+                    </button>
                     <figcaption>Real website capture · {section.title}</figcaption>
                   </figure>
                   <div className="web-case-study__active-copy">
@@ -407,6 +428,17 @@ export function WebProjectDetail() {
           </div>
         </section>
       )}
+      <dialog ref={imageDialogRef} className="web-case-study__image-dialog" aria-label="Enlarged website screenshot"
+        onClose={() => setExpandedImage(null)}
+        onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
+        {expandedImage && (
+          <div className="web-case-study__image-dialog-content">
+            <button type="button" className="web-case-study__image-close" onClick={() => imageDialogRef.current?.close()}
+              aria-label="Close enlarged screenshot"><X size={20} aria-hidden="true" /></button>
+            <img src={expandedImage.src} alt={expandedImage.alt} width={1365} height={900} />
+          </div>
+        )}
+      </dialog>
       {(project.beforeImage || project.afterImage) && (
         <section className="web-section">
           <SectionIntro eyebrow="BEFORE & AFTER" title="The difference." />
