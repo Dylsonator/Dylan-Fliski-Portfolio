@@ -1,4 +1,6 @@
 import { demoCatalog } from './demoCatalog';
+import { WebShowcase } from './Showcase';
+import './design-pass.css';
 import { measure } from './measurement';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
@@ -137,35 +139,68 @@ export function WebHome() {
           <div className="web-hero__copy">
             <span className="web-eyebrow"><span className="web-signal" /> CHELTENHAM-BASED · WORKING ACROSS THE UK</span>
             <h1>Small Business Websites.<br /><em>Clear Prices.</em><br />Built Around You.</h1>
-            <p>Custom websites and practical improvements for businesses across the UK. Designed around your brand, your customers and your goals — optimised for desktop, tablet and mobile.</p>
+            <p>Individual website designs and practical improvements for UK businesses. Clearly scoped, built around your customers, and made to work across desktop and mobile.</p>
             <div className="web-actions">
               <Link className="web-button web-button--primary" to="/web/contact">Get a Free Quote <ArrowUpRight size={18} aria-hidden="true" /></Link>
               <Link className="web-button web-button--outline" to="/web/services">View Services & Pricing <ArrowRight size={17} aria-hidden="true" /></Link>
             </div>
             <div className="web-hero__micro"><CheckCircle2 size={17} aria-hidden="true" /> Explore a <Link to="/web/services#starter">new website from £149</Link> or <Link to="/web/services#refresh">refresh one page from £79</Link>.</div>
           </div>
-          <div className="web-hero-visual" aria-hidden="true">
-            <div className="web-hero-visual__orbit" />
-            <div className="web-mock-browser">
-              <div className="web-mock-browser__top"><span /><span /><span /><i>yourbusiness.co.uk</i></div>
-              <div className="web-mock-browser__inside">
-                <div className="web-mock-browser__nav"><strong>YOUR BUSINESS.</strong><span>Home &nbsp;&nbsp; Services &nbsp;&nbsp; Contact</span></div>
-                <div className="web-mock-browser__content"><span>BUILT AROUND YOUR CUSTOMERS</span><b>Make the right<br />first impression.</b><i>Simple, clear, and easy to use.</i><div className="web-mock-browser__cta">Get in touch <ArrowUpRight size={12} /></div></div>
-                <div className="web-mock-browser__cards"><div /><div /><div /></div>
-              </div>
-            </div>
-            <div className="web-mock-phone"><div className="web-mock-phone__notch" /><div className="web-mock-phone__hero" /><div className="web-mock-phone__bar" /><div className="web-mock-phone__bar short" /><div className="web-mock-phone__button" /><div className="web-mock-phone__tiles"><i /><i /></div></div>
-            <div className="web-hero-visual__caption">RESPONSIVE BY DESIGN <MonitorSmartphone size={16} aria-hidden="true" /></div>
-          </div>
+          <WebShowcase />
         </div>
       </section>
 
-      <section className="web-section web-container">
-        <SectionIntro eyebrow="01 / WHAT I BUILD" title="The right website for where you are." description="Whether you're starting from scratch or your current site needs work, I'll keep the process straightforward." />
-        <div className="web-benefit-grid">
-          <article className="web-benefit"><span><LayoutTemplate aria-hidden="true" /></span><h3>Explore design ideas</h3><p>Try a working menu, booking flow or gallery in a fictional small-business website.</p><Link to="/web/demos">Explore six concepts →</Link></article>
-          <article className="web-benefit"><span><MonitorSmartphone aria-hidden="true" /></span><h3>Review work I’ve built</h3><p>Explore my two personal portfolio sites and the design decisions behind them.</p><Link to="/web/projects">View case studies →</Link></article>
-          <article className="web-benefit"><span><Wrench aria-hidden="true" /></span><h3>Help with existing sites</h3><p>Triage a broken layout or enquiry form, or arrange regular care.</p><Link to="/web/services#repairs">Explore repairs →</Link> · <Link to="/web/maintenance">Monthly care</Link></article>
+      <section className="web-section web-container web-work-showcase" aria-labelledby="web-work-showcase-title">
+        <div className="web-work-showcase__heading">
+          <div>
+            <span className="web-eyebrow">01 / WORK YOU CAN EXPLORE</span>
+            <h2 id="web-work-showcase-title">See the build.<br /><em>Understand the thinking.</em></h2>
+          </div>
+          <div className="web-work-showcase__intro">
+            <p>Two real portfolio experiences I built, with screenshots and technical case studies. Explore how each was designed and developed.</p>
+            <Link to="/web/projects">Explore the case studies <ArrowUpRight size={16} aria-hidden="true"/></Link>
+          </div>
+        </div>
+        <div className="web-work-showcase__projects">
+          {publishedWebProjects.map((project, index) => (
+            <Link key={project.slug} to={'/web/projects/'+project.slug} className="web-work-showcase__project">
+              <div className="web-work-showcase__media">
+                {project.coverImage && <img src={project.coverImage} alt={project.title+' real website screenshot'} width={1365} height={900} loading="lazy" decoding="async"/>}
+                <span className="web-work-showcase__media-label">REAL BUILD / 0{index+1}</span>
+                <span className="web-work-showcase__explore">View case study <ArrowUpRight size={18} aria-hidden="true"/></span>
+              </div>
+              <div className="web-work-showcase__project-copy">
+                <span>PERSONAL PORTFOLIO · {project.tech.slice(0,2).join(' / ')}</span>
+                <h3>{project.title}</h3>
+                <p>{project.summary}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+        <div className="web-work-showcase__concepts">
+          <div className="web-work-showcase__concept-intro">
+            <span className="web-eyebrow">02 / INTERACTIVE CONCEPTS</span>
+            <h3>Different businesses.<br />Different design decisions.</h3>
+            <p>These are fictional business demonstrations, not paid client work. Each has a working experience you can explore.</p>
+            <Link to="/web/demos">See all six examples <ArrowRight size={16} aria-hidden="true"/></Link>
+          </div>
+          {demoCatalog.slice(0, 3).map(demo => (
+            <a className="web-work-showcase__concept" key={demo.slug} href={'/web/examples/'+demo.slug+'/'}>
+              <span className="web-work-showcase__concept-image">
+                <img src={'/web/examples/media/'+demo.slug+'-preview.webp'} width={720} height={450} alt={demo.title+' website demo'} loading="lazy" decoding="async"/>
+                <span className="web-work-showcase__concept-tag">{demo.sector}</span>
+                <span className="web-work-showcase__concept-open">Explore <ArrowUpRight size={16} aria-hidden="true"/></span>
+              </span>
+              <strong>{demo.title}</strong>
+            </a>
+          ))}
+        </div>
+      </section>
+      <section className="web-offering-rail web-section--tinted" aria-label="What I can help you build">
+        <div className="web-container web-offering-rail__inner">
+          <div><span>01 / NEW</span><h3>New websites</h3><p>From a first landing page to a fuller five-page business presence.</p><Link to="/web/services">Compare packages <ArrowRight size={15} aria-hidden="true"/></Link></div>
+          <div><span>02 / IMPROVE</span><h3>Existing sites</h3><p>Practical layout, speed, usability and contact-flow improvements.</p><Link to="/web/services#repairs">Explore improvements <ArrowRight size={15} aria-hidden="true"/></Link></div>
+          <div><span>03 / MAINTAIN</span><h3>Ongoing care</h3><p>Choose a monthly maintenance plan when your site needs regular attention.</p><Link to="/web/maintenance">View care plans <ArrowRight size={15} aria-hidden="true"/></Link></div>
         </div>
       </section>
 
