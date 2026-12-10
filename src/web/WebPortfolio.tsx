@@ -111,7 +111,7 @@ export function WebLayout() {
     }}>
       <a className="df-skip-link" href="#web-main-content">Skip to web content</a>
       <WebHeader />
-      <div className="web-page-outlet" id="web-main-content" tabIndex={-1}>
+      <div key={pathname} className="web-page-outlet" id="web-main-content" tabIndex={-1}>
         <Outlet />
       </div>
       <WebFooter />
