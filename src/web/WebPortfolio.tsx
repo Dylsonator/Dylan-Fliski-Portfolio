@@ -187,6 +187,7 @@ function CallToAction() {
 }
 
 export function WebServices() {
+  const [expandedPackage, setExpandedPackage] = useState<string | null>(null);
   return (
     <main>
       <section className="web-page-lead web-container">
@@ -197,24 +198,38 @@ export function WebServices() {
       <section className="web-section web-container web-pricing-section" aria-label="Website packages">
         <div className="web-pricing-grid">
           {websitePackages.map(pkg => (
-            <article id={pkg.id} className={`web-package${pkg.featured ? ' web-package--featured' : ''}`} key={pkg.id}>
+            <article id={pkg.id} className={`web-package${pkg.featured ? ' web-package--featured' : ''}${expandedPackage===pkg.id?' is-expanded':''}`} key={pkg.id}>
               {pkg.featured && <div className="web-package__tag">POPULAR STARTING POINT</div>}
               <div className="web-package__label">INTRODUCTORY RATE</div>
               <h2>{pkg.name}</h2>
               <p>{pkg.description}</p>
               <div className="web-package__price">£{pkg.priceGBP}<span> / project</span></div>
-              <ul>{pkg.deliverables.map(item => <li key={item}><Check size={16} aria-hidden="true" />{item}</li>)}</ul>
-              <p>Indicative build time: approximately {({refresh:2,starter:4,'small-business':7,complete:14} as Record<string,number>)[pkg.id]} days.</p>
-              <Link to={'/web/demos#'+({refresh:'trades',starter:'hospitality','small-business':'consultancy',complete:'retail'} as Record<string,string>)[pkg.id]}>Explore a working example</Link>
+              <ul className="web-package__short-list">{pkg.deliverables.slice(0,2).map(item => <li key={item}><Check size={16} aria-hidden="true" />{item}</li>)}</ul>
               <div className="web-package__revisions"><CheckCircle2 size={17} aria-hidden="true" /> {pkg.revisions}</div>
-              <Link className={`web-button ${pkg.featured ? 'web-button--primary' : 'web-button--outline'}`} to={quotePath(pkg.id)}>Ask About This Package <ArrowUpRight size={17} aria-hidden="true" /></Link>
+              <button className="web-package__expand-trigger" type="button" aria-expanded={expandedPackage===pkg.id}
+                aria-controls={'package-details-'+pkg.id}
+                onClick={()=>setExpandedPackage(previous=>previous===pkg.id?null:pkg.id)}>
+                What's included <ChevronRight size={17} aria-hidden="true"/>
+              </button>
+              <Link className={`web-button ${pkg.featured?'web-button--primary':'web-button--outline'} web-package__front-cta`} to={quotePath(pkg.id)}>Ask About This Package <ArrowUpRight size={17} aria-hidden="true"/></Link>
+              <div id={'package-details-'+pkg.id} className="web-package__reveal">
+                <span className="web-eyebrow">PACKAGE BREAKDOWN</span>
+                <h3>{pkg.name}</h3>
+                <strong className="web-package__reveal-price">£{pkg.priceGBP} <small>one-off</small></strong>
+                <ul>{pkg.deliverables.map(item=><li key={item}><Check size={16} aria-hidden="true"/>{item}</li>)}</ul>
+                <p><strong>{pkg.revisions}</strong> · Indicative build time: {({refresh:2,starter:4,'small-business':7,complete:14} as Record<string,number>)[pkg.id]} days after the agreed start.</p>
+                <p>Hosting, domain fees and extra functionality are separate. Work begins after your agreed scope and the initial 50% payment; final 50% follows preview approval, before handover.</p>
+                <Link to={'/web/demos#'+({refresh:'trades',starter:'hospitality','small-business':'consultancy',complete:'retail'} as Record<string,string>)[pkg.id]}>See a fictional website example <ArrowUpRight size={15} aria-hidden="true"/></Link>
+                <div className="web-package__reveal-actions">
+                  <button type="button" onClick={()=>setExpandedPackage(null)}>Close details</button>
+                  <Link to={quotePath(pkg.id)}>Enquire <ArrowUpRight size={16} aria-hidden="true"/></Link>
+                </div>
+              </div>
             </article>
-          ))}
-        </div>
+          ))}        </div>
         <details className="web-reference"><summary>What will my first year cost?</summary><p>Your one-time build fee covers the agreed package. You own the domain name and hosting account and pay those providers separately. Add any booking subscriptions, paid tools and optional monthly care you choose. Extra functionality is quoted before work begins.</p></details>
         <div className="web-pricing-fine-print"><ShieldCheck size={23} aria-hidden="true" /><div><strong>What's included — and what's not</strong><p>These are limited introductory rates. Hosting, domain registration, premium plugins, ecommerce, advanced booking systems and third-party subscription costs are not included. Scope and any extra costs will be agreed before work starts. Basic SEO means on-page setup, not a promise of search rankings or customers.</p></div></div>
       </section>
-      <section id="repairs" className="web-section web-container"><h2>Something broken on your site?</h2><p>Send the affected page URL, what went wrong, your platform if known and any deadline. For sites built elsewhere, suitability depends on the implementation and available permissions. I’ll confirm availability, feasibility, timing and cost after assessment. Keep passwords out of the enquiry.</p><Link className="web-button web-button--outline" to={quotePath('website-improvements')}>Discuss a website problem</Link></section>
       <AdditionalWebsiteServices />
       <CarePlanTeaser />
       <section className="web-section web-section--tinted" aria-labelledby="web-process-heading">
@@ -239,7 +254,6 @@ export function WebServices() {
           </div>
         </div>
       </section>
-      <section className="web-section web-container web-platform-section"><SectionIntro eyebrow="ALSO AVAILABLE" title="Find me on freelance platforms." /><div className="web-platforms">{freelanceProfiles.filter(p => p.url).map(p => <a key={p.name} target="_blank" rel="noopener noreferrer" href={p.url!}><Globe2 size={20} aria-hidden="true" /><span><strong>{p.name}</strong><small>{p.description}</small></span><ExternalLink size={19} aria-hidden="true" /></a>)}<Link to="/web/contact"><Mail size={20} aria-hidden="true" /><span><strong>Contact directly</strong><small>Tell me about your project</small></span><ArrowRight size={19} aria-hidden="true" /></Link></div></section>
       <CallToAction />
     </main>
   );
