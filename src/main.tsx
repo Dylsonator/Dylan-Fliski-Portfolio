@@ -32,6 +32,7 @@ import { projects, Project } from './projects';
 import './style.css';
 import './games/design-pass.css';
 import CurrentProjects from './components/CurrentProjects';
+import { AmbientScene } from './components/AmbientScene';
 import { SeoManager } from './dual/SeoManager';
 import { WebLayout, WebHome, WebServices, WebProjects, WebProjectDetail, WebAbout, WebContact, WebPrivacy, WebNotFound } from './web/WebPortfolio';
 import { ExtraServiceDetail, WebMaintenance } from './web/ServiceCatalog';
@@ -210,7 +211,8 @@ function Home() {
   const previous = () => setSlide(v => (v + featured.length - 1) % featured.length);
   const next = () => setSlide(v => (v + 1) % featured.length);
   return <>
-    <section className="hero shell">
+    <section className="hero shell df-has-ambient">
+      <AmbientScene variant="cinematic" theme="games" />
       <div className="hero-copy">
         <span className="eyebrow red-label">WELCOME TO MY PORTFOLIO</span>
         <h1>Hi, I'm <em>Dylan!</em>
@@ -286,7 +288,8 @@ function Home() {
         </div>
       </div>
     </section>
-    <section className="shell section">
+    <section className="shell section games-feature-scene df-has-ambient">
+      <AmbientScene variant="signal" theme="games" />
       <div className="heading-line">
         <Heading
           eyebrow="01 / SELECTED WORK"
@@ -335,7 +338,8 @@ function Home() {
         </div>)}
       </div>
     </section>
-    <section className="shell cta-section">
+    <section className="shell cta-section games-cta-scene df-has-ambient">
+      <AmbientScene variant="horizon" theme="games" />
       <div>
         <span className="eyebrow red-label">GET IN TOUCH</span>
         <h2>Interested in my work?</h2>
@@ -356,7 +360,8 @@ function Projects() {
     (workType === 'All' || (p.workType ?? 'Personal') === workType) &&
     `${p.title} ${p.summary} ${p.tech.join(' ')}`.toLowerCase().includes(q.toLowerCase())
   );
-  return <main className="shell page">
+  return <main className="shell page games-page-scene df-has-ambient">
+    <AmbientScene variant="signal" theme="games" />
     <span className="eyebrow red-label">
       {filter === 'All' ? 'ALL WORK' : filter.toUpperCase()} / {shown.length ? `001—${String(shown.length).padStart(3, '0')}` : '000'}
     </span>
@@ -440,7 +445,8 @@ function ProjectDetail() {
     </main>;
   const index = publishedProjects.indexOf(p);
   const next = publishedProjects[(index + 1) % publishedProjects.length];
-  return <main className="shell detail-page">
+  return <main className="shell detail-page games-page-scene df-has-ambient">
+    <AmbientScene variant="cinematic" theme="games" />
     <Link className="back-link" to="/games/projects">
       <ChevronLeft size={16} /> All projects</Link>
     <div className="detail-header">
@@ -641,7 +647,8 @@ function About() {
       ]
     }
   ];
-  return <main className="shell page about-page">
+  return <main className="shell page about-page games-page-scene df-has-ambient">
+    <AmbientScene variant="signal" theme="games" />
     <span className="eyebrow red-label">A LITTLE ABOUT ME</span>
     <h1 className="page-title">Hello, I'm <em>Dylan!</em>
     </h1>
