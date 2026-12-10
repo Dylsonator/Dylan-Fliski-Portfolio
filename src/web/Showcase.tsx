@@ -48,8 +48,7 @@ export function WebShowcase() {
             <span className="web-showcase__traffic"><i/><i/><i/></span>
             <span>Design preview / {selected.slug}</span>
           </div>
-          <a href={'/web/examples/' + selected.slug + '/'} className="web-showcase__site"
-            aria-label={'Open interactive '+selected.title+' demonstration'}>
+          <a href={'/web/examples/' + selected.slug + '/'} className="web-showcase__site">
             <img src={'/web/examples/media/'+selected.slug+'-preview.webp'}
               width={720} height={450} alt={selected.title+' demonstration website preview'}
               decoding="async" fetchPriority="high" />
