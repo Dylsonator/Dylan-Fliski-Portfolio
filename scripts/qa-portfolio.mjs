@@ -8,7 +8,11 @@ import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 
 const base = process.env.PREVIEW_URL || 'http://127.0.0.1:4173';
-const routes = ['/', '/games/projects', '/web', '/web/services', '/web/projects', '/web/demos', '/web/contact'];
+const routes = [
+  '/', '/games/projects', '/games/projects/the-last-service', '/games/projects/twisted-guardians',
+  '/web', '/web/services', '/web/projects', '/web/projects/games-programming-portfolio',
+  '/web/projects/web-development-portfolio', '/web/demos', '/web/contact'
+];
 const widths = [320, 375, 768, 1440];
 const issues = [];
 
@@ -60,7 +64,20 @@ try {
 
   const interactionContext=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
   const page=await interactionContext.newPage();
+  await page.goto(base+'/web',{waitUntil:'domcontentloaded'});
+  const initialSite=await page.locator('.web-showcase__details strong').textContent();
+  await page.getByRole('button',{name:'Next website concept'}).click();
+  const nextSite=await page.locator('.web-showcase__details strong').textContent();
+  assert.notEqual(initialSite,nextSite,'The homepage gallery should change its real preview');
+  assert.equal(await page.locator('.web-work-showcase__projects > a').count(),2,'Homepage should show both authentic self-built case studies');
+  console.log('Verified six-concept hero carousel and two real project features');
+
   await page.goto(base+'/web/demos',{waitUntil:'domcontentloaded'});
+  await page.getByRole('button',{name:'Creative',exact:true}).click();
+  assert.equal(await page.locator('.web-demo-tile').count(),1,'Creative filter should show the one matching example');
+  await page.getByRole('button',{name:'All six concepts'}).click();
+  assert.equal(await page.locator('.web-demo-tile').count(),6,'All filter should restore six demos');
+  console.log('Verified meaningful demo gallery filters');
   await page.getByRole('button',{name:'Preview at different widths'}).first().click();
   const region=page.getByRole('region',{name:/responsive website preview/}).first();
   await region.locator('select').selectOption('1024');
@@ -70,6 +87,24 @@ try {
   assert(await scroll.evaluate(el=>el.scrollWidth>el.clientWidth),'Narrow screen should provide an internal horizontal scroll');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)<=2,'Demo preview must not overflow the page');
   console.log('Verified demo 1024px internal viewport at phone width');
+
+  await page.goto(base+'/web/projects/games-programming-portfolio',{waitUntil:'domcontentloaded'});
+  const caseStudyImage=page.locator('.web-case-study__active-feature img');
+  const firstImage=await caseStudyImage.getAttribute('src');
+  const screenshotChoices=page.locator('.web-case-study__feature-tabs button');
+  assert.equal(await screenshotChoices.count(),3,'Each case study should offer three real screenshot choices');
+  await screenshotChoices.nth(1).click();
+  assert.notEqual(await caseStudyImage.getAttribute('src'),firstImage,'Feature selection should change the corresponding screenshot');
+  assert.equal(await screenshotChoices.nth(1).getAttribute('aria-pressed'),'true','Selected feature should be announced');
+  console.log('Verified interactive real website case-study explorer');
+
+  await page.goto(base+'/games/projects',{waitUntil:'domcontentloaded'});
+  assert((await page.locator('.project-card video.project-preview-video').count())>0,'Game cards should use an existing real gameplay video');
+  console.log('Verified genuine gameplay preview video assets are wired into project cards');
+
+  await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+  assert(await page.locator('.hero-aside').isVisible(),'Featured game should be visible on mobile');
+  console.log('Verified mobile Games homepage featured project remains visible');
 
   await page.goto(base+'/web/contact?service=starter',{waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('form.web-contact-form select[name="service"]').inputValue(),'starter','Service URL preselection should work');
@@ -102,5 +137,5 @@ if (issues.length) {
   for (const issue of issues) console.error('QA FAILURE: '+issue);
   process.exitCode=1;
 } else {
-  console.log('Portfolio QA passed: 7 routes, 4 widths, accessibility scans, demos, contact and skip navigation');
+  console.log('Portfolio QA passed: '+routes.length+' routes, 4 widths, accessible interactive galleries, real case studies, games, contact and skip navigation');
 }
