@@ -1,0 +1,87 @@
+/*
+ * Major visual overhaul — 15-question design brief (10 December 2026).
+ * Preserve distinct portfolio identities, factual content, pricing and enquiry flow.
+ * Target animated hero/showcase/CTA, not every block. No custom cursor or fake proof.
+ */
+
+/* The real-project carousel takes a more prominent part of the landing page. */
+.web-site .web-hero__layout {grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:clamp(26px,4vw,66px);padding-block:clamp(50px,6vw,94px)}
+.web-site .web-hero h1 {font-size:clamp(43px,4.65vw,68px);line-height:1.065;max-width:720px}
+.web-site .web-hero__copy > p {max-width:45ch;font-size:clamp(14px,1.3vw,17px);line-height:1.8}
+.web-site .web-showcase--real {border-radius:18px;padding:clamp(14px,1.5vw,22px);background:#fcfff9e0;box-shadow:0 20px 64px #1744321c;border:1px solid #bdd9c7}
+.web-site .web-showcase--real .web-showcase__viewport {border-radius:13px;overflow:hidden;box-shadow:0 9px 30px #18382715}
+.web-site .web-showcase--real .web-showcase__site {display:block;position:relative}
+.web-site .web-showcase--real .web-showcase__site img {width:100%;height:100%;object-fit:cover;object-position:top}
+.web-site .web-showcase--real .web-showcase__details {display:flex;align-items:start;justify-content:space-between;gap:14px}
+.web-site .web-showcase--real .web-showcase__details strong {font-size:clamp(20px,2.1vw,30px)}
+.web-site .web-showcase--real .web-showcase__arrows button {width:39px;height:39px;border-radius:9px}
+.web-site .web-showcase--real .web-showcase__browser {animation:df-preview-arrive .42s cubic-bezier(.2,.75,.3,1) both}
+@keyframes df-preview-arrive {from{opacity:.75;transform:translateY(12px) scale(.987)}to{opacity:1;transform:none}}
+
+/* The promised 550–650 px demonstration viewport: large, useful and internally scrollable. */
+.web-site .web-demo-page {padding-block:clamp(34px,4vw,60px) clamp(65px,7vw,100px)}
+.web-site .web-demo-tools {margin-top:clamp(38px,5vw,65px);border:1px solid #bdd6c5;border-radius:18px;background:linear-gradient(165deg,#f5faf5,#eaf5ed);padding:20px clamp(17px,2.5vw,32px);box-shadow:0 12px 42px #174e3110}
+.web-site .web-demo-tools > summary {font-size:clamp(15px,1.4vw,18px);padding:8px 2px;outline-offset:5px}
+.web-site .web-demo-tools > summary:hover {text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.web-site .web-demo-tools[open] {padding-bottom:27px}
+.web-site .web-demo-tools__settings {margin:24px 0 20px;gap:18px}
+.web-site .web-demo-tools__settings select {min-height:44px;min-width:min(260px,100%);font-size:14px}
+.web-site .web-demo-preview__scroll {
+  box-sizing:border-box;width:100%;max-width:100%;height:630px;min-height:630px;
+  overflow:auto;overscroll-behavior:contain;border:1px solid #91ae9a;border-radius:12px;
+  background:#fff;box-shadow:0 8px 28px #2547351c;margin:20px 0;
+}
+.web-site .web-demo-preview__scroll iframe {
+  box-sizing:border-box;display:block;height:620px!important;min-height:620px;
+  max-width:none;border:0;margin-inline:auto;background:#fff;
+}
+.web-site .web-demo-grid--clean {gap:clamp(25px,3vw,40px)}
+.web-site .web-demo-card__image {box-shadow:0 10px 32px #1f52330b;transition:box-shadow .3s ease,border-color .3s ease}
+.web-site .web-demo-card__link:hover .web-demo-card__image,.web-site .web-demo-card__link:focus-visible .web-demo-card__image {border-color:#6aab88;box-shadow:0 18px 35px #245c3629}
+.web-site .web-demo-card__heading {padding-inline:3px}
+.web-site .web-demo-card__action {font-size:13px}
+.web-site .web-demo-page__foot {margin-top:clamp(38px,5vw,72px)}
+/* Spacious but deliberate typography and cards across main web pages. */
+.web-site .web-pricing-section {padding-bottom:clamp(38px,4vw,64px)}
+.web-site .web-projects-section {padding-top:15px}
+.web-site .web-project-grid--interactive {gap:clamp(16px,3vw,36px)}
+.web-site .web-project-grid--interactive .web-project-card__image-link {box-shadow:0 18px 45px #255f3a16}
+.web-site .web-project-grid--interactive .web-project-card > p {font-size:14px}
+.web-site .web-home-care__plan,.web-site .web-care-teaser__plan {transition:background .22s ease,padding .22s ease,transform .22s ease}
+.web-site .web-home-care__plan:hover,.web-site .web-home-care__plan:focus-visible {transform:translateX(3px)}
+.web-site .web-contact-layout {max-width:970px}
+.web-site .web-contact-form-wrap {box-shadow:0 16px 44px #1e52320d}
+.web-site .web-contact-form input:not([type='hidden']):not([type='checkbox']),.web-site .web-contact-form select {min-height:46px}
+/* Contextual navigation, not a delayed page loading screen. */
+@media(prefers-reduced-motion:no-preference) {
+  .web-site .web-page-outlet > main {animation:df-page-entrance .32s cubic-bezier(.2,.74,.32,1) both}
+  .games-site .route > main,.games-site .route > section:first-child {animation:df-page-entrance .32s cubic-bezier(.2,.74,.32,1) both}
+  .web-site main h1,.games-site .route h1 {animation:df-title-reveal .54s cubic-bezier(.15,.74,.32,1) both}
+  .web-site .web-hero__copy > p,.games-site .hero-copy > p {animation:df-copy-reveal .48s .09s both}
+  .web-site .web-showcase__site img,.web-site .web-project-card__image-link img {transition:transform .44s cubic-bezier(.14,.8,.24,1),filter .35s ease}
+  @keyframes df-page-entrance {from{opacity:.84;transform:translateY(9px)}to{opacity:1;transform:none}}
+  @keyframes df-title-reveal {from{opacity:.36;clip-path:inset(0 0 27% 0);transform:translateY(17px)}to{opacity:1;clip-path:inset(0 0 0 0);transform:none}}
+  @keyframes df-copy-reveal {from{opacity:.36;transform:translateY(9px)}to{opacity:1;transform:none}}
+}
+.web-site .web-site-button:focus-visible,.web-site .web-demo-tools summary:focus-visible {outline:3px solid #bd7d36;outline-offset:4px}
+/* On smaller devices we prioritise content clarity, not GPU-heavy backgrounds. */
+@media(max-width:920px) {
+  .web-site .web-hero__layout {grid-template-columns:1fr;gap:26px}
+  .web-site .web-hero__copy {max-width:780px}
+  .web-site .web-showcase--real {max-width:790px;width:100%;margin-inline:auto}
+}
+@media(max-width:620px) {
+  .web-site .web-hero__layout {padding-block:43px 44px}
+  .web-site .web-hero h1 {font-size:clamp(40px,10.5vw,59px)}
+  .web-site .web-demo-preview__scroll {height:615px;min-height:615px}
+  .web-site .web-demo-preview__scroll iframe {height:605px!important;min-height:605px}
+  .web-site .web-demo-tools {padding-inline:15px}
+  .web-site .web-demo-tools__settings select {width:100%;min-width:0}
+}
+/* Reduced motion: preserve every interactive control and design, remove movement. */
+@media(prefers-reduced-motion:reduce) {
+  .web-site .web-page-outlet > main,.games-site .route > main,.games-site .route > section:first-child,
+  .web-site main h1,.games-site .route h1,.web-site .web-hero__copy > p,
+  .games-site .hero-copy > p,.web-site .web-showcase--real .web-showcase__browser {animation:none!important}
+  .web-site .web-home-care__plan:hover {transform:none}
+}
