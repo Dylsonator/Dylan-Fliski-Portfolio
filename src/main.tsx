@@ -423,7 +423,7 @@ function YouTubePreview({ id, label, projectTitle, poster }: {
       allowFullScreen />
   ) : (
     <button className="game-video-activate" type="button" onClick={() => setActivated(true)}
-      aria-label={'Play ' + label + ' for ' + projectTitle}>
+      aria-label={'Play video: ' + label + ' for ' + projectTitle}>
       {poster && <img src={poster} alt="" loading="lazy" decoding="async" />}
       <span><Play size={21} fill="currentColor" aria-hidden="true" /> Play video</span>
     </button>
