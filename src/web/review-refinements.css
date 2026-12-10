@@ -199,7 +199,7 @@
   .web-site .web-showcase--real .web-showcase__viewport {padding:0}
   .web-site .web-package {min-height:0}
   .web-site .web-package__reveal {display:none;position:static;top:auto;left:auto;max-height:none;width:100%;padding:18px;margin-top:12px;border-width:1px;box-shadow:none;transform:none;transition:none;overflow:visible}
-  .web-site .web-package.is-expanded .web-package__reveal,.web-site .web-package:focus-within .web-package__reveal {display:flex;visibility:visible;opacity:1;pointer-events:auto;transform:none}
+  .web-site .web-package.is-expanded .web-package__reveal {display:flex;visibility:visible;opacity:1;pointer-events:auto;transform:none}
   .web-site .web-package__reveal-actions button {display:inline-flex}
   .web-site .web-demo-grid--clean {grid-template-columns:1fr;gap:26px}
   .web-site .web-demo-tools__settings {display:grid;grid-template-columns:1fr}
