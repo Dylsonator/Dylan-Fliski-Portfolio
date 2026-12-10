@@ -330,6 +330,8 @@ export function WebProjects() {
 export function WebProjectDetail() {
   const { slug } = useParams();
   const project = publishedWebProjects.find(p => p.slug === slug);
+  const [activeFeature, setActiveFeature] = useState(0);
+  useEffect(() => setActiveFeature(0), [slug]);
 
   if (!project) {
     return <main className="web-section web-container web-project-notfound">
@@ -366,38 +368,42 @@ export function WebProjectDetail() {
         </aside>
       </div>
       {!!project.walkthrough?.length && (
-        <nav className="web-case-study__contents" aria-label="Jump to case study sections">
-          <strong>Explore this build</strong>
-          <ol>
-            {project.walkthrough.map((section, index) => (
-              <li key={section.image}>
-                <a href={`#feature-${project.slug}-${index + 1}`}>{section.title}</a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-      )}
-      {!!project.walkthrough?.length && (
-        <section className="web-section web-case-study__walkthrough" aria-label="Website features and implementation">
-          <SectionIntro eyebrow="BEHIND THE WEBSITE" title="What I built and why." description="Three real screenshots from this website build, with the purpose and implementation of each section." />
-          <div className="web-case-study__feature-list">
-            {project.walkthrough.map((section, index) => (
-              <article className="web-case-study__feature" key={section.image} id={`feature-${project.slug}-${index + 1}`}>
-                <figure>
-                  <img src={section.image} alt={section.alt} width={1365} height={900} loading="lazy" decoding="async" />
-                  <figcaption>Real website capture · {section.title}</figcaption>
-                </figure>
-                <div className="web-case-study__feature-copy">
-                  <span className="web-eyebrow">{String(index + 1).padStart(2, '0')} / {String(project.walkthrough?.length ?? 0).padStart(2, '0')}</span>
-                  <h3>{section.title}</h3>
-                  <dl>
-                    <div><dt>What it is</dt><dd>{section.what}</dd></div>
-                    <div><dt>Why it's there</dt><dd>{section.why}</dd></div>
-                    <div><dt>How I built it</dt><dd>{section.how}</dd></div>
-                  </dl>
-                </div>
-              </article>
-            ))}
+        <section className="web-section web-case-study__explorer" aria-label="Interactive website feature breakdown">
+          <SectionIntro eyebrow="BEHIND THE WEBSITE" title="Explore the decisions behind the design." description="Select a real screenshot to see what I made, why it belongs on the page, and how it was built." />
+          <div className="web-case-study__explorer-layout">
+            <div className="web-case-study__feature-tabs" role="group" aria-label="Choose a website feature">
+              {project.walkthrough.map((section, index) => (
+                <button key={section.image} type="button"
+                  className={index === activeFeature ? 'is-active' : ''}
+                  aria-pressed={index === activeFeature}
+                  aria-controls="web-active-feature"
+                  onClick={() => setActiveFeature(index)}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <strong>{section.title}</strong>
+                  <ArrowUpRight size={17} aria-hidden="true" />
+                </button>
+              ))}
+              <p>Real screenshots from the same dual-portfolio codebase. These are my personal websites, not commercial client commissions.</p>
+            </div>
+            <div id="web-active-feature" className="web-case-study__active-feature">
+              {project.walkthrough.map((section, index) => index === activeFeature && (
+                <article key={section.image} aria-label={section.title+' implementation details'}>
+                  <figure>
+                    <img src={section.image} alt={section.alt} width={1365} height={900} loading="lazy" decoding="async" />
+                    <figcaption>Real website capture · {section.title}</figcaption>
+                  </figure>
+                  <div className="web-case-study__active-copy">
+                    <span className="web-eyebrow">{String(index + 1).padStart(2,'0')} / {String(project.walkthrough?.length ?? 0).padStart(2,'0')}</span>
+                    <h3>{section.title}</h3>
+                    <dl>
+                      <div><dt>What it is</dt><dd>{section.what}</dd></div>
+                      <div><dt>Why it's there</dt><dd>{section.why}</dd></div>
+                      <div><dt>How I built it</dt><dd>{section.how}</dd></div>
+                    </dl>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
       )}
