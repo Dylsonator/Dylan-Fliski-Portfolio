@@ -260,30 +260,33 @@ export function WebServices() {
 }
 
 export function WebProjects() {
+  const [expanded,setExpanded] = useState<string|null>(null);
   return (
     <main>
-      <section className="web-page-lead web-container">
-        <span className="web-eyebrow">WEB DEVELOPMENT / REAL WORK</span>
-        <h1>Websites I've<br /><em>built.</em></h1>
-        <p>Two websites you can explore right now: my Games Programming portfolio and this Web Development portfolio. They're distinct sections of the same website, built and maintained by me.</p>
+      <section className="web-page-lead web-container web-projects-lead">
+        <span className="web-eyebrow">PERSONAL PORTFOLIO PROJECTS</span>
+        <h1>Websites I've <em>built.</em></h1>
+        <p>Two distinct portfolios within one codebase. Explore the designs, the decisions behind them, and the working websites.</p>
       </section>
       <section className="web-section web-container web-projects-section" aria-label="Website projects">
-        <SectionIntro eyebrow="SELF-INITIATED PROJECTS" title="Explore the websites." description="Two real website experiences I designed and built, each with a live demo and a detailed breakdown of the work." />
-        <div className="web-project-grid">
-          {publishedWebProjects.map(project => (
-            <article key={project.slug} className="web-project-card">
-              {project.coverImage && (
-                <Link className="web-project-card__image-link" to={`/web/projects/${project.slug}`}>
-                  <img src={project.coverImage} alt={`${project.title} actual website screenshot`} width={1365} height={900} loading="lazy" decoding="async" />
-                  <span className="web-project-card__image-action">Explore case study <ArrowUpRight size={18} aria-hidden="true" /></span>
-                </Link>
-              )}
-              <span>{project.sector} · {project.type === 'Client' ? 'CLIENT PROJECT' : 'PERSONAL PROJECT'}</span>
-              <h3>{project.title}</h3>
+        <div className="web-project-grid web-project-grid--interactive">
+          {publishedWebProjects.map(project=>(
+            <article key={project.slug} className={`web-project-card${expanded===project.slug?' is-expanded':''}`}>
+              {project.coverImage && <Link className="web-project-card__image-link" to={`/web/projects/${project.slug}`}>
+                <img src={project.coverImage} alt={`${project.title} real website screenshot`} width={1365} height={900} loading="lazy" decoding="async"/>
+                <span className="web-project-card__image-action">Explore case study <ArrowUpRight size={18} aria-hidden="true"/></span>
+              </Link>}
+              <span>PERSONAL PORTFOLIO</span>
+              <h2>{project.title}</h2>
               <p>{project.summary}</p>
               <div className="web-project-card__actions">
-                <Link to={`/web/projects/${project.slug}`}>Read case study <ArrowUpRight size={17} aria-hidden="true" /></Link>
-                {project.publishedUrl && <a href={project.publishedUrl} target="_blank" rel="noopener noreferrer">Visit live website <ExternalLink size={16} aria-hidden="true" /></a>}
+                <Link to={`/web/projects/${project.slug}`}>Read case study <ArrowUpRight size={17} aria-hidden="true"/></Link>
+                {project.publishedUrl && <a href={project.publishedUrl} target="_blank" rel="noopener noreferrer">Visit live website <ExternalLink size={16} aria-hidden="true"/></a>}
+                <button type="button" className="web-project-card__preview-toggle"
+                  aria-pressed={expanded===project.slug}
+                  onClick={()=>setExpanded(old=>old===project.slug?null:project.slug)}>
+                  {expanded===project.slug?'Reduce preview':'Expand preview'} <ChevronRight size={17} aria-hidden="true"/>
+                </button>
               </div>
             </article>
           ))}
@@ -415,7 +418,31 @@ export function WebProjectDetail() {
 }
 
 export function WebAbout() {
-  return <main><section className="web-page-lead web-container"><span className="web-eyebrow">ABOUT / INDEPENDENT DEVELOPER</span><h1>A developer, not<br /><em>an agency.</em></h1><p>I'm Dylan — a Cheltenham-based freelance developer designing and building websites for businesses across the UK with React, TypeScript, JavaScript, HTML and CSS.</p></section><section className="web-section web-container web-about"><div><span className="web-eyebrow">WHY I DO THIS</span><h2>Good websites shouldn't be out of reach.</h2><p>I work with independent businesses locally and across the UK. Whether you need a first website or improvements to an existing one, I focus on clear communication, individual design and a realistic agreed scope.</p><p>My programming background gives me experience with problem-solving, interactive systems and debugging. I'm putting those skills to work in web development too, without pretending I've already got a long list of commercial website clients.</p><Link className="web-button web-button--primary" to="/web/contact">Talk About Your Website <ArrowRight size={17} /></Link></div><aside><span className="web-eyebrow">TOOLKIT</span><h3>What I work with</h3><div className="web-about__skills">{['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Responsive Design', 'Frontend Development', 'Accessibility Basics', 'Git / GitHub', 'Bug Fixing'].map(s => <span key={s}>{s}</span>)}</div><div className="web-about__location"><MapPin size={18} aria-hidden="true" /> Cheltenham-based · working across the UK</div></aside></section><CallToAction /></main>;
+  return <main>
+    <section className="web-page-lead web-container web-about-lead">
+      <span className="web-eyebrow">ABOUT / INDEPENDENT WEB DEVELOPER</span>
+      <h1>A developer, not<br/><em>an agency.</em></h1>
+      <p>I'm Dylan, a freelance developer based in Cheltenham. I enjoy gaming, programming and figuring out how things work, especially when I can build something from scratch.</p>
+    </section>
+    <section className="web-section web-container web-about">
+      <div>
+        <span className="web-eyebrow">A LITTLE ABOUT ME</span>
+        <h2>From ideas to something <em>real.</em></h2>
+        <p>What I enjoy most about development is taking an idea, experimenting with different approaches and working through challenges until everything comes together. I like creating things that work well and feel satisfying to use.</p>
+        <p>My background is primarily in game development, having graduated from the University of Gloucestershire with a Games Programming degree. I've worked with Unreal Engine, Unity and C++, building interactive systems and solving technical problems.</p>
+        <p>I'm now applying that experience to web development, combining programming with modern design to create attractive, practical websites that are easy to use.</p>
+        <Link className="web-button web-button--primary" to="/web/contact">Talk About Your Website <ArrowRight size={17} aria-hidden="true"/></Link>
+      </div>
+      <aside>
+        <span className="web-eyebrow">WHAT I WORK WITH</span>
+        <h3>Tools & skills</h3>
+        <div className="web-about__skills">
+          {['React','TypeScript','JavaScript','HTML & CSS','Responsive Design','Git / GitHub'].map(skill=><span key={skill}>{skill}</span>)}
+        </div>
+        <div className="web-about__location"><MapPin size={18} aria-hidden="true"/> Cheltenham · UK-wide website projects</div>
+      </aside>
+    </section>
+  </main>;
 }
 
 const formEnabled = import.meta.env.VITE_WEB_FORM_PROVIDER === 'verified-api';
