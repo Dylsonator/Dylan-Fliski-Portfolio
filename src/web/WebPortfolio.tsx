@@ -3,6 +3,7 @@ import { WebShowcase } from './Showcase';
 import { AmbientScene } from '../components/AmbientScene';
 import './design-pass.css';
 import './review-refinements.css';
+import './overhaul.css';
 import { measure } from './measurement';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
