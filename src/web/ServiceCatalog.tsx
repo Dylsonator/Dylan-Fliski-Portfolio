@@ -4,6 +4,7 @@ import {
   Gauge, Images, MapPin, SearchCheck, ShieldCheck,
 } from 'lucide-react';
 import { carePlans, extraServices, introEstimateDisclaimer, quotePath, type ExtraServiceId } from './offerings';
+import { AmbientScene } from '../components/AmbientScene';
 import './service-catalog.css';
 
 const serviceIcons = {
@@ -17,7 +18,8 @@ const serviceIcons = {
 
 export function AdditionalWebsiteServices() {
   return (
-    <section id="repairs" className="web-section web-section--tinted web-extras" aria-labelledby="web-extras-heading">
+    <section id="repairs" className="web-section web-section--tinted web-extras df-has-ambient df-has-ambient--interaction-only" aria-labelledby="web-extras-heading">
+      <AmbientScene variant="contour" theme="web" interactionOnly />
       <div className="web-container">
         <div className="web-section-heading">
           <span className="web-eyebrow">02 / OPTIONAL IMPROVEMENTS</span>
@@ -29,7 +31,7 @@ export function AdditionalWebsiteServices() {
           {extraServices.map(service => {
             const Icon = serviceIcons[service.id];
             return (
-              <article className="web-extra-card" key={service.id}>
+              <article data-ambient-surface className="web-extra-card" key={service.id}>
                 <div className="web-extra-card__head">
                   <span className="web-extra-card__icon"><Icon size={21} aria-hidden="true" /></span>
                   <span className="web-extra-card__price">£{service.minGBP}–£{service.maxGBP} <small>indicative</small></span>
@@ -53,7 +55,8 @@ export function AdditionalWebsiteServices() {
 
 export function CarePlanTeaser() {
   return (
-    <section className="web-section web-container web-care-teaser web-care-teaser--expanded" aria-labelledby="web-care-teaser-heading">
+    <section className="web-section web-container web-care-teaser web-care-teaser--expanded df-has-ambient df-has-ambient--interaction-only" aria-labelledby="web-care-teaser-heading">
+      <AmbientScene variant="wave" theme="web" interactionOnly />
       <div className="web-care-teaser__intro">
         <span className="web-eyebrow">OPTIONAL MONTHLY CARE</span>
         <h2 id="web-care-teaser-heading">Keep your website in good shape.</h2>

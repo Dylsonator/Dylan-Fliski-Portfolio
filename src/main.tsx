@@ -237,7 +237,7 @@ function Home() {
         </div>
       </div>
       <div className="hero-aside">
-        <div className="hero-feature">
+        <div className="hero-feature" data-ambient-surface>
           <div className="hero-feature-top">
             <span className="eyebrow red-label">FEATURED PROJECT</span>
             <span className="hero-counter">

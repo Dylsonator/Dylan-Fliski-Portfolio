@@ -168,7 +168,8 @@ export function WebHome() {
           <WebShowcase />
         </div>
       </section>
-      <section className="web-section web-container web-home-offerings" aria-labelledby="web-home-offerings-title">
+      <section className="web-section web-container web-home-offerings df-has-ambient df-has-ambient--interaction-only" aria-labelledby="web-home-offerings-title">
+        <AmbientScene variant="contour" theme="web" interactionOnly />
         <div className="web-home-offerings__lead">
           <span className="web-eyebrow">WHAT I CAN HELP WITH</span>
           <h2 id="web-home-offerings-title">Websites built around <em>your business.</em></h2>
@@ -217,10 +218,11 @@ export function WebServices() {
         <h1>Websites without<br /><em>the agency price tag.</em></h1>
         <p>Choose a fixed-scope website package, targeted improvements for an existing site or optional monthly care. All prices are introductory and clearly scoped.</p>
       </section>
-      <section className="web-section web-container web-pricing-section" aria-label="Website packages">
+      <section className="web-section web-container web-pricing-section df-has-ambient df-has-ambient--interaction-only" aria-label="Website packages">
+        <AmbientScene variant="lattice" theme="web" interactionOnly />
         <div className="web-pricing-grid">
           {websitePackages.map(pkg => (
-            <article id={pkg.id} className={`web-package${pkg.featured ? ' web-package--featured' : ''}${expandedPackage===pkg.id?' is-expanded':''}`} key={pkg.id}>
+            <article data-ambient-surface id={pkg.id} className={`web-package${pkg.featured ? ' web-package--featured' : ''}${expandedPackage===pkg.id?' is-expanded':''}`} key={pkg.id}>
               {pkg.featured && <div className="web-package__tag">POPULAR STARTING POINT</div>}
               <div className="web-package__label">INTRODUCTORY RATE</div>
               <h2>{pkg.name}</h2>
@@ -234,7 +236,7 @@ export function WebServices() {
                 What's included <ChevronRight size={17} aria-hidden="true"/>
               </button>
               <Link className={`web-button ${pkg.featured?'web-button--primary':'web-button--outline'} web-package__front-cta`} to={quotePath(pkg.id)}>Ask About This Package <ArrowUpRight size={17} aria-hidden="true"/></Link>
-              <div id={'package-details-'+pkg.id} className="web-package__reveal">
+              <div data-ambient-expansion id={'package-details-'+pkg.id} className="web-package__reveal">
                 <span className="web-eyebrow">PACKAGE BREAKDOWN</span>
                 <h3>{pkg.name}</h3>
                 <strong className="web-package__reveal-price">£{pkg.priceGBP} <small>one-off</small></strong>
@@ -292,10 +294,11 @@ export function WebProjects() {
         <h1>Websites I've <em>built.</em></h1>
         <p>Two distinct portfolios within one codebase. Explore the designs, the decisions behind them, and the working websites.</p>
       </section>
-      <section className="web-section web-container web-projects-section" aria-label="Website projects">
+      <section className="web-section web-container web-projects-section df-has-ambient df-has-ambient--interaction-only" aria-label="Website projects">
+        <AmbientScene variant="wave" theme="web" interactionOnly />
         <div className="web-project-grid web-project-grid--interactive">
           {publishedWebProjects.map(project=>(
-            <article key={project.slug} className={`web-project-card${expanded===project.slug?' is-expanded':''}`}>
+            <article data-ambient-surface key={project.slug} className={`web-project-card${expanded===project.slug?' is-expanded':''}`}>
               {project.coverImage && <Link className="web-project-card__image-link" viewTransition style={{viewTransitionName: `web-project-${project.slug}`}} to={`/web/projects/${project.slug}`}>
                 <img src={project.coverImage} alt={`${project.title} real website screenshot`} width={1365} height={900} loading="lazy" decoding="async"/>
                 <span className="web-project-card__image-action">Explore case study <ArrowUpRight size={18} aria-hidden="true"/></span>

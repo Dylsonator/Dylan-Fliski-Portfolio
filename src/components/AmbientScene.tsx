@@ -1,22 +1,24 @@
 import { useEffect, useRef } from 'react';
+import { connectAmbient, type AmbientTheme, type AmbientVariant } from './ambientInteraction';
 import './ambient-motion.css';
 
-type AmbientVariant = 'contour' | 'lattice' | 'wave' | 'cinematic' | 'signal' | 'horizon';
-type AmbientTheme = 'web' | 'games';
-
 /**
- * An unobtrusive, decorative layer for selected feature sections.
- * Lines move with time, scroll position and restrained pointer parallax.
- * Never captures clicks, has no cursor replacement, and stops animating for reduced motion.
+ * Decorative scroll and parallax artwork with a boundary-aware field shared by both portfolios.
  */
-export function AmbientScene({ variant, theme }: {variant: AmbientVariant; theme: AmbientTheme}) {
+export function AmbientScene({ variant, theme, interactionOnly = false }: {variant: AmbientVariant; theme: AmbientTheme; interactionOnly?: boolean}) {
   const sceneRef = useRef<HTMLDivElement>(null);
+  const fieldRef = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
+    const canvas = fieldRef.current;
+    const section = sceneRef.current?.parentElement;
+    if (canvas && section) return connectAmbient(canvas, section, theme, variant);
+  }, [theme, variant]);
+  useEffect(() => {
+    if (interactionOnly) return;
     const scene = sceneRef.current;
     const section = scene?.parentElement;
     if (!scene || !section) return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (motion.matches) return;
     let raf = 0;
     let px = 0.5;
     let py = 0.5;
@@ -54,7 +56,7 @@ export function AmbientScene({ variant, theme }: {variant: AmbientVariant; theme
       scene.style.setProperty('--scene-pointer-y', (py * 100).toFixed(1) + '%');
     };
     const schedule = () => {
-      if (!active || pending) return;
+      if (!active || pending || motion.matches) return;
       pending = true;
       raf = requestAnimationFrame(update);
     };
@@ -70,6 +72,7 @@ export function AmbientScene({ variant, theme }: {variant: AmbientVariant; theme
     section.addEventListener('pointerleave', reset);
     window.addEventListener('scroll', schedule, {passive: true});
     window.addEventListener('resize', schedule, {passive: true});
+    motion.addEventListener('change', schedule);
     schedule();
     return () => {
       active = false;
@@ -78,11 +81,13 @@ export function AmbientScene({ variant, theme }: {variant: AmbientVariant; theme
       section.removeEventListener('pointerleave', reset);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
+      motion.removeEventListener('change', schedule);
     };
-  }, [variant]);
+  }, [interactionOnly, variant]);
 
   return (
     <div className={`df-ambient df-ambient--${theme} df-ambient--${variant}`} ref={sceneRef} aria-hidden="true">
+      {!interactionOnly && <div className="df-ambient__art">
       <div className="df-ambient__light" />
       <svg className="df-ambient__geometry" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" focusable="false">
         <g className="df-ambient__organic" fill="none" stroke="currentColor">
@@ -115,6 +120,8 @@ export function AmbientScene({ variant, theme }: {variant: AmbientVariant; theme
       </svg>
       <div className="df-ambient__mesh"/>
       <div className="df-ambient__veil"/>
+      </div>}
+      <canvas className="df-ambient__interaction" ref={fieldRef} />
     </div>
   );
 }
