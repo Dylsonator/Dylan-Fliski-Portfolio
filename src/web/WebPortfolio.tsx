@@ -1,5 +1,6 @@
 import { demoCatalog } from './demoCatalog';
 import { WebShowcase } from './Showcase';
+import { AmbientScene } from '../components/AmbientScene';
 import './design-pass.css';
 import './review-refinements.css';
 import { measure } from './measurement';
@@ -151,7 +152,8 @@ function SectionIntro({ eyebrow, title, description, id }: {
 export function WebHome() {
   return (
     <main>
-      <section className="web-hero">
+      <section className="web-hero df-has-ambient">
+        <AmbientScene variant="contour" theme="web" />
         <div className="web-container web-hero__layout">
           <div className="web-hero__copy">
             <span className="web-eyebrow">CHELTENHAM-BASED · AVAILABLE ACROSS THE UK</span>
@@ -176,7 +178,8 @@ export function WebHome() {
           <Link to="/web/demos" className="web-home-offerings__item"><span>INTERACTIVE EXAMPLES</span><h3>Explore six demos</h3><p>Try fictional business websites I've designed and built.</p><strong>Browse demos <ArrowUpRight size={16} aria-hidden="true"/></strong></Link>
         </div>
       </section>
-      <section className="web-home-care" aria-labelledby="web-home-care-title">
+      <section className="web-home-care df-has-ambient" aria-labelledby="web-home-care-title">
+        <AmbientScene variant="lattice" theme="web" />
         <div className="web-container web-home-care__layout">
           <div className="web-home-care__intro">
             <span className="web-eyebrow">OPTIONAL MONTHLY WEBSITE CARE</span>
@@ -201,7 +204,7 @@ export function WebHome() {
 }
 
 function CallToAction() {
-  return <section className="web-section web-cta"><div className="web-container web-cta__inner"><div><h2>Ready to discuss your website?</h2><p>Share your idea and get a personalised, no-obligation quote.</p></div><Link className="web-button web-button--light" to="/web/contact">Get a Free Quote <ArrowUpRight size={19} aria-hidden="true" /></Link></div></section>;
+  return <section className="web-section web-cta df-has-ambient"><AmbientScene variant="wave" theme="web" /><div className="web-container web-cta__inner"><div><h2>Ready to discuss your website?</h2><p>Share your idea and get a personalised, no-obligation quote.</p></div><Link className="web-button web-button--light" to="/web/contact">Get a Free Quote <ArrowUpRight size={19} aria-hidden="true" /></Link></div></section>;
 }
 
 export function WebServices() {
@@ -250,7 +253,8 @@ export function WebServices() {
       </section>
       <AdditionalWebsiteServices />
       <CarePlanTeaser />
-      <section className="web-section web-section--tinted" aria-labelledby="web-process-heading">
+      <section className="web-section web-section--tinted web-process-scene df-has-ambient" aria-labelledby="web-process-heading">
+        <AmbientScene variant="lattice" theme="web" />
         <div className="web-container">
           <SectionIntro id="web-process-heading" eyebrow="HOW IT WORKS" title="Your website, from first idea to launch." description="You help shape the design. We agree on the scope and costs before work begins." />
           <div className="web-steps">
@@ -281,7 +285,8 @@ export function WebProjects() {
   const [expanded,setExpanded] = useState<string|null>(null);
   return (
     <main>
-      <section className="web-page-lead web-container web-projects-lead">
+      <section className="web-page-lead web-container web-projects-lead df-has-ambient">
+        <AmbientScene variant="wave" theme="web" />
         <span className="web-eyebrow">PERSONAL PORTFOLIO PROJECTS</span>
         <h1>Websites I've <em>built.</em></h1>
         <p>Two distinct portfolios within one codebase. Explore the designs, the decisions behind them, and the working websites.</p>
@@ -437,7 +442,8 @@ export function WebProjectDetail() {
 
 export function WebAbout() {
   return <main>
-    <section className="web-page-lead web-container web-about-lead">
+    <section className="web-page-lead web-container web-about-lead df-has-ambient">
+      <AmbientScene variant="contour" theme="web" />
       <span className="web-eyebrow">ABOUT / INDEPENDENT WEB DEVELOPER</span>
       <h1>A developer, not<br/><em>an agency.</em></h1>
       <p>I'm Dylan, a freelance developer based in Cheltenham. I enjoy gaming, programming and figuring out how things work, especially when I can build something from scratch.</p>
