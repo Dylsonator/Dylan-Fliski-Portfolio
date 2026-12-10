@@ -10,6 +10,7 @@ import {
   Download,
   ExternalLink,
   Gamepad2,
+  Play,
   Github,
   Mail,
   Menu,
@@ -400,6 +401,35 @@ function Projects() {
   </main>;
 }
 // Individual game project case studies.
+/**
+ * Embedded third-party YouTube UI is loaded only after a deliberate click.
+ * This avoids unnecessary network requests and inaccessible external controls
+ * before the visitor chooses to watch the demonstration.
+ */
+function YouTubePreview({ id, label, projectTitle, poster }: {
+  id: string;
+  label: string;
+  projectTitle: string;
+  poster?: string;
+}) {
+  const [activated, setActivated] = useState(false);
+  return activated ? (
+    <iframe
+      src={'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1'}
+      title={projectTitle + ' — ' + label}
+      loading="lazy"
+      referrerPolicy="strict-origin-when-cross-origin"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowFullScreen />
+  ) : (
+    <button className="game-video-activate" type="button" onClick={() => setActivated(true)}
+      aria-label={'Play ' + label + ' for ' + projectTitle}>
+      {poster && <img src={poster} alt="" loading="lazy" decoding="async" />}
+      <span><Play size={21} fill="currentColor" aria-hidden="true" /> Play video</span>
+    </button>
+  );
+}
+
 function ProjectDetail() {
   const { slug } = useParams();
   const p = publishedProjects.find(p => p.slug === slug);
@@ -520,13 +550,7 @@ function ProjectDetail() {
       <div className="video-grid">
         {p.videos?.map(v => <div key={v.id} className="video-item">
           <div className="video-frame">
-            <iframe
-              src={'https://www.youtube-nocookie.com/embed/' + v.id}
-              title={p.title + ' — ' + v.label}
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen />
+            <YouTubePreview id={v.id} label={v.label} projectTitle={p.title} poster={p.image} />
           </div>
           <h3>
             {v.label}
