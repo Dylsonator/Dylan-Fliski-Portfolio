@@ -20,12 +20,12 @@
     radial-gradient(ellipse 23% 37% at var(--scene-pointer-x) var(--scene-pointer-y),var(--scene-a),transparent 89%),
     radial-gradient(ellipse 43% 44% at 75% 18%,var(--scene-b),transparent 78%),
     radial-gradient(ellipse 37% 46% at 13% 88%,var(--scene-a),transparent 83%);
-  transform:translate3d(calc(var(--scene-shift-x) * .28),calc(var(--scene-travel) * .16),0);
+  transform:translate3d(var(--scene-shift-x-light,0px),var(--scene-travel-light,0px),0);
 }
 .df-ambient__geometry {
   position:absolute; width:118%; height:120%; left:-9%; top:-10%;
   color:var(--scene-ink); overflow:visible;
-  transform:translate3d(var(--scene-shift-x),calc(var(--scene-travel) * -.30 + var(--scene-shift-y)),0);
+  transform:translate3d(var(--scene-shift-x),calc(var(--scene-travel-geometry,0px) + var(--scene-shift-y)),0);
   will-change:transform;
 }
 .df-ambient__organic,.df-ambient__technical,.df-ambient__streaks {
@@ -39,7 +39,7 @@
   position:absolute;inset:0;
   background:repeating-linear-gradient(105deg,transparent 0,transparent 44px,currentColor 44.5px,transparent 45px);
   opacity:.035;
-  transform:translate3d(calc(var(--scene-shift-x) * -.26),calc(var(--scene-travel) * .18),0);
+  transform:translate3d(var(--scene-shift-x-mesh,0px),var(--scene-travel-mesh,0px),0);
 }
 .df-ambient__veil {
   position:absolute;inset:0; background:linear-gradient(90deg,rgba(250,252,247,.78) 0%,transparent 60%,rgba(250,252,247,.2) 100%);
