@@ -123,17 +123,23 @@ try {
   assert(await page.getByText('Your enquiry is ready to send').isVisible(),'Fallback should prepare an email without claiming delivery');
   console.log('Verified offline mailto enquiry path (no message sent)');
 
+  await page.close();
   for (const [route,hash] of [['/','#games-main-content'],['/web','#web-main-content']]) {
-    // A fresh browser page gives each route a clean initial keyboard focus.
-    const skipPage=await interactionContext.newPage();
+    // Isolate keyboard checks from prior third-party video focus and iframes.
+    const skipContext=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
+    const skipPage=await skipContext.newPage();
     await skipPage.goto(base+route,{waitUntil:'domcontentloaded'});
+    await skipPage.bringToFront();
+    await skipPage.evaluate(() => {
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    });
     await skipPage.keyboard.press('Tab');
     const link=skipPage.locator('a.df-skip-link');
     assert(await link.evaluate(el=>el===document.activeElement),'Skip link must be first keyboard target on '+route);
     await skipPage.keyboard.press('Enter');
     assert.equal(new URL(skipPage.url()).hash,hash,'Skip link should navigate to route content');
     console.log('Verified keyboard skip link on '+route);
-    await skipPage.close();
+    await skipContext.close();
   }
   await interactionContext.close();
 } finally {
