@@ -87,18 +87,18 @@
 .web-offering-rail__inner p { max-width:32ch; color:#5c7065; font-size:13px; line-height:1.65; }
 .web-offering-rail__inner a { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:800; margin-top:14px; color:#205949; text-decoration:underline; text-underline-offset:3px; }
 
-/* Prioritise readable package comparison over four cramped desktop columns. */
-.web-site .web-pricing-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
-.web-site .web-package { min-height:0; padding:clamp(22px,2.7vw,36px); border-radius:15px; transition:transform .2s ease,border-color .2s ease; }
-.web-site .web-package--featured { padding:calc(clamp(22px,2.7vw,36px) - 1px); }
-.web-site .web-package:hover { transform:translateY(-3px); border-color:#83a996; }
-.web-site .web-pricing-grid .web-package > ul { columns:2; column-gap:28px; }
-.web-site .web-pricing-grid .web-package li { break-inside:avoid; }
-.web-site .web-pricing-grid .web-package > .web-button { margin-top:auto; }
+/* Package cards retain their original compact four-column layout; add only purposeful interaction. */
+.web-site .web-package { transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
+.web-site .web-package:hover,.web-site .web-package:focus-within { transform:translateY(-3px); border-color:#83a996; box-shadow:0 12px 27px #2b6f5b16; }
 
 /* Website case studies: prominent imagery; project identity stays legible. */
 .web-site .web-project-card { border:0; border-radius:0; padding:0 0 16px; background:transparent; }
-.web-site .web-project-card > img { border-radius:13px; width:100%; aspect-ratio:16/10; border:1px solid #d0ded2; }
+.web-site .web-project-card__image-link { display:block; position:relative; overflow:hidden; border:1px solid #d0ded2; border-radius:13px; aspect-ratio:16/10; background:#e5ede7; }
+.web-site .web-project-card__image-link > img { display:block; width:100%; height:100%; object-fit:cover; object-position:top; transition:transform .3s ease,filter .25s ease; }
+.web-site .web-project-card__image-link:hover > img,.web-site .web-project-card__image-link:focus-visible > img { transform:scale(1.035); filter:brightness(.87); }
+.web-site .web-project-card__image-action { position:absolute; right:0; bottom:0; display:inline-flex; align-items:center; gap:8px; padding:12px 16px; background:#f9fcf8; color:#215b49; border-top-left-radius:12px; font-size:12px; font-weight:800; transition:background .2s ease,padding .2s ease; }
+.web-site .web-project-card__image-link:hover .web-project-card__image-action,.web-site .web-project-card__image-link:focus-visible .web-project-card__image-action { padding-right:22px; background:#dff1e7; }
+.web-site .web-project-card__image-link:focus-visible { outline:3px solid #a74712; outline-offset:3px; }
 .web-site .web-project-card > span { color:#31634f; }
 .web-site .web-project-card h3 { font-size:clamp(23px,2.6vw,32px); }
 .web-site .web-project-card > p { max-width:55ch; line-height:1.75; }
@@ -116,7 +116,6 @@
 }
 @media (max-width:800px) {
   .web-work-showcase__heading { grid-template-columns:1fr; gap:10px; }
-  .web-site .web-pricing-grid .web-package > ul { columns:1; }
   .web-offering-rail__inner { grid-template-columns:1fr; padding-block:8px; }
   .web-offering-rail__inner > div,.web-offering-rail__inner > div:first-child { padding:22px 0; border-left:0; border-top:1px solid #ccdbd0; }
   .web-offering-rail__inner > div:first-child { border-top:0; }
@@ -131,7 +130,6 @@
   .web-work-showcase__projects { grid-template-columns:1fr; gap:33px; }
   .web-work-showcase__concepts { grid-template-columns:repeat(2,minmax(0,1fr)); gap:17px; }
   .web-work-showcase__concept-intro { grid-column:1/-1; }
-  .web-site .web-pricing-grid { grid-template-columns:1fr; }
 }
 @media (max-width:380px) {
   .web-showcase__details { flex-wrap:wrap; }
@@ -242,4 +240,25 @@
 }
 @media (prefers-reduced-motion:reduce) {
   .web-case-study__active-feature article { animation:none; }
+}
+
+/* Case-study screenshots open a native, keyboard-accessible image dialog. */
+.web-site .web-case-study__image-button { position:relative; display:block; width:100%; padding:0; border:0; border-radius:12px; overflow:hidden; background:transparent; cursor:zoom-in; text-align:left; }
+.web-site .web-case-study__image-button > img { display:block; width:100%; height:auto; border-radius:12px; transition:filter .24s ease,transform .28s ease; }
+.web-site .web-case-study__image-button:hover > img,.web-site .web-case-study__image-button:focus-visible > img { filter:brightness(.88); transform:scale(1.008); }
+.web-site .web-case-study__zoom-label { position:absolute; right:12px; bottom:12px; display:inline-flex; align-items:center; gap:7px; background:#f9fcf8; color:#215b49; padding:9px 12px; border-radius:8px; font-size:12px; font-weight:800; box-shadow:0 3px 12px #0002; }
+.web-site .web-case-study__cover-button { margin-top:39px; }
+.web-site .web-case-study__cover-button > .web-case-study__cover { margin-top:0; }
+.web-site .web-case-study__active-feature .web-case-study__image-button { border-radius:0; }
+.web-site .web-case-study__active-feature .web-case-study__image-button > img { border-radius:0; }
+.web-site .web-case-study__image-dialog { width:min(95vw,1400px); max-width:95vw; max-height:92vh; padding:0; border:1px solid #8fa89a; border-radius:12px; box-shadow:0 22px 100px #0008; background:#14241e; color:#fff; overflow:auto; }
+.web-site .web-case-study__image-dialog::backdrop { background:#09110dcc; }
+.web-site .web-case-study__image-dialog-content { position:relative; display:flex; align-items:center; justify-content:center; }
+.web-site .web-case-study__image-dialog-content > img { display:block; max-width:100%; max-height:86vh; height:auto; object-fit:contain; }
+.web-site .web-case-study__image-close { position:sticky; z-index:2; top:12px; align-self:flex-start; margin:12px -50px 0 12px; width:38px; height:38px; display:grid; place-items:center; border-radius:7px; border:1px solid #fff9; background:#102c24; color:#fff; cursor:pointer; flex:0 0 auto; }
+.web-site .web-case-study__image-close:hover { background:#235c49; }
+.web-site .web-case-study__image-close:focus-visible { outline:3px solid #e9aa73; outline-offset:3px; }
+@media (prefers-reduced-motion:reduce) {
+  .web-site .web-package { transition:none; transform:none; }
+  .web-site .web-project-card__image-link > img,.web-site .web-project-card__image-action,.web-site .web-case-study__image-button > img { transition:none; transform:none; }
 }
