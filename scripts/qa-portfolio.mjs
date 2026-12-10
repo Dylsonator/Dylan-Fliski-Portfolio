@@ -88,7 +88,21 @@ try {
   assert(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)<=2,'Demo preview must not overflow the page');
   console.log('Verified demo 1024px internal viewport at phone width');
 
-  await page.goto(base+'/web/projects/games-programming-portfolio',{waitUntil:'domcontentloaded'});
+  await page.goto(base+'/web/projects',{waitUntil:'domcontentloaded'});
+  const projectImageLink=page.locator('.web-project-card__image-link').first();
+  assert.equal(await page.locator('.web-project-card__image-link').count(),2,'Both real Web project images must be clickable');
+  await projectImageLink.click();
+  await page.waitForURL('**/web/projects/games-programming-portfolio');
+  console.log('Verified project gallery image opens its real case study');
+
+  await page.getByRole('button',{name:/Enlarge screenshot/}).first().click();
+  const dialog=page.getByRole('dialog',{name:'Enlarged website screenshot'});
+  await dialog.waitFor({state:'visible'});
+  assert.equal(await dialog.locator('img').count(),1,'Enlarged screenshot must contain the selected real image');
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({state:'hidden'});
+  console.log('Verified screenshot lightbox opens and closes using Escape');
+
   const caseStudyImage=page.locator('.web-case-study__active-feature img');
   const firstImage=await caseStudyImage.getAttribute('src');
   const screenshotChoices=page.locator('.web-case-study__feature-tabs button');
@@ -97,6 +111,21 @@ try {
   assert.notEqual(await caseStudyImage.getAttribute('src'),firstImage,'Feature selection should change the corresponding screenshot');
   assert.equal(await screenshotChoices.nth(1).getAttribute('aria-pressed'),'true','Selected feature should be announced');
   console.log('Verified interactive real website case-study explorer');
+
+  const desktopContext=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+  const desktopPage=await desktopContext.newPage();
+  await desktopPage.goto(base+'/web/services',{waitUntil:'domcontentloaded'});
+  const pricingColumns=await desktopPage.locator('.web-pricing-grid').evaluate(el => getComputedStyle(el).gridTemplateColumns.trim().split(/\\s+/).length);
+  assert.equal(pricingColumns,4,'Website packages must return to the original four-column desktop layout');
+  assert.equal(await desktopPage.locator('.web-extra-card').count(),6,'All six additional service cards should be present');
+  const extraCard=desktopPage.locator('.web-extra-card').first();
+  const before=await extraCard.evaluate(el => getComputedStyle(el).transform);
+  await extraCard.hover();
+  await desktopPage.waitForTimeout(320);
+  const after=await extraCard.evaluate(el => getComputedStyle(el).transform);
+  assert.notEqual(after,before,'Additional service cards should animate when hovered');
+  await desktopContext.close();
+  console.log('Verified compact desktop pricing and additional-service hover feedback');
 
   await page.goto(base+'/games/projects',{waitUntil:'domcontentloaded'});
   assert((await page.locator('.project-card video.project-preview-video').count())>0,'Game cards should use an existing real gameplay video');
