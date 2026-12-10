@@ -78,3 +78,14 @@
 @media (prefers-reduced-motion:reduce) {
   .games-site .game-video-activate > img { transition:none; }
 }
+
+/* Readable movement across the Games pages, distinct from the Web business theme. */
+@media (prefers-reduced-motion:no-preference) {
+  .games-site .btn,.games-site .contact-card,.games-site .skill-group {transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+  .games-site .btn:hover,.games-site .btn:focus-visible {transform:translateY(-2px)}
+  .games-site .contact-card:hover,.games-site .contact-card:focus-visible,.games-site .skill-group:hover {transform:translateY(-3px);border-color:#b14d61}
+  .games-site .project-card .project-image img {transition:transform .35s ease,filter .3s ease}
+  .games-site .project-card:hover .project-image img,.games-site .project-card:focus-visible .project-image img {transform:scale(1.025);filter:brightness(.9)}
+  .games-site .page-title {animation:df-games-enter .32s ease-out both}
+}
+.games-site a:focus-visible {outline:3px solid #fc8493;outline-offset:3px}
