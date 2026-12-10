@@ -113,9 +113,11 @@ function Status({ value }: {
     {value}
   </span>;
 }
-function Image({ project, large = false }: {
+function Image({ project, large = false, videoRef, isPlaying = false }: {
   project: Project;
   large?: boolean;
+  videoRef?: React.RefObject<HTMLVideoElement | null>;
+  isPlaying?: boolean;
 }) {
   const kind = project.smallImage ? 'archive-preview' : project.slug === 'twisted-guardians' ? 'square-brand' : '';
   return <div className={'project-image ' + (large ? 'large ' : '') + kind}>
@@ -131,33 +133,51 @@ function Image({ project, large = false }: {
       <Gamepad2 size={42} />
       <span>Project imagery coming soon</span>
     </div>}
+    {videoRef && project.videoFile && <video
+      ref={videoRef}
+      className={'project-preview-video' + (isPlaying ? ' is-playing' : '')}
+      src={project.videoFile.src}
+      poster={project.videoFile.poster || project.image}
+      aria-hidden="true"
+      muted loop playsInline preload="none" />}
     {project.smallImage && <span className="archive-preview-label">Technical demo · Original screenshot</span>}
+    {!large && <span className="project-media-context">{project.videoFile ? 'HOVER OR FOCUS FOR GAMEPLAY' : project.tech.slice(0,2).join(' / ')}</span>}
     <div className="image-sheen" />
   </div>;
 }
 function ProjectCard({ project }: {
   project: Project;
 }) {
-  return <Link className="project-card" to={'/games/projects/' + project.slug}>
-    <Image project={project} />
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const startPreview = () => {
+    if (!project.videoFile || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const video = videoRef.current;
+    if (video) void video.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+  };
+  const stopPreview = () => {
+    const video = videoRef.current;
+    if (video) { video.pause(); video.currentTime = 0; }
+    setIsPlaying(false);
+  };
+  return <Link className="project-card" to={'/games/projects/' + project.slug}
+    onMouseEnter={startPreview} onMouseLeave={stopPreview}
+    onFocus={startPreview} onBlur={stopPreview}>
+    <Image project={project} videoRef={videoRef} isPlaying={isPlaying} />
     <div className="project-card-body">
       <div className="card-top">
-        <span className="eyebrow">
-          {project.category}
-        </span>
-        <ArrowUpRight size={18} />
+        <span className="eyebrow">{project.category}</span>
+        <ArrowUpRight size={18} aria-hidden="true"/>
       </div>
       {project.workType === 'Client' && <span className="project-kind-label">FREELANCE / CLIENT WORK</span>}
-      <h3>
-        {project.title}
-      </h3>
-      <p>
-        {project.summary}
-      </p>
+      <h3>{project.title}</h3>
+      <p>{project.summary}</p>
+      <div className="project-card__tech" aria-label="Technologies used">
+        {project.tech.slice(0,3).map(item => <span key={item}>{item}</span>)}
+      </div>
       <div className="card-bottom">
         <Status value={project.status} />
-        <span className="view-label">Explore project <ArrowRight size={15} />
-        </span>
+        <span className="view-label">Explore project <ArrowRight size={15} aria-hidden="true"/></span>
       </div>
     </div>
   </Link>;
@@ -226,8 +246,10 @@ function Home() {
               <Gamepad2 size={48} />
               <span>Screenshot coming soon</span>
             </div>}
+            <span className="hero-feature-media-tag">{current.tech.slice(0,2).join(' / ')}</span>
           </Link>
           <div className="hero-feature-content">
+            <span className="hero-feature-role">{current.role || 'Games programming project'}</span>
             <span className="eyebrow">
               {current.category}
             </span>
