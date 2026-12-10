@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AmbientScene } from '../components/AmbientScene';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { demoCatalog } from './demoCatalog';
@@ -20,10 +21,11 @@ const groupFor=(sector:string):Filter=>{
 export function WebDemos() {
   const [filter,setFilter]=useState<Filter>('all');
   const [selected,setSelected]=useState<string>(demoCatalog[0].slug);
-  const [width,setWidth]=useState(390);
+  const [width,setWidth]=useState(()=>typeof window !== 'undefined' && window.matchMedia('(max-width: 700px)').matches ? 390 : 1024);
   const visible=demoCatalog.filter(demo=>filter==='all'||groupFor(demo.sector)===filter);
   return (
-    <main className="web-container web-demo-page">
+    <main className="web-container web-demo-page df-has-ambient">
+      <AmbientScene variant="wave" theme="web" />
       <header className="web-demo-page__intro">
         <span className="web-eyebrow">INTERACTIVE WEBSITE EXAMPLES</span>
         <h1>Six businesses.<br/><em>Six different designs.</em></h1>
@@ -47,7 +49,7 @@ export function WebDemos() {
           </article>
         ))}
       </div>
-      <details className="web-demo-tools">
+      <details className="web-demo-tools" id="responsive-demo-preview">
         <summary>Preview a demo at different screen sizes</summary>
         <div className="web-demo-tools__settings">
           <label>Website
@@ -60,12 +62,13 @@ export function WebDemos() {
               <option value={390}>Phone · 390px</option>
               <option value={768}>Tablet · 768px</option>
               <option value={1024}>Desktop · 1024px</option>
+              <option value={1280}>Wide desktop · 1280px</option>
             </select>
           </label>
         </div>
         <div className="web-demo-preview__scroll" tabIndex={0} role="region" aria-label="Scrollable responsive website preview">
           <iframe key={selected} title={'Responsive preview of '+demoCatalog.find(d=>d.slug===selected)?.title}
-            src={'/web/examples/'+selected+'/'} style={{width:width+'px'}} loading="lazy"/>
+            src={'/web/examples/'+selected+'/'} height={620} style={{width:width+'px',height:'620px'}} loading="lazy"/>
         </div>
         <a href={'/web/examples/'+selected+'/'}>Open the full demonstration <ArrowUpRight size={15} aria-hidden="true"/></a>
       </details>
