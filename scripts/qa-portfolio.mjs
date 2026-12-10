@@ -115,7 +115,7 @@ try {
   const desktopContext=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
   const desktopPage=await desktopContext.newPage();
   await desktopPage.goto(base+'/web/services',{waitUntil:'domcontentloaded'});
-  const pricingColumns=await desktopPage.locator('.web-pricing-grid').evaluate(el => getComputedStyle(el).gridTemplateColumns.trim().split(/\\s+/).length);
+  const pricingColumns=await desktopPage.locator('.web-pricing-grid').evaluate(el => getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
   assert.equal(pricingColumns,4,'Website packages must return to the original four-column desktop layout');
   assert.equal(await desktopPage.locator('.web-extra-card').count(),6,'All six additional service cards should be present');
   const extraCard=desktopPage.locator('.web-extra-card').first();
