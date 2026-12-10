@@ -38,7 +38,6 @@ function WebHeader() {
     ['/web/projects', 'Projects'],
     ['/web/demos', 'Demos'],
     ['/web/about', 'About'],
-    ['/web/contact', 'Contact'],
   ] as const;
 
   return (
@@ -137,96 +136,45 @@ export function WebHome() {
       <section className="web-hero">
         <div className="web-container web-hero__layout">
           <div className="web-hero__copy">
-            <span className="web-eyebrow"><span className="web-signal" /> CHELTENHAM-BASED · WORKING ACROSS THE UK</span>
+            <span className="web-eyebrow">CHELTENHAM-BASED · AVAILABLE ACROSS THE UK</span>
             <h1>Small Business Websites.<br /><em>Clear Prices.</em><br />Built Around You.</h1>
-            <p>Individual website designs and practical improvements for UK businesses. Clearly scoped, built around your customers, and made to work across desktop and mobile.</p>
+            <p>Individual website designs and improvements for UK businesses, built around your customers and made to work across desktop and mobile.</p>
             <div className="web-actions">
               <Link className="web-button web-button--primary" to="/web/contact">Get a Free Quote <ArrowUpRight size={18} aria-hidden="true" /></Link>
-              <Link className="web-button web-button--outline" to="/web/services">View Services & Pricing <ArrowRight size={17} aria-hidden="true" /></Link>
+              <Link className="web-button web-button--outline" to="/web/services">Services & Pricing <ArrowRight size={17} aria-hidden="true" /></Link>
             </div>
-            <div className="web-hero__micro"><CheckCircle2 size={17} aria-hidden="true" /> Explore a <Link to="/web/services#starter">new website from £149</Link> or <Link to="/web/services#refresh">refresh one page from £79</Link>.</div>
           </div>
           <WebShowcase />
         </div>
       </section>
-
-      <section className="web-section web-container web-work-showcase" aria-labelledby="web-work-showcase-title">
-        <div className="web-work-showcase__heading">
-          <div>
-            <span className="web-eyebrow">01 / WORK YOU CAN EXPLORE</span>
-            <h2 id="web-work-showcase-title">See the build.<br /><em>Understand the thinking.</em></h2>
-          </div>
-          <div className="web-work-showcase__intro">
-            <p>Two real portfolio experiences I built, with screenshots and technical case studies. Explore how each was designed and developed.</p>
-            <Link to="/web/projects">Explore the case studies <ArrowUpRight size={16} aria-hidden="true"/></Link>
-          </div>
+      <section className="web-section web-container web-home-offerings" aria-labelledby="web-home-offerings-title">
+        <div className="web-home-offerings__lead">
+          <span className="web-eyebrow">WHAT I CAN HELP WITH</span>
+          <h2 id="web-home-offerings-title">Websites built around <em>your business.</em></h2>
         </div>
-        <div className="web-work-showcase__projects">
-          {publishedWebProjects.map((project, index) => (
-            <Link key={project.slug} to={'/web/projects/'+project.slug} className="web-work-showcase__project">
-              <div className="web-work-showcase__media">
-                {project.coverImage && <img src={project.coverImage} alt={project.title+' real website screenshot'} width={1365} height={900} loading="lazy" decoding="async"/>}
-                <span className="web-work-showcase__media-label">REAL BUILD / 0{index+1}</span>
-                <span className="web-work-showcase__explore">View case study <ArrowUpRight size={18} aria-hidden="true"/></span>
-              </div>
-              <div className="web-work-showcase__project-copy">
-                <span>PERSONAL PORTFOLIO · {project.tech.slice(0,2).join(' / ')}</span>
-                <h3>{project.title}</h3>
-                <p>{project.summary}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
-        <div className="web-work-showcase__concepts">
-          <div className="web-work-showcase__concept-intro">
-            <span className="web-eyebrow">02 / INTERACTIVE CONCEPTS</span>
-            <h3>Different businesses.<br />Different design decisions.</h3>
-            <p>These are fictional business demonstrations, not paid client work. Each has a working experience you can explore.</p>
-            <Link to="/web/demos">See all six examples <ArrowRight size={16} aria-hidden="true"/></Link>
-          </div>
-          {demoCatalog.slice(0, 3).map(demo => (
-            <a className="web-work-showcase__concept" key={demo.slug} href={'/web/examples/'+demo.slug+'/'}>
-              <span className="web-work-showcase__concept-image">
-                <img src={'/web/examples/media/'+demo.slug+'-preview.webp'} width={720} height={450} alt={demo.title+' website demo'} loading="lazy" decoding="async"/>
-                <span className="web-work-showcase__concept-tag">{demo.sector}</span>
-                <span className="web-work-showcase__concept-open">Explore <ArrowUpRight size={16} aria-hidden="true"/></span>
-              </span>
-              <strong>{demo.title}</strong>
-            </a>
-          ))}
+        <div className="web-home-offerings__grid">
+          <Link to="/web/services" className="web-home-offerings__item"><span>NEW WEBSITES</span><h3>From £149</h3><p>One-page, three-page and five-page websites.</p><strong>Compare packages <ArrowUpRight size={16} aria-hidden="true"/></strong></Link>
+          <Link to="/web/services#repairs" className="web-home-offerings__item"><span>IMPROVEMENTS</span><h3>Refresh from £79</h3><p>Improve an existing page or request targeted fixes.</p><strong>Explore services <ArrowUpRight size={16} aria-hidden="true"/></strong></Link>
+          <Link to="/web/demos" className="web-home-offerings__item"><span>INTERACTIVE EXAMPLES</span><h3>Explore six demos</h3><p>Try fictional business websites I've designed and built.</p><strong>Browse demos <ArrowUpRight size={16} aria-hidden="true"/></strong></Link>
         </div>
       </section>
-      <section className="web-offering-rail web-section--tinted" aria-label="What I can help you build">
-        <div className="web-container web-offering-rail__inner">
-          <div><span>01 / NEW</span><h3>New websites</h3><p>From a first landing page to a fuller five-page business presence.</p><Link to="/web/services">Compare packages <ArrowRight size={15} aria-hidden="true"/></Link></div>
-          <div><span>02 / IMPROVE</span><h3>Existing sites</h3><p>Practical layout, speed, usability and contact-flow improvements.</p><Link to="/web/services#repairs">Explore improvements <ArrowRight size={15} aria-hidden="true"/></Link></div>
-          <div><span>03 / MAINTAIN</span><h3>Ongoing care</h3><p>Choose a monthly maintenance plan when your site needs regular attention.</p><Link to="/web/maintenance">View care plans <ArrowRight size={15} aria-hidden="true"/></Link></div>
-        </div>
-      </section>
-
-      <section className="web-section web-section--tinted">
-        <div className="web-container web-home-pricing">
-          <div>
-            <span className="web-eyebrow">02 / INTRODUCTORY PRICES</span>
-            <h2>Start small.<br /><em>Look professional.</em></h2>
-            <p>Refresh one existing page from <strong>£79</strong> or launch a new one-page website from <strong>£149</strong>.</p>
-            <Link className="web-button web-button--primary" to="/web/services">Explore Packages <ArrowRight size={17} aria-hidden="true" /></Link>
+      <section className="web-home-care" aria-labelledby="web-home-care-title">
+        <div className="web-container web-home-care__layout">
+          <div className="web-home-care__intro">
+            <span className="web-eyebrow">OPTIONAL MONTHLY WEBSITE CARE</span>
+            <h2 id="web-home-care-title">Support after <em>launch.</em></h2>
+            <p>Regular checks and optional editing time, without an ongoing commitment being required for your website build.</p>
+            <Link to="/web/maintenance">Compare care plans <ArrowRight size={16} aria-hidden="true"/></Link>
           </div>
-          <div className="web-price-stack" aria-label="Available starting packages">
-            {websitePackages.map(p => <Link to={`/web/services#${p.id}`} key={p.id}><span>{p.name}</span><strong>£{p.priceGBP}</strong><ArrowUpRight size={18} aria-hidden="true" /></Link>)}
+          <div className="web-home-care__plans">
+            {carePlans.map(plan=>(
+              <Link to="/web/maintenance" key={plan.id} className="web-home-care__plan">
+                <span>{plan.name}</span>
+                <strong>£{plan.monthlyGBP}<small>/month</small></strong>
+                <ArrowUpRight size={19} aria-hidden="true"/>
+              </Link>
+            ))}
           </div>
-        </div>
-      </section>
-
-      <section className="web-section web-container web-home-local">
-        <div>
-          <span className="web-eyebrow">CHELTENHAM ROOTS · UK-WIDE PROJECTS</span>
-          <h2>Local roots.<br /><em>Nationwide reach.</em></h2>
-          <p>I work with independent businesses across the UK, helping them build a stronger online presence through custom websites and improvements. Whether you're just down the road or on the other side of the country, the process is equally straightforward.</p>
-        </div>
-        <div className="web-reach-panel" aria-label="Where I work">
-          <div className="web-reach-panel__item"><MapPin size={26} aria-hidden="true" /><div><strong>Based in Cheltenham</strong><span>Local businesses are always welcome.</span></div></div>
-          <div className="web-reach-panel__item"><Globe2 size={26} aria-hidden="true" /><div><strong>Available across the UK</strong><span>Remote discussions, a written scope, a working preview and consolidated feedback before approval and handover.</span></div></div>
         </div>
       </section>
       <CallToAction />
