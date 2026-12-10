@@ -70,6 +70,11 @@ try {
   const nextProject=await page.locator('.web-showcase__details strong').textContent();
   assert.notEqual(initialProject,nextProject,'Real homepage portfolio showcase must change');
   assert.equal(await page.locator('.web-home-care__plan').count(),3,'All three optional care plans should be visible on homepage');
+  assert.equal(await page.locator('.web-hero .df-ambient[aria-hidden="true"]').count(),1,'Homepage hero should contain a decorative responsive ambient scene');
+  assert.equal(await page.locator('.web-home-care .df-ambient').count(),1,'Monthly care feature should have its own ambient treatment');
+  assert.equal(await page.locator('.web-hero .df-ambient').evaluate(el=>getComputedStyle(el).pointerEvents),'none','Background animation must not intercept clicks');
+  assert.equal(await page.locator('.web-hero .df-ambient__organic').evaluate(el=>getComputedStyle(el).animationName),'none','Reduced-motion mode must disable organic line animations');
+
   assert.equal(await page.locator('.web-work-showcase__projects').count(),0,'Do not repeat the two real projects in an extra homepage gallery');
   console.log('Verified real-project carousel, simple homepage and three monthly care plans');
 
@@ -85,6 +90,7 @@ try {
   await page.getByLabel('Screen width').selectOption('1024');
   const frame=region.locator('iframe');
   assert.equal(await frame.evaluate(el=>el.getBoundingClientRect().width),1024,'Demo should keep selected 1024px viewport');
+  assert(await frame.evaluate(el=>el.getBoundingClientRect().height >= 600),'Demo should provide a useful 600px+ vertical interactive preview');
   assert(await region.evaluate(el=>el.scrollWidth>el.clientWidth),'Narrow screen must provide an internally scrollable preview');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)<=2,'Demo preview must not overflow page');
   console.log('Verified simplified demo gallery, filters and optional internal device preview');
@@ -129,6 +135,16 @@ try {
   const desktopContext=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
   const desktopPage=await desktopContext.newPage();
   await desktopPage.goto(base+'/web/services',{waitUntil:'domcontentloaded'});
+  await desktopPage.goto(base+'/web',{waitUntil:'domcontentloaded'});
+  const ambient=desktopPage.locator('.web-hero .df-ambient').first();
+  await desktopPage.waitForFunction(()=>Boolean(document.querySelector('.web-hero .df-ambient')?.getAttribute('style')?.includes('--scene-morph')));
+  const morphBefore=await ambient.evaluate(el=>getComputedStyle(el).getPropertyValue('--scene-morph').trim());
+  await desktopPage.evaluate(()=>window.scrollTo(0,250));
+  await desktopPage.waitForTimeout(130);
+  const morphAfter=await ambient.evaluate(el=>getComputedStyle(el).getPropertyValue('--scene-morph').trim());
+  assert.notEqual(morphBefore,morphAfter,'Ambient lines should respond to scroll position');
+  console.log('Verified scroll-reactive background morphing, reduced-motion fallback and pointer transparency');
+  await desktopPage.goto(base+'/web/services',{waitUntil:'domcontentloaded'});
   const pricingColumns=await desktopPage.locator('.web-pricing-grid').evaluate(el => getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
   assert.equal(pricingColumns,4,'Website packages must return to the original four-column desktop layout');
   assert.equal(await desktopPage.locator('.web-extra-card').count(),6,'All six additional service cards should be present');
@@ -158,6 +174,7 @@ try {
 
   await page.goto(base+'/',{waitUntil:'domcontentloaded'});
   assert(await page.locator('.hero-aside').isVisible(),'Featured game should be visible on mobile');
+  assert.equal(await page.locator('.games-site .hero .df-ambient').count(),1,'Games homepage should include a cinematic ambient scene');
   console.log('Verified mobile Games homepage featured project remains visible');
 
   await page.goto(base+'/web/contact?service=starter',{waitUntil:'domcontentloaded'});
