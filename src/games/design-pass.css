@@ -1,0 +1,69 @@
+/*
+ * Games Programming design pass — cinematic evidence, not decorative effects.
+ * Uses genuine project images and real gameplay clips supplied in src/projects.ts.
+ * No external game footage, invented roles, cursor tracking or autoplay audio.
+ */
+.games-site .hero { grid-template-columns:minmax(0,1.02fr) minmax(0,1fr); gap:clamp(32px,5vw,70px); min-height:630px; }
+.games-site .hero-feature { border-color:#53414b; background:linear-gradient(155deg,#211e25,#17181e); box-shadow:0 28px 72px #0008; }
+.games-site .hero-feature-media { position:relative; height:clamp(240px,25vw,320px); }
+.games-site .hero-feature-media img { object-position:center; }
+.games-site .hero-feature-media::after { content:""; position:absolute; inset:42% 0 0; background:linear-gradient(transparent,#0c0e12b8); pointer-events:none; }
+.games-site .hero-feature-media-tag { position:absolute; z-index:2; left:17px; bottom:16px; padding:8px 11px; border-radius:7px; background:#101218c9; border:1px solid #ffffff38; color:#e7e4e6; font:800 10px 'DM Sans',sans-serif; letter-spacing:.075em; pointer-events:none; }
+.games-site .hero-feature-role { display:block; color:#e09ba6; font:700 10px/1.6 'DM Sans',sans-serif; letter-spacing:.07em; text-transform:uppercase; margin-bottom:7px; }
+.games-site .hero-feature-content { padding:25px 26px 20px; }
+.games-site .hero-feature-content h3 { font-size:clamp(23px,2.5vw,32px); }
+.games-site .hero-feature-content p { color:#c6c1ca; }
+
+/* Feature large images, supporting projects as compact editorial rows. */
+.games-site .featured-grid { grid-template-columns:minmax(0,1.13fr) minmax(0,.87fr); gap:19px; align-items:stretch; }
+.games-site .featured-side { display:grid; grid-template-columns:1fr; gap:19px; }
+.games-site .featured-side .project-card { display:grid; grid-template-columns:minmax(0,.42fr) minmax(0,.58fr); min-height:210px; }
+.games-site .featured-side .project-image { height:100%; min-height:190px; }
+.games-site .featured-main .project-image { height:315px; }
+.games-site .featured-side .project-card-body { display:flex; flex-direction:column; padding:18px; }
+.games-site .featured-side .project-card h3 { font-size:18px; }
+.games-site .featured-side .project-card p { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; overflow:hidden; min-height:0; margin-bottom:12px; }
+.games-site .featured-side .project-card__tech { display:none; }
+.games-site .featured-side .card-bottom { margin-top:auto; flex-wrap:wrap; }
+.games-site .featured-grid .project-card { transition:transform .23s,border-color .23s,opacity .2s; }
+.games-site .featured-grid:hover .project-card:not(:hover) { opacity:.72; }
+.games-site .featured-grid:focus-within .project-card:not(:focus-within) { opacity:.72; }
+.games-site .featured-grid .project-card:hover,.games-site .featured-grid .project-card:focus-visible { border-color:#da6075; transform:translateY(-3px); }
+
+/* Technical labels are from the actual project data. Gameplay video is opt-in via hover/focus. */
+.games-site .project-image { isolation:isolate; }
+.games-site .project-preview-video { position:absolute; z-index:1; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; pointer-events:none; transition:opacity .24s ease; }
+.games-site .project-preview-video.is-playing { opacity:1; }
+.games-site .image-sheen { z-index:2; }
+.games-site .project-media-context { position:absolute; z-index:3; left:12px; bottom:12px; max-width:calc(100% - 24px); padding:7px 10px; background:#111318cf; color:#f3edf0; border:1px solid #ffffff39; border-radius:6px; font:800 9px/1.4 'DM Sans',sans-serif; letter-spacing:.08em; pointer-events:none; }
+.games-site .project-card__tech { display:flex; gap:6px; flex-wrap:wrap; margin:13px 0 18px; }
+.games-site .project-card__tech span { border:1px solid #41414b; border-radius:5px; padding:5px 7px; color:#d2c7cd; background:#26252b; font-size:10px; line-height:1.3; font-weight:700; }
+.games-site .project-card:focus-visible { outline:3px solid #fc8493; outline-offset:4px; }
+.games-site .project-card:hover .view-label,.games-site .project-card:focus-visible .view-label { color:#ff9cac; }
+
+/* Gentle navigation feedback: never block readers behind a loading screen. */
+.games-site .route { animation:df-games-enter .19s ease-out both; }
+@keyframes df-games-enter { from {opacity:.75; transform:translateY(5px);} to {opacity:1; transform:translateY(0);} }
+
+@media (max-width:1000px) {
+  .games-site .featured-grid { grid-template-columns:1fr; }
+  .games-site .featured-side { grid-template-columns:1fr 1fr; }
+  .games-site .featured-side .project-card { display:block; min-height:0; }
+  .games-site .featured-side .project-image { min-height:0; height:200px; }
+  .games-site .featured-side .project-card p { display:block; }
+  .games-site .featured-side .project-card__tech { display:flex; }
+}
+@media (max-width:700px) {
+  .games-site .hero { grid-template-columns:1fr; gap:30px; min-height:0; }
+  .games-site .hero-aside { display:block; }
+  .games-site .hero-feature-media { height:clamp(200px,57vw,300px); }
+  .games-site .featured-side { grid-template-columns:1fr; }
+  .games-site .featured-side .project-image { height:190px; }
+  .games-site .featured-main .project-image { height:220px; }
+  .games-site .hero-feature-content { padding:18px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .games-site .route { animation:none; }
+  .games-site .featured-grid .project-card { transition:none; }
+  .games-site .project-preview-video { transition:none; }
+}
