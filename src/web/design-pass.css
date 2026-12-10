@@ -206,7 +206,7 @@
 .web-case-study__explorer-layout { display:grid; grid-template-columns:minmax(0,.72fr) minmax(0,1.55fr); gap:clamp(24px,4vw,55px); align-items:start; }
 .web-case-study__feature-tabs { display:flex; flex-direction:column; gap:0; border-top:1px solid #cbd9cf; }
 .web-case-study__feature-tabs button { display:grid; grid-template-columns:30px minmax(0,1fr) 20px; align-items:center; gap:12px; text-align:left; width:100%; min-height:84px; padding:15px 12px; background:transparent; border:0; border-bottom:1px solid #cbd9cf; border-left:3px solid transparent; cursor:pointer; color:#587266; transition:background .18s,border-color .18s; }
-.web-case-study__feature-tabs button > span { align-self:start; padding-top:2px; color:#4e7f67; font-size:11px; font-weight:800; }
+.web-case-study__feature-tabs button > span { align-self:start; padding-top:2px; color:#315c47; font-size:11px; font-weight:800; }
 .web-case-study__feature-tabs button > strong { color:#284a3b; font:700 clamp(15px,1.5vw,18px) 'Space Grotesk',sans-serif; line-height:1.25; }
 .web-case-study__feature-tabs button > svg { transition:transform .2s; }
 .web-case-study__feature-tabs button:hover { background:#f0f5ee; }
