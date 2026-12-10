@@ -31,6 +31,7 @@ import {
 import { projects, Project } from './projects';
 import './style.css';
 import './games/design-pass.css';
+import './games/overhaul.css';
 import CurrentProjects from './components/CurrentProjects';
 import { AmbientScene } from './components/AmbientScene';
 import { SeoManager } from './dual/SeoManager';
