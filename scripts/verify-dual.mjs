@@ -119,7 +119,7 @@ const securityHeaders = file('public/_headers');
 check(routes.includes('href="#games-main-content"') && routes.includes('id="games-main-content"'), 'Games pages provide a skip-to-content target');
 check(web.includes('href="#web-main-content"') && web.includes('id="web-main-content"'), 'Web pages provide a skip-to-content target');
 check(demos.includes('web-demo-tools') && demos.includes('tabIndex={0} role="region"'), 'Collapsible demo device preview retains keyboard-operable scroll region');
-check(demos.includes("style={{width:width+'px'}}") && webCss.includes('.web-demo-preview__scroll {'), 'Optional demo preview preserves selected device width without page overflow');
+check(demos.includes("width:width+'px'") && demos.includes("height={620}") && webCss.includes('.web-demo-preview__scroll {'), 'Optional demo preview preserves selected device width without page overflow');
 check(securityHeaders.includes('X-Content-Type-Options: nosniff') && securityHeaders.includes('Referrer-Policy: strict-origin-when-cross-origin'), 'Static host receives basic defensive headers');
 check(existsSync(join(root,'scripts/preview-local.ps1')) && existsSync(join(root,'docs/LOCAL_BRANCH_PREVIEW.md')), 'Documented Windows localhost preview workflow included');
 
