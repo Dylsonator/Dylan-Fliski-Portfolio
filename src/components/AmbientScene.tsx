@@ -30,8 +30,13 @@ export function AmbientScene({ variant, theme }: {variant: AmbientVariant; theme
       const span = rect.height + viewHeight;
       const progress = Math.max(0, Math.min(1, (viewHeight - rect.top) / span));
       scene.style.setProperty('--scene-travel', ((progress - 0.5) * 110).toFixed(1) + 'px');
+      scene.style.setProperty('--scene-travel-light', ((progress - 0.5) * 19).toFixed(1) + 'px');
+      scene.style.setProperty('--scene-travel-geometry', ((progress - 0.5) * -33).toFixed(1) + 'px');
+      scene.style.setProperty('--scene-travel-mesh', ((progress - 0.5) * 20).toFixed(1) + 'px');
       scene.style.setProperty('--scene-morph', progress.toFixed(3));
       scene.style.setProperty('--scene-shift-x', ((px - 0.5) * 35).toFixed(1) + 'px');
+      scene.style.setProperty('--scene-shift-x-light', ((px - 0.5) * 10).toFixed(1) + 'px');
+      scene.style.setProperty('--scene-shift-x-mesh', ((px - 0.5) * -9).toFixed(1) + 'px');
       scene.style.setProperty('--scene-shift-y', ((py - 0.5) * 25).toFixed(1) + 'px');
       scene.style.setProperty('--scene-pointer-x', (px * 100).toFixed(1) + '%');
       scene.style.setProperty('--scene-pointer-y', (py * 100).toFixed(1) + '%');
