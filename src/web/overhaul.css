@@ -85,3 +85,13 @@
   .games-site .hero-copy > p,.web-site .web-showcase--real .web-showcase__browser {animation:none!important}
   .web-site .web-home-care__plan:hover {transform:none}
 }
+
+/* Real-project links use the browser's shared-element transition where supported.
+   React Router's viewTransition opt-in falls back to ordinary navigation elsewhere. */
+@supports(view-transition-name:match-element) {
+  .web-site .web-project-card__image-link,.web-site .web-showcase--real .web-showcase__site,
+  .web-site .web-case-study__cover-button {contain:layout}
+}
+@media(prefers-reduced-motion:reduce) {
+  ::view-transition-old(root),::view-transition-new(root),::view-transition-group(*) {animation-duration:0.01ms!important}
+}
