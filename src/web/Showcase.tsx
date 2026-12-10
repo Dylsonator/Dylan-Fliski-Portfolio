@@ -35,7 +35,7 @@ export function WebShowcase() {
           <div className="web-showcase__browser-top">
             <span>{selected.title}</span>
           </div>
-          <Link className="web-showcase__site" to={'/web/projects/'+selected.slug}>
+          <Link className="web-showcase__site" viewTransition style={{viewTransitionName:'web-project-'+selected.slug}} to={'/web/projects/'+selected.slug}>
             <img src={selected.coverImage} alt={selected.title+' website screenshot'}
               width={1365} height={900} decoding="async" fetchPriority="high"/>
             <span className="web-showcase__open">Explore project <ArrowUpRight size={16} aria-hidden="true"/></span>
