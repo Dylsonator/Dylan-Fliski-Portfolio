@@ -89,6 +89,15 @@ try {
   assert(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)<=2,'Demo preview must not overflow page');
   console.log('Verified simplified demo gallery, filters and optional internal device preview');
 
+  await page.goto(base+'/web/services',{waitUntil:'domcontentloaded'});
+  const expandButton=page.getByRole('button',{name:"What's included"}).first();
+  await expandButton.click();
+  assert.equal(await expandButton.getAttribute('aria-expanded'),'true','Mobile package disclosure must announce expansion');
+  assert(await page.locator('.web-package.is-expanded .web-package__reveal').first().isVisible(),'Mobile pricing detail must reveal on click');
+  await page.locator('.web-package.is-expanded .web-package__reveal-actions button').first().click();
+  assert.equal(await page.locator('.web-package.is-expanded').count(),0,'Mobile pricing detail must close when requested');
+  console.log('Verified mobile package details can open and close explicitly');
+
   await page.goto(base+'/web/projects',{waitUntil:'domcontentloaded'});
   const previewToggle=page.getByRole('button',{name:'Expand preview'}).first();
   await previewToggle.click();
@@ -154,6 +163,10 @@ try {
   await page.goto(base+'/web/contact?service=starter',{waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('form.web-contact-form select[name="service"]').inputValue(),'starter','Service URL preselection should work');
   assert(await page.locator('.web-field-caption').count()>=5,'All contact field captions should use aligned labels');
+  const caption=page.locator('.web-field-caption').filter({hasText:'Business name'}).first();
+  const optional=caption.locator('small');
+  assert(Math.abs((await caption.boundingBox()).y-(await optional.boundingBox()).y)<12,'Optional indicator should remain on the same label line');
+
   assert(await page.locator('details.web-contact-optional').count()===1,'Optional form details should be grouped');
   assert.equal(await page.locator('form.web-contact-form').count(),1,'Enquiry form must stay available');
 
