@@ -113,3 +113,16 @@ dialog img{object-fit:contain;max-height:65dvh;margin:.5rem 0}dialog .controls{m
 @media(prefers-reduced-motion:no-preference){#basket-drawer[open]{animation:arrive .2s ease-out}.seasonal[open] p{animation:appear .15s ease-out}@keyframes arrive{from{transform:translateX(12%)}}@keyframes appear{from{opacity:.4}}}
 @media(max-width:600px){.look-options{grid-template-columns:1fr}}
 .planner{grid-template-columns:minmax(0,1fr)}.planner label,.planner select{min-width:0}.planner select{width:100%}
+
+/* Purposeful movement across all six fictional examples without erasing their individual styles. */
+@media(prefers-reduced-motion:no-preference){
+ .mast {animation:example-enter .28s ease-out both}
+ main > .intro,main > .roof-head,main > .bakery-opening,main > .journal,main > .studio-cover,main > .shop-cover {animation:example-enter .38s .05s ease-out both}
+ main > .spread:first-of-type {animation:example-enter .38s .12s ease-out both}
+ .spread figure img,.shelf img,.special img,.roof-record img,.plates img {transition:transform .3s ease,filter .3s ease}
+ a:has(> img):hover img,a:has(> img):focus-visible img {transform:scale(1.015);filter:brightness(.95)}
+ nav a,.action {transition:background-color .19s ease,color .19s ease,transform .19s ease}
+ nav a:hover,nav a:focus-visible {text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+ .action:hover,.action:focus-visible {transform:translateY(-2px)}
+ @keyframes example-enter {from{opacity:.78;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+}
