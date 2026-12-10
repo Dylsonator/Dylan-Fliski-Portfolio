@@ -64,7 +64,7 @@
 .web-site .web-package__reveal-actions {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
 .web-site .web-package__reveal-actions > * {display:inline-flex;align-items:center;gap:5px;border:1px solid #a7c5b1;border-radius:7px;padding:10px 12px;background:white;color:#225442;font-size:12px;font-weight:800;cursor:pointer}
 .web-site .web-package__reveal-actions > a {background:#205d49;color:#fff}
-@media (hover:hover) and (pointer:fine) {
+@media (min-width:621px) and (hover:hover) and (pointer:fine) {
   .web-site .web-package:hover .web-package__reveal {visibility:visible;opacity:1;pointer-events:auto;transform:translate(-50%,0) scale(1)}
 }
 .web-site .web-package:focus-within .web-package__reveal,.web-site .web-package.is-expanded .web-package__reveal {visibility:visible;opacity:1;pointer-events:auto;transform:translate(-50%,0) scale(1)}
