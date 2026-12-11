@@ -164,7 +164,7 @@ function ProjectCard({ project }: {
     if (video) { video.pause(); video.currentTime = 0; }
     setIsPlaying(false);
   };
-  return <Link className="project-card" to={'/games/projects/' + project.slug}
+  return <Link data-ambient-surface className="project-card" to={'/games/projects/' + project.slug}
     onMouseEnter={startPreview} onMouseLeave={stopPreview}
     onFocus={startPreview} onBlur={stopPreview}>
     <Image project={project} videoRef={videoRef} isPlaying={isPlaying} />
@@ -463,7 +463,7 @@ function ProjectDetail() {
       </div>
       <Status value={p.status} />
     </div>
-    <div className={'detail-cover ' + (p.slug === 'easyfoliage' ? 'cover-art ' : '') + (p.smallImage ? 'compact-cover ' : '')}>
+    <div data-ambient-surface className={'detail-cover ' + (p.slug === 'easyfoliage' ? 'cover-art ' : '') + (p.smallImage ? 'compact-cover ' : '')}>
       <Image project={p} large />
     </div>
     <div className="detail-columns">
@@ -659,14 +659,14 @@ function About() {
         <a className="btn primary" href="/Dylan_Fliski_Games_Programmer_CV.pdf" download>Download my CV <Download size={17} />
         </a>
       </div>
-      <aside className="about-logo-panel">
+      <aside data-ambient-surface className="about-logo-panel">
         <img src="/images/dylan-full-logo.png" alt="Dylan Fliski — Games Programmer logo" />
       </aside>
     </div>
     <section className="section about-section">
       <Heading eyebrow="TOOLKIT" title="Technologies & Skills" />
       <div className="skill-group-grid">
-        {skillGroups.map(group => <section className="skill-group" key={group.title}>
+        {skillGroups.map(group => <section data-ambient-surface className="skill-group" key={group.title}>
           <div className="skill-group-heading">
             <span className="skill-group-icon">
               {group.icon}

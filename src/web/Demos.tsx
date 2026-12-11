@@ -37,7 +37,7 @@ export function WebDemos() {
       </div>
       <div className="web-demo-grid web-demo-grid--clean">
         {visible.map(demo=>(
-          <article key={demo.slug} id={demo.slug} className="web-demo-card">
+          <article data-ambient-surface key={demo.slug} id={demo.slug} className="web-demo-card">
             <a href={'/web/examples/'+demo.slug+'/'} className="web-demo-card__link">
               <span className="web-demo-card__image">
                 <img src={'/web/examples/media/'+demo.slug+'-preview.webp'} alt={demo.title+' demo website screenshot'}

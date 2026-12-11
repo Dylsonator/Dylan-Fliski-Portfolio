@@ -31,7 +31,7 @@ export function AdditionalWebsiteServices() {
           {extraServices.map(service => {
             const Icon = serviceIcons[service.id];
             return (
-              <article data-ambient-surface className="web-extra-card" key={service.id}>
+              <article data-ambient-surface data-ambient-native-reveal className="web-extra-card" key={service.id}>
                 <div className="web-extra-card__head">
                   <span className="web-extra-card__icon"><Icon size={21} aria-hidden="true" /></span>
                   <span className="web-extra-card__price">£{service.minGBP}–£{service.maxGBP} <small>indicative</small></span>
@@ -65,7 +65,7 @@ export function CarePlanTeaser() {
       </div>
       <div className="web-care-teaser__list">
         {carePlans.map(plan=>(
-          <Link to="/web/maintenance" key={plan.id} className="web-care-teaser__plan">
+          <Link to="/web/maintenance" key={plan.id} data-ambient-surface className="web-care-teaser__plan">
             <span>{plan.name}</span><strong>£{plan.monthlyGBP}<small>/month</small></strong><ArrowUpRight size={17} aria-hidden="true"/>
           </Link>
         ))}

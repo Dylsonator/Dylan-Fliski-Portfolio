@@ -22,7 +22,7 @@ export function WebShowcase() {
   },[paused,reducedMotion]);
   const navigate=(direction:number)=>setIndex(i=>(i+publishedWebProjects.length+direction)%publishedWebProjects.length);
   return (
-    <div className="web-showcase web-showcase--real" aria-label="Explore my two personal portfolio projects"
+    <div data-ambient-surface className="web-showcase web-showcase--real" aria-label="Explore my two personal portfolio projects"
       onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)}
       onFocusCapture={()=>setPaused(true)}
       onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setPaused(false);}}>

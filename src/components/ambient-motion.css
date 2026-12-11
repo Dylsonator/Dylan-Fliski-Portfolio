@@ -115,3 +115,13 @@
 @media(prefers-reduced-motion:reduce) { .df-ambient__interaction { display:none; } }
 .df-has-ambient--interaction-only { overflow:visible; }
 .df-has-ambient--interaction-only > .df-ambient { inset-block:-35px; }
+
+@media (prefers-reduced-motion:no-preference) {
+  [data-ambient-arrived]:not([data-ambient-native-reveal]) {
+    animation:df-surface-arrive .46s cubic-bezier(.18,.68,.27,1) var(--ambient-arrival-delay,0ms) backwards;
+  }
+  @keyframes df-surface-arrive {
+    from { translate:0 10px; }
+    to { translate:0 0; }
+  }
+}

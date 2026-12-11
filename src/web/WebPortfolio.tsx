@@ -175,9 +175,9 @@ export function WebHome() {
           <h2 id="web-home-offerings-title">Websites built around <em>your business.</em></h2>
         </div>
         <div className="web-home-offerings__grid">
-          <Link to="/web/services" className="web-home-offerings__item"><span>NEW WEBSITES</span><h3>From £149</h3><p>One-page, three-page and five-page websites.</p><strong>Compare packages <ArrowUpRight size={16} aria-hidden="true"/></strong></Link>
-          <Link to="/web/services#repairs" className="web-home-offerings__item"><span>IMPROVEMENTS</span><h3>Refresh from £79</h3><p>Improve an existing page or request targeted fixes.</p><strong>Explore services <ArrowUpRight size={16} aria-hidden="true"/></strong></Link>
-          <Link to="/web/demos" className="web-home-offerings__item"><span>INTERACTIVE EXAMPLES</span><h3>Explore six demos</h3><p>Try fictional business websites I've designed and built.</p><strong>Browse demos <ArrowUpRight size={16} aria-hidden="true"/></strong></Link>
+          <Link to="/web/services" data-ambient-surface className="web-home-offerings__item"><span>NEW WEBSITES</span><h3>From £149</h3><p>One-page, three-page and five-page websites.</p><strong>Compare packages <ArrowUpRight size={16} aria-hidden="true"/></strong></Link>
+          <Link to="/web/services#repairs" data-ambient-surface className="web-home-offerings__item"><span>IMPROVEMENTS</span><h3>Refresh from £79</h3><p>Improve an existing page or request targeted fixes.</p><strong>Explore services <ArrowUpRight size={16} aria-hidden="true"/></strong></Link>
+          <Link to="/web/demos" data-ambient-surface className="web-home-offerings__item"><span>INTERACTIVE EXAMPLES</span><h3>Explore six demos</h3><p>Try fictional business websites I've designed and built.</p><strong>Browse demos <ArrowUpRight size={16} aria-hidden="true"/></strong></Link>
         </div>
       </section>
       <section className="web-home-care df-has-ambient" aria-labelledby="web-home-care-title">
@@ -191,7 +191,7 @@ export function WebHome() {
           </div>
           <div className="web-home-care__plans">
             {carePlans.map(plan=>(
-              <Link to="/web/maintenance" key={plan.id} className="web-home-care__plan">
+              <Link to="/web/maintenance" key={plan.id} data-ambient-surface className="web-home-care__plan">
                 <span>{plan.name}</span>
                 <strong>£{plan.monthlyGBP}<small>/month</small></strong>
                 <ArrowUpRight size={19} aria-hidden="true"/>
@@ -261,21 +261,21 @@ export function WebServices() {
         <div className="web-container">
           <SectionIntro id="web-process-heading" eyebrow="HOW IT WORKS" title="Your website, from first idea to launch." description="You help shape the design. We agree on the scope and costs before work begins." />
           <div className="web-steps">
-            <article><span>01</span><h3>Tell me about your business</h3><p>Complete a requirements questionnaire and, if useful, arrange a discovery call.</p></article>
-            <article><span>02</span><h3>Shape your design</h3><p>Bring example sites, colours, branding, images or layout ideas. No design in mind? I'll help you explore options.</p></article>
-            <article><span>03</span><h3>Agree the proposal</h3><p>We agree on pages, features, timeline, revisions and price in writing. After signing, the initial 50% is due before work starts.</p></article>
-            <article><span>04</span><h3>Design and development</h3><p>I build your agreed design with usability, accessibility, performance and responsive layouts in mind.</p></article>
-            <article><span>05</span><h3>Preview and refine</h3><p>Review a working preview and request included revisions within the agreed 21-day period. The final 50% is due after approval, before handover.</p></article>
-            <article><span>06</span><h3>Launch and ongoing care</h3><p>Receive the agreed files and launch help, with a 90-day bug-fix period and optional monthly care. Your domain and hosting remain yours.</p></article>
+            <article data-ambient-surface data-ambient-native-reveal><span>01</span><h3>Tell me about your business</h3><p>Complete a requirements questionnaire and, if useful, arrange a discovery call.</p></article>
+            <article data-ambient-surface data-ambient-native-reveal><span>02</span><h3>Shape your design</h3><p>Bring example sites, colours, branding, images or layout ideas. No design in mind? I'll help you explore options.</p></article>
+            <article data-ambient-surface data-ambient-native-reveal><span>03</span><h3>Agree the proposal</h3><p>We agree on pages, features, timeline, revisions and price in writing. After signing, the initial 50% is due before work starts.</p></article>
+            <article data-ambient-surface data-ambient-native-reveal><span>04</span><h3>Design and development</h3><p>I build your agreed design with usability, accessibility, performance and responsive layouts in mind.</p></article>
+            <article data-ambient-surface data-ambient-native-reveal><span>05</span><h3>Preview and refine</h3><p>Review a working preview and request included revisions within the agreed 21-day period. The final 50% is due after approval, before handover.</p></article>
+            <article data-ambient-surface data-ambient-native-reveal><span>06</span><h3>Launch and ongoing care</h3><p>Receive the agreed files and launch help, with a 90-day bug-fix period and optional monthly care. Your domain and hosting remain yours.</p></article>
           </div>
           <div className="web-process-faq" aria-label="Common project questions">
-            <details><summary>When could my site launch?</summary><p>The package durations are estimates from an agreed start. Availability, content, feedback, integrations and complexity affect timing. We agree the schedule in your proposal.</p></details>
-            <details><summary>Can I update the site myself?</summary><p>We agree editing access and handover instructions for your platform. With an editor you can usually update text and images. A custom-coded page may need developer help. Optional care covers small changes within your plan.</p></details>
-            <details><summary>Can I display products or take payments?</summary><p>A catalogue can present product information and enquiries. Checkout, payment processing and stock management require separate scoping. Tell me about future shop plans before we choose a platform.</p></details>
-            <details><summary>What does basic SEO cover?</summary><p>Page titles, descriptions, meaningful headings, indexable pages and appropriate image descriptions. Local SEO Setup also looks at service areas and local business information. Google Business Profile assistance is a separate option.</p></details>
-            <details><summary>What if I don't have a logo or a finished design?</summary><p>That's fine. Share any examples or ideas you have and I can suggest a direction. You provide your preferred imagery and branding where available; we can agree on simple alternatives if needed.</p></details>
-            <details><summary>When are payments and revisions due?</summary><p>The initial 50% is paid after approving the quote and contract, before development begins. You review a preview and request the revisions included in your package. The remaining 50% is due after preview approval and before delivery.</p></details>
-            <details><summary>Who owns hosting and what happens after launch?</summary><p>You own your domain and hosting. The 90-day bug-fix period starts at launch, or 30 days after handover if the site has yet to launch, with optional monthly maintenance for ongoing changes. Third-party subscriptions are priced separately.</p></details>
+            <details data-ambient-surface><summary>When could my site launch?</summary><p>The package durations are estimates from an agreed start. Availability, content, feedback, integrations and complexity affect timing. We agree the schedule in your proposal.</p></details>
+            <details data-ambient-surface><summary>Can I update the site myself?</summary><p>We agree editing access and handover instructions for your platform. With an editor you can usually update text and images. A custom-coded page may need developer help. Optional care covers small changes within your plan.</p></details>
+            <details data-ambient-surface><summary>Can I display products or take payments?</summary><p>A catalogue can present product information and enquiries. Checkout, payment processing and stock management require separate scoping. Tell me about future shop plans before we choose a platform.</p></details>
+            <details data-ambient-surface><summary>What does basic SEO cover?</summary><p>Page titles, descriptions, meaningful headings, indexable pages and appropriate image descriptions. Local SEO Setup also looks at service areas and local business information. Google Business Profile assistance is a separate option.</p></details>
+            <details data-ambient-surface><summary>What if I don't have a logo or a finished design?</summary><p>That's fine. Share any examples or ideas you have and I can suggest a direction. You provide your preferred imagery and branding where available; we can agree on simple alternatives if needed.</p></details>
+            <details data-ambient-surface><summary>When are payments and revisions due?</summary><p>The initial 50% is paid after approving the quote and contract, before development begins. You review a preview and request the revisions included in your package. The remaining 50% is due after preview approval and before delivery.</p></details>
+            <details data-ambient-surface><summary>Who owns hosting and what happens after launch?</summary><p>You own your domain and hosting. The 90-day bug-fix period starts at launch, or 30 days after handover if the site has yet to launch, with optional monthly maintenance for ongoing changes. Third-party subscriptions are priced separately.</p></details>
           </div>
         </div>
       </section>
