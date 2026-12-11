@@ -146,7 +146,7 @@ export const webProjects: WebProject[] = [
   {
     slug: 'web-development-portfolio',
     title: 'Web Development Services Portfolio',
-    summary: 'A custom-designed UK-wide freelance website, with transparent packages, a six-step project process, maintenance options and structured enquiries.',
+    summary: 'A freelance website with clear packages, interactive portfolio work, optional monthly care and a straightforward enquiry journey.',
     sector: 'Freelance Services Website',
     type: 'Personal',
     status: 'Completed',
@@ -156,11 +156,11 @@ export const webProjects: WebProject[] = [
     walkthrough: [
       {
         image: '/images/portfolio/captures/web-home.jpg',
-        alt: 'Actual Web Development homepage with cream and green styling, small-business website headline, quote action and responsive-site illustration.',
+        alt: 'Earlier capture of the Web Development homepage with its cream-and-green theme, services headline and enquiry links.',
         title: 'Service-focused homepage',
         what: 'The landing page introduces bespoke website development for UK businesses, shows my Cheltenham base and provides direct routes to pricing and enquiries.',
         why: 'Small-business visitors need to understand the service and next step quickly, rather than navigate a technical programmer résumé or a vague agency-style pitch.',
-        how: 'I created a separate React layout for the web business, with its own cream-and-green CSS design system, responsive grid, decorative desktop-and-phone illustration and React Router calls to action.',
+        how: 'I created a separate React layout with its own cream-and-green CSS theme, responsive grid, a carousel of real portfolio screenshots and React Router calls to action. This capture predates the most recent showcase update.',
       },
       {
         image: '/images/portfolio/captures/web-services.jpg',
@@ -181,9 +181,9 @@ export const webProjects: WebProject[] = [
     ],
     description: [
       'I designed and built this Web Development section of my own website to explain the services I offer and let prospective customers explore them before making contact.',
-      'It presents four website packages, six optional improvements and three monthly care plans, plus a six-step design-to-launch process with written scope, preview revisions and follow-up support.',
+      'It presents four website packages, six optional improvements and three monthly care plans, plus a clearly documented design-to-launch process with written scope, preview revisions and aftercare.',
       'Keyboard users can open the navigation and follow a package-specific enquiry link. The challenge was keeping the chosen service when moving from a pricing card into the form. A separate green-and-cream design, responsive layouts and route-specific metadata distinguish this section from the Games Programming portfolio while keeping the same underlying website.',
-      'The contact page offers a structured enquiry form that prepares a draft email until hosted form delivery has been tested. Visitors review and send the email themselves, so no submission is falsely implied. Both sections remain separate experiences within the same website.',
+      'The contact page offers a concise enquiry form with optional details that prepares a reviewable email draft until hosted delivery has been verified. Visitors send it themselves. Both portfolio sections remain separate experiences within the same website.',
     ],
   },
 ];

@@ -10,6 +10,7 @@ import {
   Download,
   ExternalLink,
   Gamepad2,
+  Play,
   Github,
   Mail,
   Menu,
@@ -29,7 +30,10 @@ import {
 } from 'lucide-react';
 import { projects, Project } from './projects';
 import './style.css';
+import './games/design-pass.css';
+import './games/overhaul.css';
 import CurrentProjects from './components/CurrentProjects';
+import { AmbientScene } from './components/AmbientScene';
 import { SeoManager } from './dual/SeoManager';
 import { WebLayout, WebHome, WebServices, WebProjects, WebProjectDetail, WebAbout, WebContact, WebPrivacy, WebNotFound } from './web/WebPortfolio';
 import { ExtraServiceDetail, WebMaintenance } from './web/ServiceCatalog';
@@ -113,9 +117,11 @@ function Status({ value }: {
     {value}
   </span>;
 }
-function Image({ project, large = false }: {
+function Image({ project, large = false, videoRef, isPlaying = false }: {
   project: Project;
   large?: boolean;
+  videoRef?: React.RefObject<HTMLVideoElement | null>;
+  isPlaying?: boolean;
 }) {
   const kind = project.smallImage ? 'archive-preview' : project.slug === 'twisted-guardians' ? 'square-brand' : '';
   return <div className={'project-image ' + (large ? 'large ' : '') + kind}>
@@ -131,33 +137,51 @@ function Image({ project, large = false }: {
       <Gamepad2 size={42} />
       <span>Project imagery coming soon</span>
     </div>}
+    {videoRef && project.videoFile && <video
+      ref={videoRef}
+      className={'project-preview-video' + (isPlaying ? ' is-playing' : '')}
+      src={project.videoFile.src}
+      poster={project.videoFile.poster || project.image}
+      aria-hidden="true"
+      muted loop playsInline preload="none" />}
     {project.smallImage && <span className="archive-preview-label">Technical demo · Original screenshot</span>}
+    {!large && <span className="project-media-context">{project.videoFile ? 'HOVER OR FOCUS FOR GAMEPLAY' : project.tech.slice(0,2).join(' / ')}</span>}
     <div className="image-sheen" />
   </div>;
 }
 function ProjectCard({ project }: {
   project: Project;
 }) {
-  return <Link className="project-card" to={'/games/projects/' + project.slug}>
-    <Image project={project} />
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const startPreview = () => {
+    if (!project.videoFile || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const video = videoRef.current;
+    if (video) void video.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+  };
+  const stopPreview = () => {
+    const video = videoRef.current;
+    if (video) { video.pause(); video.currentTime = 0; }
+    setIsPlaying(false);
+  };
+  return <Link data-ambient-surface className="project-card" to={'/games/projects/' + project.slug}
+    onMouseEnter={startPreview} onMouseLeave={stopPreview}
+    onFocus={startPreview} onBlur={stopPreview}>
+    <Image project={project} videoRef={videoRef} isPlaying={isPlaying} />
     <div className="project-card-body">
       <div className="card-top">
-        <span className="eyebrow">
-          {project.category}
-        </span>
-        <ArrowUpRight size={18} />
+        <span className="eyebrow">{project.category}</span>
+        <ArrowUpRight size={18} aria-hidden="true"/>
       </div>
       {project.workType === 'Client' && <span className="project-kind-label">FREELANCE / CLIENT WORK</span>}
-      <h3>
-        {project.title}
-      </h3>
-      <p>
-        {project.summary}
-      </p>
+      <h3>{project.title}</h3>
+      <p>{project.summary}</p>
+      <div className="project-card__tech" aria-label="Technologies used">
+        {project.tech.slice(0,3).map(item => <span key={item}>{item}</span>)}
+      </div>
       <div className="card-bottom">
         <Status value={project.status} />
-        <span className="view-label">Explore project <ArrowRight size={15} />
-        </span>
+        <span className="view-label">Explore project <ArrowRight size={15} aria-hidden="true"/></span>
       </div>
     </div>
   </Link>;
@@ -188,7 +212,8 @@ function Home() {
   const previous = () => setSlide(v => (v + featured.length - 1) % featured.length);
   const next = () => setSlide(v => (v + 1) % featured.length);
   return <>
-    <section className="hero shell">
+    <section className="hero shell df-has-ambient">
+      <AmbientScene variant="cinematic" theme="games" />
       <div className="hero-copy">
         <span className="eyebrow red-label">WELCOME TO MY PORTFOLIO</span>
         <h1>Hi, I'm <em>Dylan!</em>
@@ -212,7 +237,7 @@ function Home() {
         </div>
       </div>
       <div className="hero-aside">
-        <div className="hero-feature">
+        <div className="hero-feature" data-ambient-surface>
           <div className="hero-feature-top">
             <span className="eyebrow red-label">FEATURED PROJECT</span>
             <span className="hero-counter">
@@ -226,8 +251,10 @@ function Home() {
               <Gamepad2 size={48} />
               <span>Screenshot coming soon</span>
             </div>}
+            <span className="hero-feature-media-tag">{current.tech.slice(0,2).join(' / ')}</span>
           </Link>
           <div className="hero-feature-content">
+            <span className="hero-feature-role">{current.role || 'Games programming project'}</span>
             <span className="eyebrow">
               {current.category}
             </span>
@@ -262,7 +289,8 @@ function Home() {
         </div>
       </div>
     </section>
-    <section className="shell section">
+    <section className="shell section games-feature-scene df-has-ambient">
+      <AmbientScene variant="signal" theme="games" />
       <div className="heading-line">
         <Heading
           eyebrow="01 / SELECTED WORK"
@@ -311,7 +339,8 @@ function Home() {
         </div>)}
       </div>
     </section>
-    <section className="shell cta-section">
+    <section className="shell cta-section games-cta-scene df-has-ambient">
+      <AmbientScene variant="horizon" theme="games" />
       <div>
         <span className="eyebrow red-label">GET IN TOUCH</span>
         <h2>Interested in my work?</h2>
@@ -332,7 +361,8 @@ function Projects() {
     (workType === 'All' || (p.workType ?? 'Personal') === workType) &&
     `${p.title} ${p.summary} ${p.tech.join(' ')}`.toLowerCase().includes(q.toLowerCase())
   );
-  return <main className="shell page">
+  return <main className="shell page games-page-scene df-has-ambient">
+    <AmbientScene variant="signal" theme="games" />
     <span className="eyebrow red-label">
       {filter === 'All' ? 'ALL WORK' : filter.toUpperCase()} / {shown.length ? `001—${String(shown.length).padStart(3, '0')}` : '000'}
     </span>
@@ -377,6 +407,35 @@ function Projects() {
   </main>;
 }
 // Individual game project case studies.
+/**
+ * Embedded third-party YouTube UI is loaded only after a deliberate click.
+ * This avoids unnecessary network requests and inaccessible external controls
+ * before the visitor chooses to watch the demonstration.
+ */
+function YouTubePreview({ id, label, projectTitle, poster }: {
+  id: string;
+  label: string;
+  projectTitle: string;
+  poster?: string;
+}) {
+  const [activated, setActivated] = useState(false);
+  return activated ? (
+    <iframe
+      src={'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1'}
+      title={projectTitle + ' — ' + label}
+      loading="lazy"
+      referrerPolicy="strict-origin-when-cross-origin"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowFullScreen />
+  ) : (
+    <button className="game-video-activate" type="button" onClick={() => setActivated(true)}
+      aria-label={'Play video: ' + label + ' for ' + projectTitle}>
+      {poster && <img src={poster} alt="" loading="lazy" decoding="async" />}
+      <span><Play size={21} fill="currentColor" aria-hidden="true" /> Play video</span>
+    </button>
+  );
+}
+
 function ProjectDetail() {
   const { slug } = useParams();
   const p = publishedProjects.find(p => p.slug === slug);
@@ -387,7 +446,8 @@ function ProjectDetail() {
     </main>;
   const index = publishedProjects.indexOf(p);
   const next = publishedProjects[(index + 1) % publishedProjects.length];
-  return <main className="shell detail-page">
+  return <main className="shell detail-page games-page-scene df-has-ambient">
+    <AmbientScene variant="cinematic" theme="games" />
     <Link className="back-link" to="/games/projects">
       <ChevronLeft size={16} /> All projects</Link>
     <div className="detail-header">
@@ -403,7 +463,7 @@ function ProjectDetail() {
       </div>
       <Status value={p.status} />
     </div>
-    <div className={'detail-cover ' + (p.slug === 'easyfoliage' ? 'cover-art ' : '') + (p.smallImage ? 'compact-cover ' : '')}>
+    <div data-ambient-surface className={'detail-cover ' + (p.slug === 'easyfoliage' ? 'cover-art ' : '') + (p.smallImage ? 'compact-cover ' : '')}>
       <Image project={p} large />
     </div>
     <div className="detail-columns">
@@ -497,13 +557,7 @@ function ProjectDetail() {
       <div className="video-grid">
         {p.videos?.map(v => <div key={v.id} className="video-item">
           <div className="video-frame">
-            <iframe
-              src={'https://www.youtube-nocookie.com/embed/' + v.id}
-              title={p.title + ' — ' + v.label}
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen />
+            <YouTubePreview id={v.id} label={v.label} projectTitle={p.title} poster={p.image} />
           </div>
           <h3>
             {v.label}
@@ -594,7 +648,8 @@ function About() {
       ]
     }
   ];
-  return <main className="shell page about-page">
+  return <main className="shell page about-page games-page-scene df-has-ambient">
+    <AmbientScene variant="signal" theme="games" />
     <span className="eyebrow red-label">A LITTLE ABOUT ME</span>
     <h1 className="page-title">Hello, I'm <em>Dylan!</em>
     </h1>
@@ -604,14 +659,14 @@ function About() {
         <a className="btn primary" href="/Dylan_Fliski_Games_Programmer_CV.pdf" download>Download my CV <Download size={17} />
         </a>
       </div>
-      <aside className="about-logo-panel">
+      <aside data-ambient-surface className="about-logo-panel">
         <img src="/images/dylan-full-logo.png" alt="Dylan Fliski — Games Programmer logo" />
       </aside>
     </div>
     <section className="section about-section">
       <Heading eyebrow="TOOLKIT" title="Technologies & Skills" />
       <div className="skill-group-grid">
-        {skillGroups.map(group => <section className="skill-group" key={group.title}>
+        {skillGroups.map(group => <section data-ambient-surface className="skill-group" key={group.title}>
           <div className="skill-group-heading">
             <span className="skill-group-icon">
               {group.icon}
@@ -798,10 +853,15 @@ function Footer() {
 }
 // Standalone Games Programming portfolio, with a discreet footer link to web development.
 function GamePortfolioLayout() {
+  const { pathname } = useLocation();
+  const isHome = pathname === '/' || pathname === '/games';
   return (
     <div className="games-site">
+      <a className="df-skip-link" href="#games-main-content">Skip to games content</a>
       <Header />
-      <div className="route"><Outlet /></div>
+      <div key={pathname} className="route" id="games-main-content" tabIndex={-1} role={isHome ? 'main' : undefined}>
+        <Outlet />
+      </div>
       <Footer />
     </div>
   );

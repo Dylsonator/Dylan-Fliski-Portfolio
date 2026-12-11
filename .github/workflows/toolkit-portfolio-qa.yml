@@ -1,0 +1,40 @@
+name: Toolkit-led portfolio branch QA
+
+on:
+  push:
+    branches:
+      - feature/toolkit-led-portfolio-upgrade
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portfolio-quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout review branch
+        uses: actions/checkout@v4
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked portfolio dependencies
+        run: npm ci
+      - name: Verify routes and business constraints
+        run: npm run test:routes
+      - name: Type-check and build
+        run: npm run build
+      - name: Install isolated browser QA dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright@1.65.2 @axe-core/playwright@4.14.1
+          npx playwright install --with-deps chromium
+      - name: Run portfolio browser, accessibility and responsive QA
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort >/tmp/dfw-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          node scripts/qa-portfolio.mjs
+          node scripts/verify-connected-motion.mjs

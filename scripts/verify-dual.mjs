@@ -70,8 +70,8 @@ check(web.includes("method: 'POST'") && web.includes("headers: { 'Content-Type':
 check(web.includes('role="alert"') && web.includes('role="status"'), 'Form feedback is announced accessibly');
 check(file('src/style.css').includes('prefers-reduced-motion') && file('src/web/web.css').includes('prefers-reduced-motion'), 'Reduced-motion CSS present');
 check(web.includes('Built Around You.') && !web.includes('Made for Mobile.'), 'Home hero emphasises customised design rather than mobile-first positioning');
-check(web.includes('Local roots.') && web.includes('Nationwide reach.'), 'Web homepage shows both Cheltenham roots and nationwide availability');
-check(web.includes('Available across the UK') && web.includes('Remote discussions'), 'Local/remote service reach shown without fabricated offices');
+check(web.includes('CHELTENHAM-BASED · AVAILABLE ACROSS THE UK') && web.includes('Built Around You.'), 'Homepage retains clear Cheltenham location and UK-wide availability without redundant sections');
+check(web.includes('Based in Cheltenham · working across the UK') && web.includes('web-home-care'), 'Service reach remains accurate and optional monthly maintenance is visible');
 for (const step of ['Tell me about your business','Shape your design','Agree the proposal','Design and development','Preview and refine','Launch and ongoing care']) check(web.includes(step), `Six-step customer process: ${step}`);
 check(web.includes('initial 50%') && web.includes('final 50%') && web.includes('90-day bug-fix'), 'Payment and aftercare policy explained without changing packages');
 check(web.includes('web-process-faq') && web.includes('<details>'), 'Expandable process FAQ published');
@@ -110,6 +110,18 @@ check(projects.includes('v1.0.1 bug fixes published 26 October') && projects.inc
 check(projects.includes('"image": "/images/gallery/last-service/bus-stop.webp"'), 'Last Service cover uses genuine in-game bus-stop screenshot');
 check(projects.includes('"fallbackImage": "/images/gallery/last-service/bus-interior.webp"'), 'Last Service fallback is also an in-game screenshot');
 
+
+
+// Toolkit-led quality: accessible skip links, responsive demo previews and safe local workflow.
+const demos = file('src/web/Demos.tsx');
+const webCss = file('src/web/web.css');
+const securityHeaders = file('public/_headers');
+check(routes.includes('href="#games-main-content"') && routes.includes('id="games-main-content"'), 'Games pages provide a skip-to-content target');
+check(web.includes('href="#web-main-content"') && web.includes('id="web-main-content"'), 'Web pages provide a skip-to-content target');
+check(demos.includes('web-demo-tools') && demos.includes('tabIndex={0} role="region"'), 'Collapsible demo device preview retains keyboard-operable scroll region');
+check(demos.includes("width:width+'px'") && demos.includes("height={620}") && webCss.includes('.web-demo-preview__scroll {'), 'Optional demo preview preserves selected device width without page overflow');
+check(securityHeaders.includes('X-Content-Type-Options: nosniff') && securityHeaders.includes('Referrer-Policy: strict-origin-when-cross-origin'), 'Static host receives basic defensive headers');
+check(existsSync(join(root,'scripts/preview-local.ps1')) && existsSync(join(root,'docs/LOCAL_BRANCH_PREVIEW.md')), 'Documented Windows localhost preview workflow included');
 
 console.log(`\n${failures ? `${failures} failure(s)` : 'All architecture smoke checks passed'}.`);
 if (failures) process.exitCode = 1;

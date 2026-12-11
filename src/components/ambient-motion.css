@@ -1,0 +1,127 @@
+/*
+ * Reusable ambient scenes: CSS/SVG ambient artwork with a lightweight Canvas 2D interaction layer.
+ * Selected feature sections only. Pointer parallax and scroll transforms are rAF-throttled
+ * in AmbientScene. Reduced motion and smaller screens get deliberately simpler scenes.
+ */
+.df-has-ambient { position:relative; isolation:isolate; overflow:hidden; }
+.df-has-ambient > :not(.df-ambient) { position:relative; z-index:1; }
+.df-ambient {
+  --scene-pointer-x:50%; --scene-pointer-y:50%;
+  --scene-shift-x:0px; --scene-shift-y:0px;
+  --scene-travel:0px; --scene-morph:.5;
+  position:absolute; inset:0; display:block; z-index:0; pointer-events:none;
+  overflow:hidden; opacity:1; contain:paint;
+}
+.df-ambient--web { --scene-ink:#2e8066; --scene-a:#cfe8d8; --scene-b:#9fcbac; color:var(--scene-ink); }
+.df-ambient--games { --scene-ink:#d85775; --scene-a:#922a46; --scene-b:#432b63; color:var(--scene-ink); }
+.df-ambient__light {
+  position:absolute; inset:-25%; opacity:.9;
+  background:
+    radial-gradient(ellipse 23% 37% at var(--scene-pointer-x) var(--scene-pointer-y),var(--scene-a),transparent 89%),
+    radial-gradient(ellipse 43% 44% at 75% 18%,var(--scene-b),transparent 78%),
+    radial-gradient(ellipse 37% 46% at 13% 88%,var(--scene-a),transparent 83%);
+  transform:translate3d(var(--scene-shift-x-light,0px),var(--scene-travel-light,0px),0);
+}
+.df-ambient__geometry {
+  position:absolute; width:118%; height:120%; left:-9%; top:-10%;
+  color:var(--scene-ink); overflow:visible;
+  transform:translate3d(calc(var(--scene-shift-x) + var(--scene-interaction-x,0px)),
+    calc(var(--scene-travel-geometry,0px) + var(--scene-shift-y) + var(--scene-interaction-y,0px)),0);
+  will-change:transform;
+}
+.df-ambient__organic,.df-ambient__technical,.df-ambient__streaks {
+  stroke-width:1.2; vector-effect:non-scaling-stroke; stroke-linecap:round;
+  opacity:0; transform-origin:50% 50%;
+}
+.df-ambient__organic { opacity:.27; }
+.df-ambient__technical { opacity:.14; }
+.df-ambient__streaks { opacity:.16; }
+.df-ambient__mesh {
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(105deg,transparent 0,transparent 44px,currentColor 44.5px,transparent 45px);
+  opacity:.035;
+  transform:translate3d(var(--scene-shift-x-mesh,0px),var(--scene-travel-mesh,0px),0);
+}
+.df-ambient__veil {
+  position:absolute;inset:0; background:linear-gradient(90deg,rgba(250,252,247,.78) 0%,transparent 60%,rgba(250,252,247,.2) 100%);
+}
+.df-ambient--games .df-ambient__light {opacity:.43;filter:blur(13px)}
+.df-ambient--games .df-ambient__veil {background:linear-gradient(90deg,#101115d9,transparent 72%,#10111540)}
+.df-ambient--games .df-ambient__geometry {filter:drop-shadow(0 0 9px #df557c48)}
+.df-ambient--contour .df-ambient__organic {opacity:.30}
+.df-ambient--contour .df-ambient__technical {opacity:.08}
+.df-ambient--contour .df-ambient__streaks {opacity:0}
+.df-ambient--lattice .df-ambient__technical {opacity:.34}
+.df-ambient--lattice .df-ambient__organic {opacity:.09}
+.df-ambient--lattice .df-ambient__streaks {opacity:0}
+.df-ambient--wave .df-ambient__organic {opacity:.15}
+.df-ambient--wave .df-ambient__technical {opacity:0}
+.df-ambient--wave .df-ambient__streaks {opacity:.38}
+.df-ambient--cinematic .df-ambient__technical {opacity:.16}
+.df-ambient--cinematic .df-ambient__organic {opacity:.12}
+.df-ambient--cinematic .df-ambient__streaks {opacity:.26}
+.df-ambient--signal .df-ambient__technical {opacity:.30}
+.df-ambient--signal .df-ambient__organic {opacity:.05}
+.df-ambient--signal .df-ambient__streaks {opacity:.09}
+.df-ambient--horizon .df-ambient__streaks {opacity:.37}
+.df-ambient--horizon .df-ambient__organic {opacity:.09}
+.df-ambient--horizon .df-ambient__technical {opacity:.08}
+/* A moving organic-to-technical blend, not unrelated hard section changes. */
+@media (prefers-reduced-motion:no-preference) {
+  .df-ambient__organic {animation:df-ambient-organic 21s ease-in-out infinite alternate}
+  .df-ambient__technical {animation:df-ambient-technical 24s ease-in-out infinite alternate}
+  .df-ambient__streaks {animation:df-ambient-streaks 18s ease-in-out infinite alternate}
+  .df-ambient__light {animation:df-ambient-glow 19s ease-in-out infinite alternate}
+  @keyframes df-ambient-organic {0%{transform:translateY(15px) skewX(-2deg)}100%{transform:translateY(-30px) skewX(3deg)}}
+  @keyframes df-ambient-technical {0%{transform:translateX(-14px) scale(1.01)}100%{transform:translateX(27px) scale(.98)}}
+  @keyframes df-ambient-streaks {0%{transform:translateX(-48px) translateY(9px)}100%{transform:translateX(45px) translateY(-15px)}}
+  @keyframes df-ambient-glow {0%{filter:hue-rotate(0deg);opacity:.60}100%{filter:hue-rotate(-8deg);opacity:.95}}
+}
+/* Section-specific treatment builds a coherent progression without motion everywhere. */
+.web-site .web-hero.df-has-ambient {background:#f3f8f1}
+.web-site .web-home-care.df-has-ambient {background:#e4f0e7}
+.web-site .web-home-care .df-ambient__veil {background:linear-gradient(90deg,#e4f0e7a6,transparent 70%)}
+.web-site .web-cta .df-ambient__art {opacity:.31}
+.web-site .web-cta.df-has-ambient .df-ambient__veil {background:#16544355}
+.web-site .web-cta.df-has-ambient .df-ambient__light {opacity:.14}
+.web-site .web-process-scene.df-has-ambient {background:linear-gradient(150deg,#f0f7f0,#f8faf6)}
+.web-site .web-process-scene .df-ambient__art {opacity:.40}
+.web-site .web-projects-lead.df-has-ambient {padding-inline:clamp(16px,3vw,45px);border-radius:0 0 26px 26px}
+.web-site .web-demo-page.df-has-ambient > .df-ambient > .df-ambient__art {height:min(710px,55%);inset:0 0 auto;}
+.web-site .web-demo-page.df-has-ambient .df-ambient__light {opacity:.56}
+.web-site .web-about-lead.df-has-ambient {border-radius:0 0 22px 22px}
+.games-site .hero.df-has-ambient {background:radial-gradient(ellipse at 70% 25%,#39212e,#111216 72%);border-radius:0 0 19px 19px;padding-inline:clamp(16px,2.8vw,36px)}
+.games-site .games-feature-scene.df-has-ambient,.games-site .games-cta-scene.df-has-ambient {border-radius:18px}
+.games-site .games-feature-scene .df-ambient__light {opacity:.35}
+.games-site .games-cta-scene .df-ambient__streaks {opacity:.43}
+.games-site .games-page-scene.df-has-ambient > .df-ambient > .df-ambient__art {height:min(750px,70%);inset:0 0 auto}
+.games-site .games-page-scene.df-has-ambient {padding-inline:clamp(16px,2vw,34px)}
+/* Motion is decorative; foreground content must stay crisp and readable. */
+@media(max-width:700px) {
+  .df-ambient__geometry {width:185%;left:-42%;opacity:.64}
+  .df-ambient__light {opacity:.43;filter:blur(20px)}
+  .df-ambient__mesh {display:none}
+  .web-site .web-demo-page.df-has-ambient > .df-ambient > .df-ambient__art,.games-site .games-page-scene.df-has-ambient > .df-ambient > .df-ambient__art {height:480px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .df-ambient * {animation:none!important;transition:none!important;transform:none!important}
+  .df-ambient__geometry {opacity:.33}
+  .df-ambient__light {opacity:.35}
+}
+
+.df-ambient__interaction { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.df-ambient__art { position:absolute; inset:0; overflow:hidden; }
+.web-site .web-cta .df-ambient__interaction { filter:brightness(2.25); }
+@media(prefers-reduced-motion:reduce) { .df-ambient__interaction { display:none; } }
+.df-has-ambient--interaction-only { overflow:visible; }
+.df-has-ambient--interaction-only > .df-ambient { inset-block:-35px; }
+
+@media (prefers-reduced-motion:no-preference) {
+  [data-ambient-arrived]:not([data-ambient-native-reveal]) {
+    animation:df-surface-arrive .46s cubic-bezier(.18,.68,.27,1) var(--ambient-arrival-delay,0ms) backwards;
+  }
+  @keyframes df-surface-arrive {
+    from { translate:0 10px; }
+    to { translate:0 0; }
+  }
+}

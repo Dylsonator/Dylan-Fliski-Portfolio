@@ -4,6 +4,7 @@ import {
   Gauge, Images, MapPin, SearchCheck, ShieldCheck,
 } from 'lucide-react';
 import { carePlans, extraServices, introEstimateDisclaimer, quotePath, type ExtraServiceId } from './offerings';
+import { AmbientScene } from '../components/AmbientScene';
 import './service-catalog.css';
 
 const serviceIcons = {
@@ -17,18 +18,20 @@ const serviceIcons = {
 
 export function AdditionalWebsiteServices() {
   return (
-    <section className="web-section web-section--tinted web-extras" aria-labelledby="web-extras-heading">
+    <section id="repairs" className="web-section web-section--tinted web-extras df-has-ambient df-has-ambient--interaction-only" aria-labelledby="web-extras-heading">
+      <AmbientScene variant="contour" theme="web" interactionOnly />
       <div className="web-container">
         <div className="web-section-heading">
           <span className="web-eyebrow">02 / OPTIONAL IMPROVEMENTS</span>
           <h2 id="web-extras-heading">Additional Website Services</h2>
-          <p>Need help with an existing website? From faster loading times to easier customer bookings, I offer affordable, targeted improvements without requiring a full website rebuild.</p>
+          <p>Targeted improvements to an existing website, from speed and SEO to contact forms and booking integrations.</p>
+          <Link className="web-extras__repair-link" to={quotePath('website-improvements')}>Something broken? Discuss a website problem <ArrowRight size={15} aria-hidden="true"/></Link>
         </div>
         <div className="web-extra-grid">
           {extraServices.map(service => {
             const Icon = serviceIcons[service.id];
             return (
-              <article className="web-extra-card" key={service.id}>
+              <article data-ambient-surface data-ambient-native-reveal className="web-extra-card" key={service.id}>
                 <div className="web-extra-card__head">
                   <span className="web-extra-card__icon"><Icon size={21} aria-hidden="true" /></span>
                   <span className="web-extra-card__price">£{service.minGBP}–£{service.maxGBP} <small>indicative</small></span>
@@ -52,13 +55,21 @@ export function AdditionalWebsiteServices() {
 
 export function CarePlanTeaser() {
   return (
-    <section className="web-section web-container web-care-teaser" aria-labelledby="web-care-teaser-heading">
-      <div>
-        <span className="web-eyebrow">03 / MONTHLY WEBSITE CARE</span>
-        <h2 id="web-care-teaser-heading">A bit of help after launch.</h2>
-        <p>Choose regular checks or a small monthly editing allowance. Plans start at £15/month and have clear limits — no surprise promises of unlimited support.</p>
+    <section className="web-section web-container web-care-teaser web-care-teaser--expanded df-has-ambient df-has-ambient--interaction-only" aria-labelledby="web-care-teaser-heading">
+      <AmbientScene variant="wave" theme="web" interactionOnly />
+      <div className="web-care-teaser__intro">
+        <span className="web-eyebrow">OPTIONAL MONTHLY CARE</span>
+        <h2 id="web-care-teaser-heading">Keep your website in good shape.</h2>
+        <p>Three clear options for routine checks and small updates. Maintenance is optional, not a requirement of your website package.</p>
+        <Link to="/web/maintenance" className="web-care-teaser__all">Compare full plans <ArrowRight size={16} aria-hidden="true"/></Link>
       </div>
-      <Link to="/web/maintenance" className="web-button web-button--primary">Explore Monthly Website Care <ArrowRight size={17} aria-hidden="true" /></Link>
+      <div className="web-care-teaser__list">
+        {carePlans.map(plan=>(
+          <Link to="/web/maintenance" key={plan.id} data-ambient-surface className="web-care-teaser__plan">
+            <span>{plan.name}</span><strong>£{plan.monthlyGBP}<small>/month</small></strong><ArrowUpRight size={17} aria-hidden="true"/>
+          </Link>
+        ))}
+      </div>
     </section>
   );
 }

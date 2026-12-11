@@ -1,4 +1,9 @@
 import { demoCatalog } from './demoCatalog';
+import { WebShowcase } from './Showcase';
+import { AmbientScene } from '../components/AmbientScene';
+import './design-pass.css';
+import './review-refinements.css';
+import './overhaul.css';
 import { measure } from './measurement';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
@@ -36,7 +41,6 @@ function WebHeader() {
     ['/web/projects', 'Projects'],
     ['/web/demos', 'Demos'],
     ['/web/about', 'About'],
-    ['/web/contact', 'Contact'],
   ] as const;
 
   return (
@@ -102,13 +106,33 @@ function WebFooter() {
 export function WebLayout() {
   const {pathname} = useLocation();
   useEffect(() => { measure('page'); }, [pathname]);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        typeof IntersectionObserver === 'undefined') return;
+    const elements = document.querySelectorAll(
+      '.web-site main .web-section, .web-site main .web-home-offerings, .web-site main .web-home-care, .web-site main .web-steps > article, .web-site main .web-extra-card'
+    );
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('web-is-visible');
+          observer.unobserve(entry.target);
+        }
+      }
+    }, {threshold: 0.08});
+    elements.forEach(element => observer.observe(element));
+    return () => observer.disconnect();
+  }, [pathname]);
   return (
     <div className="web-site" onClick={event=>{
       const link=(event.target as Element).closest<HTMLAnchorElement>('a[href]');
       if (link?.pathname === '/web/contact') measure('quote-click',new URL(link.href).searchParams.get('service') || undefined);
     }}>
+      <a className="df-skip-link" href="#web-main-content">Skip to web content</a>
       <WebHeader />
-      <Outlet />
+      <div key={pathname} className="web-page-outlet" id="web-main-content" tabIndex={-1}>
+        <Outlet />
+      </div>
       <WebFooter />
     </div>
   );
@@ -129,66 +153,51 @@ function SectionIntro({ eyebrow, title, description, id }: {
 export function WebHome() {
   return (
     <main>
-      <section className="web-hero">
+      <section className="web-hero df-has-ambient">
+        <AmbientScene variant="contour" theme="web" />
         <div className="web-container web-hero__layout">
           <div className="web-hero__copy">
-            <span className="web-eyebrow"><span className="web-signal" /> CHELTENHAM-BASED · WORKING ACROSS THE UK</span>
+            <span className="web-eyebrow">CHELTENHAM-BASED · AVAILABLE ACROSS THE UK</span>
             <h1>Small Business Websites.<br /><em>Clear Prices.</em><br />Built Around You.</h1>
-            <p>Custom websites and practical improvements for businesses across the UK. Designed around your brand, your customers and your goals — optimised for desktop, tablet and mobile.</p>
+            <p>Individual website designs and improvements for UK businesses, built around your customers and made to work across desktop and mobile.</p>
             <div className="web-actions">
               <Link className="web-button web-button--primary" to="/web/contact">Get a Free Quote <ArrowUpRight size={18} aria-hidden="true" /></Link>
-              <Link className="web-button web-button--outline" to="/web/services">View Services & Pricing <ArrowRight size={17} aria-hidden="true" /></Link>
+              <Link className="web-button web-button--outline" to="/web/services">Services & Pricing <ArrowRight size={17} aria-hidden="true" /></Link>
             </div>
-            <div className="web-hero__micro"><CheckCircle2 size={17} aria-hidden="true" /> Explore a <Link to="/web/services#starter">new website from £149</Link> or <Link to="/web/services#refresh">refresh one page from £79</Link>.</div>
           </div>
-          <div className="web-hero-visual" aria-hidden="true">
-            <div className="web-hero-visual__orbit" />
-            <div className="web-mock-browser">
-              <div className="web-mock-browser__top"><span /><span /><span /><i>yourbusiness.co.uk</i></div>
-              <div className="web-mock-browser__inside">
-                <div className="web-mock-browser__nav"><strong>YOUR BUSINESS.</strong><span>Home &nbsp;&nbsp; Services &nbsp;&nbsp; Contact</span></div>
-                <div className="web-mock-browser__content"><span>BUILT AROUND YOUR CUSTOMERS</span><b>Make the right<br />first impression.</b><i>Simple, clear, and easy to use.</i><div className="web-mock-browser__cta">Get in touch <ArrowUpRight size={12} /></div></div>
-                <div className="web-mock-browser__cards"><div /><div /><div /></div>
-              </div>
-            </div>
-            <div className="web-mock-phone"><div className="web-mock-phone__notch" /><div className="web-mock-phone__hero" /><div className="web-mock-phone__bar" /><div className="web-mock-phone__bar short" /><div className="web-mock-phone__button" /><div className="web-mock-phone__tiles"><i /><i /></div></div>
-            <div className="web-hero-visual__caption">RESPONSIVE BY DESIGN <MonitorSmartphone size={16} aria-hidden="true" /></div>
-          </div>
+          <WebShowcase />
         </div>
       </section>
-
-      <section className="web-section web-container">
-        <SectionIntro eyebrow="01 / WHAT I BUILD" title="The right website for where you are." description="Whether you're starting from scratch or your current site needs work, I'll keep the process straightforward." />
-        <div className="web-benefit-grid">
-          <article className="web-benefit"><span><LayoutTemplate aria-hidden="true" /></span><h3>Explore design ideas</h3><p>Try a working menu, booking flow or gallery in a fictional small-business website.</p><Link to="/web/demos">Explore six concepts →</Link></article>
-          <article className="web-benefit"><span><MonitorSmartphone aria-hidden="true" /></span><h3>Review work I’ve built</h3><p>Explore my two personal portfolio sites and the design decisions behind them.</p><Link to="/web/projects">View case studies →</Link></article>
-          <article className="web-benefit"><span><Wrench aria-hidden="true" /></span><h3>Help with existing sites</h3><p>Triage a broken layout or enquiry form, or arrange regular care.</p><Link to="/web/services#repairs">Explore repairs →</Link> · <Link to="/web/maintenance">Monthly care</Link></article>
+      <section className="web-section web-container web-home-offerings df-has-ambient df-has-ambient--interaction-only" aria-labelledby="web-home-offerings-title">
+        <AmbientScene variant="contour" theme="web" interactionOnly />
+        <div className="web-home-offerings__lead">
+          <span className="web-eyebrow">WHAT I CAN HELP WITH</span>
+          <h2 id="web-home-offerings-title">Websites built around <em>your business.</em></h2>
+        </div>
+        <div className="web-home-offerings__grid">
+          <Link to="/web/services" data-ambient-surface className="web-home-offerings__item"><span>NEW WEBSITES</span><h3>From £149</h3><p>One-page, three-page and five-page websites.</p><strong>Compare packages <ArrowUpRight size={16} aria-hidden="true"/></strong></Link>
+          <Link to="/web/services#repairs" data-ambient-surface className="web-home-offerings__item"><span>IMPROVEMENTS</span><h3>Refresh from £79</h3><p>Improve an existing page or request targeted fixes.</p><strong>Explore services <ArrowUpRight size={16} aria-hidden="true"/></strong></Link>
+          <Link to="/web/demos" data-ambient-surface className="web-home-offerings__item"><span>INTERACTIVE EXAMPLES</span><h3>Explore six demos</h3><p>Try fictional business websites I've designed and built.</p><strong>Browse demos <ArrowUpRight size={16} aria-hidden="true"/></strong></Link>
         </div>
       </section>
-
-      <section className="web-section web-section--tinted">
-        <div className="web-container web-home-pricing">
-          <div>
-            <span className="web-eyebrow">02 / INTRODUCTORY PRICES</span>
-            <h2>Start small.<br /><em>Look professional.</em></h2>
-            <p>Refresh one existing page from <strong>£79</strong> or launch a new one-page website from <strong>£149</strong>.</p>
-            <Link className="web-button web-button--primary" to="/web/services">Explore Packages <ArrowRight size={17} aria-hidden="true" /></Link>
+      <section className="web-home-care df-has-ambient" aria-labelledby="web-home-care-title">
+        <AmbientScene variant="lattice" theme="web" />
+        <div className="web-container web-home-care__layout">
+          <div className="web-home-care__intro">
+            <span className="web-eyebrow">OPTIONAL MONTHLY WEBSITE CARE</span>
+            <h2 id="web-home-care-title">Support after <em>launch.</em></h2>
+            <p>Regular checks and optional editing time, without an ongoing commitment being required for your website build.</p>
+            <Link to="/web/maintenance">Compare care plans <ArrowRight size={16} aria-hidden="true"/></Link>
           </div>
-          <div className="web-price-stack" aria-label="Available starting packages">
-            {websitePackages.map(p => <Link to={`/web/services#${p.id}`} key={p.id}><span>{p.name}</span><strong>£{p.priceGBP}</strong><ArrowUpRight size={18} aria-hidden="true" /></Link>)}
+          <div className="web-home-care__plans">
+            {carePlans.map(plan=>(
+              <Link to="/web/maintenance" key={plan.id} data-ambient-surface className="web-home-care__plan">
+                <span>{plan.name}</span>
+                <strong>£{plan.monthlyGBP}<small>/month</small></strong>
+                <ArrowUpRight size={19} aria-hidden="true"/>
+              </Link>
+            ))}
           </div>
-        </div>
-      </section>
-
-      <section className="web-section web-container web-home-local">
-        <div>
-          <span className="web-eyebrow">CHELTENHAM ROOTS · UK-WIDE PROJECTS</span>
-          <h2>Local roots.<br /><em>Nationwide reach.</em></h2>
-          <p>I work with independent businesses across the UK, helping them build a stronger online presence through custom websites and improvements. Whether you're just down the road or on the other side of the country, the process is equally straightforward.</p>
-        </div>
-        <div className="web-reach-panel" aria-label="Where I work">
-          <div className="web-reach-panel__item"><MapPin size={26} aria-hidden="true" /><div><strong>Based in Cheltenham</strong><span>Local businesses are always welcome.</span></div></div>
-          <div className="web-reach-panel__item"><Globe2 size={26} aria-hidden="true" /><div><strong>Available across the UK</strong><span>Remote discussions, a written scope, a working preview and consolidated feedback before approval and handover.</span></div></div>
         </div>
       </section>
       <CallToAction />
@@ -197,10 +206,11 @@ export function WebHome() {
 }
 
 function CallToAction() {
-  return <section className="web-section web-cta"><div className="web-container web-cta__inner"><div><h2>Ready to discuss your website?</h2><p>Share your idea and get a personalised, no-obligation quote.</p></div><Link className="web-button web-button--light" to="/web/contact">Get a Free Quote <ArrowUpRight size={19} aria-hidden="true" /></Link></div></section>;
+  return <section className="web-section web-cta df-has-ambient"><AmbientScene variant="wave" theme="web" /><div className="web-container web-cta__inner"><div><h2>Ready to discuss your website?</h2><p>Share your idea and get a personalised, no-obligation quote.</p></div><Link className="web-button web-button--light" to="/web/contact">Get a Free Quote <ArrowUpRight size={19} aria-hidden="true" /></Link></div></section>;
 }
 
 export function WebServices() {
+  const [expandedPackage, setExpandedPackage] = useState<string | null>(null);
   return (
     <main>
       <section className="web-page-lead web-container">
@@ -208,77 +218,102 @@ export function WebServices() {
         <h1>Websites without<br /><em>the agency price tag.</em></h1>
         <p>Choose a fixed-scope website package, targeted improvements for an existing site or optional monthly care. All prices are introductory and clearly scoped.</p>
       </section>
-      <section className="web-section web-container web-pricing-section" aria-label="Website packages">
+      <section className="web-section web-container web-pricing-section df-has-ambient df-has-ambient--interaction-only" aria-label="Website packages">
+        <AmbientScene variant="lattice" theme="web" interactionOnly />
         <div className="web-pricing-grid">
           {websitePackages.map(pkg => (
-            <article id={pkg.id} className={`web-package${pkg.featured ? ' web-package--featured' : ''}`} key={pkg.id}>
+            <article data-ambient-surface id={pkg.id} className={`web-package${pkg.featured ? ' web-package--featured' : ''}${expandedPackage===pkg.id?' is-expanded':''}`} key={pkg.id}>
               {pkg.featured && <div className="web-package__tag">POPULAR STARTING POINT</div>}
               <div className="web-package__label">INTRODUCTORY RATE</div>
               <h2>{pkg.name}</h2>
               <p>{pkg.description}</p>
               <div className="web-package__price">£{pkg.priceGBP}<span> / project</span></div>
-              <ul>{pkg.deliverables.map(item => <li key={item}><Check size={16} aria-hidden="true" />{item}</li>)}</ul>
-              <p>Indicative build time: approximately {({refresh:2,starter:4,'small-business':7,complete:14} as Record<string,number>)[pkg.id]} days.</p>
-              <Link to={'/web/demos#'+({refresh:'trades',starter:'hospitality','small-business':'consultancy',complete:'retail'} as Record<string,string>)[pkg.id]}>Explore a working example</Link>
+              <ul className="web-package__short-list">{pkg.deliverables.slice(0,2).map(item => <li key={item}><Check size={16} aria-hidden="true" />{item}</li>)}</ul>
               <div className="web-package__revisions"><CheckCircle2 size={17} aria-hidden="true" /> {pkg.revisions}</div>
-              <Link className={`web-button ${pkg.featured ? 'web-button--primary' : 'web-button--outline'}`} to={quotePath(pkg.id)}>Ask About This Package <ArrowUpRight size={17} aria-hidden="true" /></Link>
+              <button className="web-package__expand-trigger" type="button" aria-expanded={expandedPackage===pkg.id}
+                aria-controls={'package-details-'+pkg.id}
+                onClick={()=>setExpandedPackage(previous=>previous===pkg.id?null:pkg.id)}>
+                What's included <ChevronRight size={17} aria-hidden="true"/>
+              </button>
+              <Link className={`web-button ${pkg.featured?'web-button--primary':'web-button--outline'} web-package__front-cta`} to={quotePath(pkg.id)}>Ask About This Package <ArrowUpRight size={17} aria-hidden="true"/></Link>
+              <div data-ambient-expansion id={'package-details-'+pkg.id} className="web-package__reveal">
+                <span className="web-eyebrow">PACKAGE BREAKDOWN</span>
+                <h3>{pkg.name}</h3>
+                <strong className="web-package__reveal-price">£{pkg.priceGBP} <small>one-off</small></strong>
+                <ul>{pkg.deliverables.map(item=><li key={item}><Check size={16} aria-hidden="true"/>{item}</li>)}</ul>
+                <p><strong>{pkg.revisions}</strong> · Indicative build time: {({refresh:2,starter:4,'small-business':7,complete:14} as Record<string,number>)[pkg.id]} days after the agreed start.</p>
+                <p>Hosting, domain fees and extra functionality are separate. Work begins after your agreed scope and the initial 50% payment; final 50% follows preview approval, before handover.</p>
+                <Link to={'/web/demos#'+({refresh:'trades',starter:'hospitality','small-business':'consultancy',complete:'retail'} as Record<string,string>)[pkg.id]}>See a fictional website example <ArrowUpRight size={15} aria-hidden="true"/></Link>
+                <div className="web-package__reveal-actions">
+                  <button type="button" onClick={()=>setExpandedPackage(null)}>Close details</button>
+                  <Link to={quotePath(pkg.id)}>Enquire <ArrowUpRight size={16} aria-hidden="true"/></Link>
+                </div>
+              </div>
             </article>
-          ))}
-        </div>
+          ))}        </div>
         <details className="web-reference"><summary>What will my first year cost?</summary><p>Your one-time build fee covers the agreed package. You own the domain name and hosting account and pay those providers separately. Add any booking subscriptions, paid tools and optional monthly care you choose. Extra functionality is quoted before work begins.</p></details>
         <div className="web-pricing-fine-print"><ShieldCheck size={23} aria-hidden="true" /><div><strong>What's included — and what's not</strong><p>These are limited introductory rates. Hosting, domain registration, premium plugins, ecommerce, advanced booking systems and third-party subscription costs are not included. Scope and any extra costs will be agreed before work starts. Basic SEO means on-page setup, not a promise of search rankings or customers.</p></div></div>
       </section>
-      <section id="repairs" className="web-section web-container"><h2>Something broken on your site?</h2><p>Send the affected page URL, what went wrong, your platform if known and any deadline. For sites built elsewhere, suitability depends on the implementation and available permissions. I’ll confirm availability, feasibility, timing and cost after assessment. Keep passwords out of the enquiry.</p><Link className="web-button web-button--outline" to={quotePath('website-improvements')}>Discuss a website problem</Link></section>
       <AdditionalWebsiteServices />
       <CarePlanTeaser />
-      <section className="web-section web-section--tinted" aria-labelledby="web-process-heading">
+      <section className="web-section web-section--tinted web-process-scene df-has-ambient" aria-labelledby="web-process-heading">
+        <AmbientScene variant="lattice" theme="web" />
         <div className="web-container">
           <SectionIntro id="web-process-heading" eyebrow="HOW IT WORKS" title="Your website, from first idea to launch." description="You help shape the design. We agree on the scope and costs before work begins." />
           <div className="web-steps">
-            <article><span>01</span><h3>Tell me about your business</h3><p>Complete a requirements questionnaire and, if useful, arrange a discovery call.</p></article>
-            <article><span>02</span><h3>Shape your design</h3><p>Bring example sites, colours, branding, images or layout ideas. No design in mind? I'll help you explore options.</p></article>
-            <article><span>03</span><h3>Agree the proposal</h3><p>We agree on pages, features, timeline, revisions and price in writing. After signing, the initial 50% is due before work starts.</p></article>
-            <article><span>04</span><h3>Design and development</h3><p>I build your agreed design with usability, accessibility, performance and responsive layouts in mind.</p></article>
-            <article><span>05</span><h3>Preview and refine</h3><p>Review a working preview and request included revisions within the agreed 21-day period. The final 50% is due after approval, before handover.</p></article>
-            <article><span>06</span><h3>Launch and ongoing care</h3><p>Receive the agreed files and launch help, with a 90-day bug-fix period and optional monthly care. Your domain and hosting remain yours.</p></article>
+            <article data-ambient-surface data-ambient-native-reveal><span>01</span><h3>Tell me about your business</h3><p>Complete a requirements questionnaire and, if useful, arrange a discovery call.</p></article>
+            <article data-ambient-surface data-ambient-native-reveal><span>02</span><h3>Shape your design</h3><p>Bring example sites, colours, branding, images or layout ideas. No design in mind? I'll help you explore options.</p></article>
+            <article data-ambient-surface data-ambient-native-reveal><span>03</span><h3>Agree the proposal</h3><p>We agree on pages, features, timeline, revisions and price in writing. After signing, the initial 50% is due before work starts.</p></article>
+            <article data-ambient-surface data-ambient-native-reveal><span>04</span><h3>Design and development</h3><p>I build your agreed design with usability, accessibility, performance and responsive layouts in mind.</p></article>
+            <article data-ambient-surface data-ambient-native-reveal><span>05</span><h3>Preview and refine</h3><p>Review a working preview and request included revisions within the agreed 21-day period. The final 50% is due after approval, before handover.</p></article>
+            <article data-ambient-surface data-ambient-native-reveal><span>06</span><h3>Launch and ongoing care</h3><p>Receive the agreed files and launch help, with a 90-day bug-fix period and optional monthly care. Your domain and hosting remain yours.</p></article>
           </div>
           <div className="web-process-faq" aria-label="Common project questions">
-            <details><summary>When could my site launch?</summary><p>The package durations are estimates from an agreed start. Availability, content, feedback, integrations and complexity affect timing. We agree the schedule in your proposal.</p></details>
-            <details><summary>Can I update the site myself?</summary><p>We agree editing access and handover instructions for your platform. With an editor you can usually update text and images. A custom-coded page may need developer help. Optional care covers small changes within your plan.</p></details>
-            <details><summary>Can I display products or take payments?</summary><p>A catalogue can present product information and enquiries. Checkout, payment processing and stock management require separate scoping. Tell me about future shop plans before we choose a platform.</p></details>
-            <details><summary>What does basic SEO cover?</summary><p>Page titles, descriptions, meaningful headings, indexable pages and appropriate image descriptions. Local SEO Setup also looks at service areas and local business information. Google Business Profile assistance is a separate option.</p></details>
-            <details><summary>What if I don't have a logo or a finished design?</summary><p>That's fine. Share any examples or ideas you have and I can suggest a direction. You provide your preferred imagery and branding where available; we can agree on simple alternatives if needed.</p></details>
-            <details><summary>When are payments and revisions due?</summary><p>The initial 50% is paid after approving the quote and contract, before development begins. You review a preview and request the revisions included in your package. The remaining 50% is due after preview approval and before delivery.</p></details>
-            <details><summary>Who owns hosting and what happens after launch?</summary><p>You own your domain and hosting. The 90-day bug-fix period starts at launch, or 30 days after handover if the site has yet to launch, with optional monthly maintenance for ongoing changes. Third-party subscriptions are priced separately.</p></details>
+            <details data-ambient-surface><summary>When could my site launch?</summary><p>The package durations are estimates from an agreed start. Availability, content, feedback, integrations and complexity affect timing. We agree the schedule in your proposal.</p></details>
+            <details data-ambient-surface><summary>Can I update the site myself?</summary><p>We agree editing access and handover instructions for your platform. With an editor you can usually update text and images. A custom-coded page may need developer help. Optional care covers small changes within your plan.</p></details>
+            <details data-ambient-surface><summary>Can I display products or take payments?</summary><p>A catalogue can present product information and enquiries. Checkout, payment processing and stock management require separate scoping. Tell me about future shop plans before we choose a platform.</p></details>
+            <details data-ambient-surface><summary>What does basic SEO cover?</summary><p>Page titles, descriptions, meaningful headings, indexable pages and appropriate image descriptions. Local SEO Setup also looks at service areas and local business information. Google Business Profile assistance is a separate option.</p></details>
+            <details data-ambient-surface><summary>What if I don't have a logo or a finished design?</summary><p>That's fine. Share any examples or ideas you have and I can suggest a direction. You provide your preferred imagery and branding where available; we can agree on simple alternatives if needed.</p></details>
+            <details data-ambient-surface><summary>When are payments and revisions due?</summary><p>The initial 50% is paid after approving the quote and contract, before development begins. You review a preview and request the revisions included in your package. The remaining 50% is due after preview approval and before delivery.</p></details>
+            <details data-ambient-surface><summary>Who owns hosting and what happens after launch?</summary><p>You own your domain and hosting. The 90-day bug-fix period starts at launch, or 30 days after handover if the site has yet to launch, with optional monthly maintenance for ongoing changes. Third-party subscriptions are priced separately.</p></details>
           </div>
         </div>
       </section>
-      <section className="web-section web-container web-platform-section"><SectionIntro eyebrow="ALSO AVAILABLE" title="Find me on freelance platforms." /><div className="web-platforms">{freelanceProfiles.filter(p => p.url).map(p => <a key={p.name} target="_blank" rel="noopener noreferrer" href={p.url!}><Globe2 size={20} aria-hidden="true" /><span><strong>{p.name}</strong><small>{p.description}</small></span><ExternalLink size={19} aria-hidden="true" /></a>)}<Link to="/web/contact"><Mail size={20} aria-hidden="true" /><span><strong>Contact directly</strong><small>Tell me about your project</small></span><ArrowRight size={19} aria-hidden="true" /></Link></div></section>
       <CallToAction />
     </main>
   );
 }
 
 export function WebProjects() {
+  const [expanded,setExpanded] = useState<string|null>(null);
   return (
     <main>
-      <section className="web-page-lead web-container">
-        <span className="web-eyebrow">WEB DEVELOPMENT / REAL WORK</span>
-        <h1>Websites I've<br /><em>built.</em></h1>
-        <p>Two websites you can explore right now: my Games Programming portfolio and this Web Development portfolio. They're distinct sections of the same website, built and maintained by me.</p>
+      <section className="web-page-lead web-container web-projects-lead df-has-ambient">
+        <AmbientScene variant="wave" theme="web" />
+        <span className="web-eyebrow">PERSONAL PORTFOLIO PROJECTS</span>
+        <h1>Websites I've <em>built.</em></h1>
+        <p>Two distinct portfolios within one codebase. Explore the designs, the decisions behind them, and the working websites.</p>
       </section>
-      <section className="web-section web-container web-projects-section" aria-label="Website projects">
-        <SectionIntro eyebrow="SELF-INITIATED PROJECTS" title="Explore the websites." description="Two real website experiences I designed and built, each with a live demo and a detailed breakdown of the work." />
-        <div className="web-project-grid">
-          {publishedWebProjects.map(project => (
-            <article key={project.slug} className="web-project-card">
-              {project.coverImage && <img src={project.coverImage} alt={`${project.title} actual website screenshot`} width={1365} height={900} loading="lazy" decoding="async" />}
-              <span>{project.sector} · {project.type === 'Client' ? 'CLIENT PROJECT' : 'PERSONAL PROJECT'}</span>
-              <h3>{project.title}</h3>
+      <section className="web-section web-container web-projects-section df-has-ambient df-has-ambient--interaction-only" aria-label="Website projects">
+        <AmbientScene variant="wave" theme="web" interactionOnly />
+        <div className="web-project-grid web-project-grid--interactive">
+          {publishedWebProjects.map(project=>(
+            <article data-ambient-surface key={project.slug} className={`web-project-card${expanded===project.slug?' is-expanded':''}`}>
+              {project.coverImage && <Link className="web-project-card__image-link" viewTransition style={{viewTransitionName: `web-project-${project.slug}`}} to={`/web/projects/${project.slug}`}>
+                <img src={project.coverImage} alt={`${project.title} real website screenshot`} width={1365} height={900} loading="lazy" decoding="async"/>
+                <span className="web-project-card__image-action">Explore case study <ArrowUpRight size={18} aria-hidden="true"/></span>
+              </Link>}
+              <span>PERSONAL PORTFOLIO</span>
+              <h2>{project.title}</h2>
               <p>{project.summary}</p>
               <div className="web-project-card__actions">
-                <Link to={`/web/projects/${project.slug}`}>Read case study <ArrowUpRight size={17} aria-hidden="true" /></Link>
-                {project.publishedUrl && <a href={project.publishedUrl} target="_blank" rel="noopener noreferrer">Visit live website <ExternalLink size={16} aria-hidden="true" /></a>}
+                <Link to={`/web/projects/${project.slug}`}>Read case study <ArrowUpRight size={17} aria-hidden="true"/></Link>
+                {project.publishedUrl && <a href={project.publishedUrl} target="_blank" rel="noopener noreferrer">Visit live website <ExternalLink size={16} aria-hidden="true"/></a>}
+                <button type="button" className="web-project-card__preview-toggle"
+                  aria-pressed={expanded===project.slug}
+                  onClick={()=>setExpanded(old=>old===project.slug?null:project.slug)}>
+                  {expanded===project.slug?'Reduce preview':'Expand preview'} <ChevronRight size={17} aria-hidden="true"/>
+                </button>
               </div>
             </article>
           ))}
@@ -292,6 +327,16 @@ export function WebProjects() {
 export function WebProjectDetail() {
   const { slug } = useParams();
   const project = publishedWebProjects.find(p => p.slug === slug);
+  const [activeFeature, setActiveFeature] = useState(0);
+  const [expandedImage, setExpandedImage] = useState<{ src: string; alt: string } | null>(null);
+  const imageDialogRef = useRef<HTMLDialogElement>(null);
+  useEffect(() => setActiveFeature(0), [slug]);
+  useEffect(() => {
+    const dialog = imageDialogRef.current;
+    if (!dialog) return;
+    if (expandedImage && !dialog.open) dialog.showModal();
+    if (!expandedImage && dialog.open) dialog.close();
+  }, [expandedImage]);
 
   if (!project) {
     return <main className="web-section web-container web-project-notfound">
@@ -304,12 +349,17 @@ export function WebProjectDetail() {
 
   return (
     <main className="web-container web-case-study">
-      <Link className="web-back-link" to="/web/projects"><ArrowLeft size={17} aria-hidden="true" /> Back to web projects</Link>
+      <Link className="web-back-link" viewTransition to="/web/projects"><ArrowLeft size={17} aria-hidden="true" /> Back to web projects</Link>
       <span className="web-eyebrow">{project.sector} · {project.type === 'Client' ? 'CLIENT PROJECT' : 'PERSONAL PROJECT'}</span>
       <h1>{project.title}</h1>
       <p className="web-case-study__lead">{project.summary}</p>
       {project.coverImage && (
-        <img className="web-case-study__cover" src={project.coverImage} alt={`Screenshot of ${project.title}`} width={1365} height={900} />
+        <button type="button" className="web-case-study__image-button web-case-study__cover-button"
+          style={{viewTransitionName: `web-project-${project.slug}`}}
+          onClick={() => setExpandedImage({ src: project.coverImage!, alt: `Screenshot of ${project.title}` })}>
+          <img className="web-case-study__cover" src={project.coverImage} alt={`Screenshot of ${project.title}`} width={1365} height={900} />
+          <span className="web-case-study__zoom-label">Enlarge screenshot <ExternalLink size={16} aria-hidden="true" /></span>
+        </button>
       )}
       <div className="web-case-study__columns">
         <article>
@@ -328,29 +378,60 @@ export function WebProjectDetail() {
         </aside>
       </div>
       {!!project.walkthrough?.length && (
-        <section className="web-section web-case-study__walkthrough" aria-label="Website features and implementation">
-          <SectionIntro eyebrow="BEHIND THE WEBSITE" title="What I built and why." description="Three real screenshots from this website build, with the purpose and implementation of each section." />
-          <div className="web-case-study__feature-list">
-            {project.walkthrough.map((section, index) => (
-              <article className="web-case-study__feature" key={section.image}>
-                <figure>
-                  <img src={section.image} alt={section.alt} width={1365} height={900} loading="lazy" decoding="async" />
-                  <figcaption>Real website capture · {section.title}</figcaption>
-                </figure>
-                <div className="web-case-study__feature-copy">
-                  <span className="web-eyebrow">{String(index + 1).padStart(2, '0')} / {String(project.walkthrough?.length ?? 0).padStart(2, '0')}</span>
-                  <h3>{section.title}</h3>
-                  <dl>
-                    <div><dt>What it is</dt><dd>{section.what}</dd></div>
-                    <div><dt>Why it's there</dt><dd>{section.why}</dd></div>
-                    <div><dt>How I built it</dt><dd>{section.how}</dd></div>
-                  </dl>
-                </div>
-              </article>
-            ))}
+        <section className="web-section web-case-study__explorer" aria-label="Interactive website feature breakdown">
+          <SectionIntro eyebrow="BEHIND THE WEBSITE" title="Explore the decisions behind the design." description="Select a real screenshot to see what I made, why it belongs on the page, and how it was built." />
+          <div className="web-case-study__explorer-layout">
+            <div className="web-case-study__feature-tabs" role="group" aria-label="Choose a website feature">
+              {project.walkthrough.map((section, index) => (
+                <button key={section.image} type="button"
+                  className={index === activeFeature ? 'is-active' : ''}
+                  aria-pressed={index === activeFeature}
+                  aria-controls="web-active-feature"
+                  onClick={() => setActiveFeature(index)}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <strong>{section.title}</strong>
+                  <ArrowUpRight size={17} aria-hidden="true" />
+                </button>
+              ))}
+              <p>Real screenshots from the same dual-portfolio codebase. These are my personal websites, not commercial client commissions.</p>
+            </div>
+            <div id="web-active-feature" className="web-case-study__active-feature">
+              {project.walkthrough.map((section, index) => index === activeFeature && (
+                <article key={section.image} aria-label={section.title+' implementation details'}>
+                  <figure>
+                    <button type="button" className="web-case-study__image-button"
+                      onClick={() => setExpandedImage({ src: section.image, alt: section.alt })}>
+                      <img src={section.image} alt={section.alt} width={1365} height={900} loading="lazy" decoding="async" />
+                      <span className="web-case-study__zoom-label">Enlarge screenshot <ExternalLink size={16} aria-hidden="true" /></span>
+                    </button>
+                    <figcaption>Real website capture · {section.title}</figcaption>
+                  </figure>
+                  <div className="web-case-study__active-copy">
+                    <span className="web-eyebrow">{String(index + 1).padStart(2,'0')} / {String(project.walkthrough?.length ?? 0).padStart(2,'0')}</span>
+                    <h3>{section.title}</h3>
+                    <dl>
+                      <div><dt>What it is</dt><dd>{section.what}</dd></div>
+                      <div><dt>Why it's there</dt><dd>{section.why}</dd></div>
+                      <div><dt>How I built it</dt><dd>{section.how}</dd></div>
+                    </dl>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
       )}
+      <dialog ref={imageDialogRef} className="web-case-study__image-dialog" aria-label="Enlarged website screenshot"
+        onClose={() => setExpandedImage(null)}
+        onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
+        {expandedImage && (
+          <div className="web-case-study__image-dialog-content">
+            <button type="button" className="web-case-study__image-close" onClick={() => imageDialogRef.current?.close()}
+              aria-label="Close enlarged screenshot"><X size={20} aria-hidden="true" /></button>
+            <img src={expandedImage.src} alt={expandedImage.alt} width={1365} height={900} />
+          </div>
+        )}
+      </dialog>
       {(project.beforeImage || project.afterImage) && (
         <section className="web-section">
           <SectionIntro eyebrow="BEFORE & AFTER" title="The difference." />
@@ -365,7 +446,32 @@ export function WebProjectDetail() {
 }
 
 export function WebAbout() {
-  return <main><section className="web-page-lead web-container"><span className="web-eyebrow">ABOUT / INDEPENDENT DEVELOPER</span><h1>A developer, not<br /><em>an agency.</em></h1><p>I'm Dylan — a Cheltenham-based freelance developer designing and building websites for businesses across the UK with React, TypeScript, JavaScript, HTML and CSS.</p></section><section className="web-section web-container web-about"><div><span className="web-eyebrow">WHY I DO THIS</span><h2>Good websites shouldn't be out of reach.</h2><p>I work with independent businesses locally and across the UK. Whether you need a first website or improvements to an existing one, I focus on clear communication, individual design and a realistic agreed scope.</p><p>My programming background gives me experience with problem-solving, interactive systems and debugging. I'm putting those skills to work in web development too, without pretending I've already got a long list of commercial website clients.</p><Link className="web-button web-button--primary" to="/web/contact">Talk About Your Website <ArrowRight size={17} /></Link></div><aside><span className="web-eyebrow">TOOLKIT</span><h3>What I work with</h3><div className="web-about__skills">{['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Responsive Design', 'Frontend Development', 'Accessibility Basics', 'Git / GitHub', 'Bug Fixing'].map(s => <span key={s}>{s}</span>)}</div><div className="web-about__location"><MapPin size={18} aria-hidden="true" /> Cheltenham-based · working across the UK</div></aside></section><CallToAction /></main>;
+  return <main>
+    <section className="web-page-lead web-container web-about-lead df-has-ambient">
+      <AmbientScene variant="contour" theme="web" />
+      <span className="web-eyebrow">ABOUT / INDEPENDENT WEB DEVELOPER</span>
+      <h1>A developer, not<br/><em>an agency.</em></h1>
+      <p>I'm Dylan, a freelance developer based in Cheltenham. I enjoy gaming, programming and figuring out how things work, especially when I can build something from scratch.</p>
+    </section>
+    <section className="web-section web-container web-about">
+      <div>
+        <span className="web-eyebrow">A LITTLE ABOUT ME</span>
+        <h2>From ideas to something <em>real.</em></h2>
+        <p>What I enjoy most about development is taking an idea, experimenting with different approaches and working through challenges until everything comes together. I like creating things that work well and feel satisfying to use.</p>
+        <p>My background is primarily in game development, having graduated from the University of Gloucestershire with a Games Programming degree. I've worked with Unreal Engine, Unity and C++, building interactive systems and solving technical problems.</p>
+        <p>I'm now applying that experience to web development, combining programming with modern design to create attractive, practical websites that are easy to use.</p>
+        <Link className="web-button web-button--primary" to="/web/contact">Talk About Your Website <ArrowRight size={17} aria-hidden="true"/></Link>
+      </div>
+      <aside>
+        <span className="web-eyebrow">WHAT I WORK WITH</span>
+        <h3>Tools & skills</h3>
+        <div className="web-about__skills">
+          {['React','TypeScript','JavaScript','HTML & CSS','Responsive Design','Git / GitHub'].map(skill=><span key={skill}>{skill}</span>)}
+        </div>
+        <div className="web-about__location"><MapPin size={18} aria-hidden="true"/> Cheltenham · UK-wide website projects</div>
+      </aside>
+    </section>
+  </main>;
 }
 
 const formEnabled = import.meta.env.VITE_WEB_FORM_PROVIDER === 'verified-api';
@@ -484,17 +590,9 @@ export function WebContact() {
         <p>{formEnabled ? 'Send a project brief directly through this form.' : 'This form prepares an email. Review it, then send it from your email app or copy it into webmail.'} You can also email me directly.</p>
       </section>
       <section className="web-section web-container web-contact-layout">
-        <aside className="web-contact-side" aria-label="Contact and next steps">
-          <h2>A straightforward first conversation.</h2>
-          <p>You can contact me directly, or fill in a few project details. You won't need a full design brief to get started.</p>
-          <div className="web-contact-side__item"><Mail size={20} aria-hidden="true" /><div><strong>Direct email</strong><a href={`mailto:${EMAIL}`}>{EMAIL}</a></div></div>
-          <div className="web-contact-side__item"><Globe2 size={20} aria-hidden="true" /><div><strong>Cheltenham-based · UK-wide</strong><span>Cheltenham and remote projects across the UK.</span></div></div>
-          <div className="web-contact-side__next">
-            <strong>What happens after you enquire?</strong>
-            <p>We’ll discuss your goals and design preferences, check feasibility and dates, and agree the package or custom scope in writing. Any work only begins after you've accepted the written proposal.</p>
-          </div>
-          <div className="web-contact-side__links"><Link to="/web/services">View packages and pricing <ArrowUpRight size={15} aria-hidden="true" /></Link><Link to="/web/maintenance">Monthly website care <ArrowUpRight size={15} aria-hidden="true" /></Link></div>
-          <p className="web-contact-side__note">No obligation to book. You keep ownership of your hosting and domain.</p>
+        <aside className="web-contact-side" aria-label="Contact information">
+          <span><Mail size={19} aria-hidden="true"/> Prefer email? <a href={`mailto:${EMAIL}`}>{EMAIL}</a></span>
+          <span><MapPin size={18} aria-hidden="true"/> Based in Cheltenham · working across the UK</span>
         </aside>
         <div className="web-contact-form-wrap">
           {state === 'success' ? (
@@ -512,24 +610,42 @@ export function WebContact() {
                 {demo && <p><strong>Demo reference: {demo.title}</strong><br/>{demo.scope}</p>}
                 <p className="web-honeypot" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabIndex={-1} autoComplete="off" /></label></p>
                 <div className="web-form-two">
-                  <label>Full name *<input name="name" type="text" autoComplete="name" maxLength={120} required placeholder="Your name" /></label>
-                  <label>Business name <span>(optional)</span><input name="business" type="text" autoComplete="organization" maxLength={120} placeholder="Business name" /></label>
+                  <label><span className="web-field-caption">Full name <strong>*</strong></span><input name="name" type="text" autoComplete="name" maxLength={120} required placeholder="Your name"/></label>
+                  <label><span className="web-field-caption">Business name <small>(optional)</small></span><input name="business" type="text" autoComplete="organization" maxLength={120} placeholder="Business name"/></label>
                 </div>
                 <div className="web-form-two">
-                  <label>Email address *<input name="email" type="email" autoComplete="email" maxLength={160} required placeholder="you@business.co.uk" /></label>
-                  <label>Phone number <span>(optional)</span><input name="phone" type="tel" autoComplete="tel" maxLength={40} placeholder="Optional" /></label>
+                  <label><span className="web-field-caption">Email address <strong>*</strong></span><input name="email" type="email" autoComplete="email" maxLength={160} required placeholder="you@business.co.uk"/></label>
+                  <label><span className="web-field-caption">Phone number <small>(optional)</small></span><input name="phone" type="tel" autoComplete="tel" maxLength={40} placeholder="Your phone number"/></label>
                 </div>
-                <label>Existing website <span>(optional)</span><input name="website" type="url" maxLength={260} placeholder="https://..." inputMode="url" /></label>
-                <div className="web-form-two">
-                  <label>What do you need? *<select name="service" value={selectedService} onChange={event => setSelectedService(event.target.value)} required>{serviceChoices.map(choice => <option value={choice.value} key={choice.value}>{choice.name}</option>)}</select></label>
-                  <label>Approximate budget <span>(optional)</span><select name="budget" defaultValue=""><option value="">Prefer not to say</option><option value="under-79">Under £79</option><option value="79-149">£79–£149</option><option value="150-249">£150–£249</option><option value="250-349">£250–£349</option><option value="over-349">Over £349</option><option value="unsure">Unsure / need advice</option></select></label>
-                </div>
-                <div className="web-form-two">
-                  <label>Preferred deadline <span>(optional)</span><input name="deadline" type="date" /></label>
-                  <label>Preferred contact method <span>(optional)</span><select name="contact-method" defaultValue="email"><option value="email">Email</option><option value="phone">Phone (if provided)</option><option value="either">Either</option></select></label>
-                </div>
-                <details className="web-reference"><summary>Add a design reference (optional)</summary><label>Inspiration website<input key={demo?.slug || 'manual'} defaultValue={demo ? 'https://dylanfliski.com/web/examples/'+demo.slug+'/' : ''} name="inspiration" type="url" maxLength={260} placeholder="https://…" /></label><label>What do you like about it?<textarea name="reference-notes" rows={2} maxLength={500} /></label></details>
-                <label>Tell me about your project *<textarea name="description" rows={5} minLength={15} maxLength={3000} required placeholder="What does your business do? What would you like the website to look like or do?" /></label>
+                <label><span className="web-field-caption">What do you need? <strong>*</strong></span>
+                  <select name="service" value={selectedService} onChange={event=>setSelectedService(event.target.value)} required>
+                    {serviceChoices.map(choice=><option value={choice.value} key={choice.value}>{choice.name}</option>)}
+                  </select>
+                </label>
+                <label><span className="web-field-caption">Tell me about your project <strong>*</strong></span>
+                  <textarea name="description" rows={5} minLength={15} maxLength={3000} required placeholder="What does your business do? What would you like the website to look like or do?"/>
+                </label>
+                <details className="web-reference web-contact-optional">
+                  <summary>More project details (optional)</summary>
+                  <div className="web-contact-optional__fields">
+                    <label><span className="web-field-caption">Existing website <small>(optional)</small></span>
+                      <input name="website" type="url" maxLength={260} placeholder="https://…" inputMode="url"/>
+                    </label>
+                    <div className="web-form-two">
+                      <label><span className="web-field-caption">Approximate budget <small>(optional)</small></span>
+                        <select name="budget" defaultValue=""><option value="">Prefer not to say</option><option value="under-79">Under £79</option><option value="79-149">£79–£149</option><option value="150-249">£150–£249</option><option value="250-349">£250–£349</option><option value="over-349">Over £349</option><option value="unsure">Unsure / need advice</option></select>
+                      </label>
+                      <label><span className="web-field-caption">Preferred deadline <small>(optional)</small></span><input name="deadline" type="date"/></label>
+                    </div>
+                    <label><span className="web-field-caption">Preferred contact method <small>(optional)</small></span>
+                      <select name="contact-method" defaultValue="email"><option value="email">Email</option><option value="phone">Phone (if provided)</option><option value="either">Either</option></select>
+                    </label>
+                    <label><span className="web-field-caption">Design reference <small>(optional)</small></span>
+                      <input key={demo?.slug || 'manual'} defaultValue={demo ? 'https://dylanfliski.com/web/examples/'+demo.slug+'/' : ''} name="inspiration" type="url" maxLength={260} placeholder="A website you like"/>
+                    </label>
+                    <label><span className="web-field-caption">What do you like about it? <small>(optional)</small></span><textarea name="reference-notes" rows={2} maxLength={500}/></label>
+                  </div>
+                </details>
                 <label className="web-consent"><input type="checkbox" name="consent" value="yes" required /><span>I agree to be contacted about this enquiry and understand how my details are used. Read the <Link to="/web/privacy">privacy information</Link>. *</span></label>
                 <button className="web-button web-button--primary web-contact-submit" type="submit" disabled={state === 'submitting'}>{state === 'submitting' ? 'Sending…' : formEnabled ? 'Send Enquiry' : 'Prepare Email Enquiry'} <ArrowUpRight size={18} aria-hidden="true" /></button>
                 {!formEnabled && <p className="web-contact-form__help">Your details stay in your browser until you choose to open your email app and send the message. Nothing is submitted automatically.</p>}
