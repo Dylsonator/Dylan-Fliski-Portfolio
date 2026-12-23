@@ -38,7 +38,10 @@ check(web.includes('/images/logo-mark.png') && existsSync(join(root, 'public/ima
 check(!web.includes('OTHER PORTFOLIO') && !web.includes('Switch to Game Development'), 'Web branding and layout stay independent');
 check(!existsSync(join(root, 'src/dual/PortfolioChooser.tsx')), 'Removed old selection page component');
 check(routes.includes('path="/projects/:slug"') && redirects.includes('/projects/:slug /games/projects/:slug 301'), 'Legacy game project redirect');
-check(redirects.includes('/* /index.html 200'), 'SPA fallback configured');
+check(redirects.includes('/* /404.html 404'), 'Unknown routes return the not-found page with HTTP 404');
+for (const path of knownPaths.filter(path => path !== '/')) {
+  check(redirects.includes(path+' '+path+'/index.html 200'), 'Production route document: '+path);
+}
 check(web.includes('publishedWebProjects') && data.includes('clientPermission === true'), 'Client approval gating');
 check(data.includes("slug: 'games-programming-portfolio'") && data.includes("slug: 'web-development-portfolio'"), 'Two real personal website projects are documented');
 check((data.match(/type: 'Personal',/g) || []).length === 2, 'Both website case studies are personal projects, not client commissions');

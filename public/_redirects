@@ -22,5 +22,21 @@
 /web/services/local-seo /web/services/local-seo/index.html 200
 /web/services/speed-optimisation /web/services/speed-optimisation/index.html 200
 
-# React Router handles the new dual-portfolio routes.
-/* /index.html 200
+/games /games/index.html 200
+/games/projects /games/projects/index.html 200
+/games/about /games/about/index.html 200
+/games/contact /games/contact/index.html 200
+/games/projects/the-last-service /games/projects/the-last-service/index.html 200
+/games/projects/twisted-guardians /games/projects/twisted-guardians/index.html 200
+/games/projects/3d-boids /games/projects/3d-boids/index.html 200
+/games/projects/fish-evolution /games/projects/fish-evolution/index.html 200
+/games/projects/easyfoliage /games/projects/easyfoliage/index.html 200
+/games/projects/horror-bus /games/projects/horror-bus/index.html 200
+/games/projects/sightline-command /games/projects/sightline-command/index.html 200
+/games/projects/bound-in-time /games/projects/bound-in-time/index.html 200
+/games/projects/dijkstra-starmap /games/projects/dijkstra-starmap/index.html 200
+/games/projects/multiplayer-menu /games/projects/multiplayer-menu/index.html 200
+/games/projects/character-creator /games/projects/character-creator/index.html 200
+
+# Return a genuine not-found response for unrecognised pages.
+/* /404.html 404

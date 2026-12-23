@@ -1,3 +1,4 @@
+import { routePaths } from './portfolio/routes';
 import { WebDemos } from './web/Demos';
 import React, { useEffect, useRef, useState, useLayoutEffect } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -944,6 +945,18 @@ function App() {
     </BrowserRouter>
   );
 }
+
+// The service detail and privacy pages use the React shell. Leave it
+// with a document navigation when a link goes to the main portfolio.
+document.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  const link = event.target instanceof Element ? event.target.closest('a') : null;
+  if (!link || link.target || link.hasAttribute('download') || link.origin !== location.origin) return;
+  if (routePaths.has(link.pathname.replace(/\/$/, '') || '/')) {
+    event.preventDefault();
+    location.assign(link.href);
+  }
+}, true);
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode><App /></React.StrictMode>

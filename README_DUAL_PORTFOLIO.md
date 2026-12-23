@@ -1,3 +1,15 @@
+# Games and Web portfolios
+
+The public pages now start in `src/portfolio/index.js`. The route map, project display order, comparison controls and navigation are in the same directory. Keep the project content in `src/projects.ts` and use `src/web/data.ts` and `src/web/offerings.ts` for services and prices. The entry in `src/main.tsx` still serves the privacy page, extra service detail pages and the not-found page.
+
+Run `npm ci`, `npm run test:routes`, then `npm run build`. The production build also verifies the generated pages, resource links and demo files. For local review use `npm run preview` and check both `/` and `/web`. Use `npm run dev` for local changes. Vite generates route documents with per-page titles, canonical URLs and social previews. Deploy the resulting `dist` through the normal hosting integration. Keep generated files out of Git.
+
+Before publishing, test the Games archive and its six public repositories, returning with Back, both mobile menus, the Pit Lane slider and the two expanded case study comparisons. Drag in both directions, scroll vertically on touch and use the arrow keys. Check preselection from pricing and extra service pages, and open a demo with a draft in progress. The public enquiry interface prepares an editable email locally. No submission or API activation is needed for a preview.
+
+## Previous implementation notes
+
+The older React homepage, demo counts and branch-specific browser checks below describe the earlier implementation. Refer to the public route documents and the build checks above for the current release.
+
 # Dylan Fliski — Dual Portfolio Upgrade
 
 **Status:** Draft PR on a feature branch. **Do not merge to `main` or deploy without Dylan's approval.**

@@ -18,7 +18,7 @@ export const websitePackages: readonly WebsitePackage[] = [
     id: 'refresh',
     name: 'Website Refresh',
     priceGBP: 79,
-    description: 'Give one existing page some much-needed attention.',
+    description: 'Update the layout, mobile experience and contact options on one existing page.',
     deliverables: [
       'Improvements to one existing webpage',
       'Layout and presentation adjustments',
@@ -31,7 +31,7 @@ export const websitePackages: readonly WebsitePackage[] = [
     id: 'starter',
     name: 'Starter Website',
     priceGBP: 149,
-    description: 'A straightforward one-page home for your business.',
+    description: 'Introduce your business, explain your services and give customers a way to get in touch.',
     deliverables: [
       'One responsive webpage',
       'Business and service information',

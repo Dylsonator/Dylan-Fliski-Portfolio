@@ -167,8 +167,8 @@ export const projects: Project[] = [
     ],
     "sections": [
       {
-        "heading": "Autonomous marine ecosystem",
-        "text": "I developed a 3D ecosystem where autonomous fish interact with their environment. The simulation explores behaviour and emergent interactions without direct player control.",
+        "heading": "What changes across a run",
+        "text": "Food is only one part of the simulation. A fish has to digest what it eats, survive and reproduce. I can compare the traits of its offspring with the population I started with.",
         "image": "/images/gallery/fish-ecosystem.jpg",
         "caption": "The simulated marine environment and active fish population."
       },
@@ -312,8 +312,8 @@ export const projects: Project[] = [
     ],
     "sections": [
       {
-        "heading": "Shaped boundaries",
-        "text": "The tool places foliage within editable boundaries so artists and level designers can define where objects should appear.",
+        "heading": "Defining the planting area",
+        "text": "A designer can draw the edge of a planting area directly in the scene. That separates the question of where foliage belongs from the choice of which prefabs to place inside it.",
         "image": "/images/gallery/foliage-boundaries.jpg",
         "caption": "Editable foliage generation boundaries in the Unity editor."
       },
@@ -331,11 +331,12 @@ export const projects: Project[] = [
       },
       {
         "heading": "Published editor extension",
-        "text": "EasyFoliage is an editor-only Unity Asset Store package, designed for Unity 2022.3 LTS and Unity 6 with Built-in, URP and HDRP support."
+        "text": "EasyFoliage is an editor-only Unity Asset Store package, designed for Unity 2022.3 LTS and Unity 6 with Built-in, URP and HDRP support.",
+        "caption": ""
       }
     ],
     "source": "Wix project page and Games Programmer CV",
-    "role": "Solo Unity editor-tool developer"
+    "role": "Solo developer · Published on the Unity Asset Store"
   },
   {
     "slug": "horror-bus",
@@ -361,9 +362,9 @@ export const projects: Project[] = [
     ],
     "sections": [
       {
-        "heading": "Horror at the depot",
-        "text": "Horror Bus is a prototype built around noticing anomalies and investigating unusual passengers and environmental changes. The project is currently on hold.",
-        "image": "/images/gallery/horror-bus/depot-road.jpg",
+        "heading": "What gives a passenger away?",
+        "text": "A conversation gives the player a second source of information. They can compare a passenger’s answers with what they can see before deciding whether something is wrong.",
+        "image": "/portfolio/3f62c6bffba243.png",
         "caption": "The depot and foggy road establish the nighttime setting.",
         "smallMedia": true
       },
@@ -376,21 +377,21 @@ export const projects: Project[] = [
       {
         "heading": "Questioning and interaction",
         "text": "The prototype includes on-screen questions and passenger interactions to support examining people during the journey.",
-        "image": "/images/gallery/horror-bus/passenger-dialogue.jpg",
+        "image": "/portfolio/ca6824339c3de6.png",
         "caption": "Passenger questioning and interaction options.",
         "smallMedia": true
       },
       {
         "heading": "Identity and inspection interface",
         "text": "I prototyped a visual inspection interface for comparing information and deciding whether something appears suspicious.",
-        "image": "/images/gallery/horror-bus/identity-station.jpg",
+        "image": "/portfolio/183eef7baa96ae.png",
         "caption": "An identity-check screen from the prototype.",
         "smallMedia": true
       },
       {
         "heading": "Prototype availability",
-        "text": "The public prototype can be played through Itch.io. I am keeping its source code private while the project may be developed further.",
-        "image": "/images/gallery/horror-bus/questions.jpg",
+        "text": "You can play the prototype on itch.io. Development is currently on hold.",
+        "image": "/portfolio/c8cb38c6b7d750.png",
         "caption": "Inspection and questioning controls in the prototype.",
         "smallMedia": true
       }
@@ -455,29 +456,29 @@ export const projects: Project[] = [
     ],
     "sections": [
       {
-        "heading": "Turn-based strategy and alternative input",
-        "text": "Sightline Command is a university group project combining turn-based strategy with hand-tracking controls and a dual-monitor setup.",
-        "image": "/images/gallery/sightline/strategy-map.jpg",
+        "heading": "Following the action",
+        "text": "With the game spread across two displays, a player has to connect a physical gesture to an action on the board. The contribution video shows my part of that interaction.",
+        "image": "/portfolio/0b032e72fdc398.png",
         "caption": "The tactical map and turn-based interaction view.",
         "smallMedia": true
       },
       {
         "heading": "Enemy encounters",
         "text": "The playable game includes a range of opponents. These screenshots show two different enemy designs from the project.",
-        "image": "/images/gallery/sightline/creature.jpg",
+        "image": "/portfolio/b2bae021c30dea.png",
         "caption": "A creature encountered in the game.",
         "smallMedia": true
       },
       {
         "heading": "Combat and presentation",
         "text": "Enemy units are presented in 3D alongside the wider tactical systems and interfaces used by the team.",
-        "image": "/images/gallery/sightline/mech.jpg",
+        "image": "/portfolio/5e7e007c871166.png",
         "caption": "A mechanical enemy from Sightline Command.",
         "smallMedia": true
       },
       {
         "heading": "Team project and exhibition",
-        "text": "Sightline Command was invited to showcase at Game-X. The video demonstrations below show the game and my individual contributions.",
+        "text": "Sightline Command was invited to showcase at Game-X. The video demonstrations above show the game and my individual contributions.",
         "image": "/images/sightline-command-cover.jpg",
         "caption": "Original Sightline Command title artwork."
       }
@@ -534,26 +535,27 @@ export const projects: Project[] = [
     ],
     "sections": [
       {
-        "heading": "Co-op sci-fi horde shooter",
-        "text": "Bound in Time is a university team game released on Steam. Two players play as a cyborg and a samurai, defending environments against waves of enemies.",
-        "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3716810/a0e9923a4b5061b0203f2d4ab40545dc1c3b732c/ss_a0e9923a4b5061b0203f2d4ab40545dc1c3b732c.1920x1080.jpg?t=1758823382",
-        "caption": "Official Steam gameplay screenshot showing the split-screen co-op action."
+        "heading": "Reading a crowded fight",
+        "text": "Two players can use different abilities while enemies are closing in. In the effects demonstration, look at where each effect starts and how far it spreads across the fight.",
+        "image": "/portfolio/4abbcea595df8c.jpg",
+        "caption": "Bound in Time • split-screen co-op"
       },
       {
         "heading": "Character abilities and teamwork",
         "text": "The game uses character-specific abilities and co-operative mechanics, with upgrade choices as players progress. This image comes from the public Steam game listing.",
-        "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3716810/a0e9923a4b5061b0203f2d4ab40545dc1c3b732c/ss_a0e9923a4b5061b0203f2d4ab40545dc1c3b732c.1920x1080.jpg?t=1758823382",
-        "caption": "Steam gameplay screenshot showing both players and their ability interface."
+        "image": "/portfolio/5eca1ab08ea671.jpg",
+        "caption": "Two players fighting in the courtyard"
       },
       {
         "heading": "Visual effects contribution",
-        "text": "The VFX demonstration linked below focuses on work from my contribution to this university team project."
+        "text": "The VFX demonstration linked above focuses on work from my contribution to this university team project.",
+        "image": "/portfolio/1786b5233e89f4.jpg",
+        "caption": "Blue energy effect during combat"
       },
       {
         "heading": "Gameplay trailer and release",
         "text": "Watch the official gameplay trailer and see additional footage and screenshots on the public Steam page.",
-        "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3716810/52a3bdf6c5bb74aec27392d0f59d26a103a29336/header.jpg?t=1758823382",
-        "caption": "Official Bound in Time Steam artwork."
+        "caption": ""
       }
     ],
     "source": "Wix project page",
@@ -591,15 +593,16 @@ export const projects: Project[] = [
     ],
     "sections": [
       {
-        "heading": "Shortest-path navigation",
-        "text": "I implemented a star-map navigation demonstration using Dijkstra’s algorithm in C#. It explores graph-based route calculation.",
-        "image": "https://static.wixstatic.com/media/220016_f8114ca538e74c6e906f79a8ee1805e7~mv2.png",
-        "caption": "C# star-map pathfinding demonstration.",
+        "heading": "Why the cheapest route wins",
+        "text": "Select C above. Going straight from A costs 5. Travelling via B costs 2 + 2, so the cheaper route takes an extra hop. The example uses illustrative weights.",
+        "image": "/portfolio/758aa986c6c87b.png",
+        "caption": "StarMap navigation and route controls",
         "smallMedia": false
       },
       {
         "heading": "Algorithm demonstration",
-        "text": "The video below shows the navigation behaviour in action."
+        "text": "The route display highlights the links in the cheapest path. Try a different destination, then compare the total cost with the sum of the highlighted links.",
+        "caption": ""
       }
     ],
     "source": "Wix project page",
@@ -633,16 +636,17 @@ export const projects: Project[] = [
     ],
     "sections": [
       {
-        "heading": "Menus and multiplayer flow",
-        "text": "This Unreal Engine Blueprint project demonstrates a main-menu workflow and multiplayer networking functions.",
-        "image": "https://static.wixstatic.com/media/220016_de610a37a04843c9bc4b3e303f7f7932~mv2.png",
-        "caption": "Unreal Blueprint menu and networking prototype.",
+        "heading": "From the menu to a session",
+        "text": "The menu sits on a computer screen in the scene. Its numbered choices separate hosting a game from joining one. Expand the screenshot to see how the monitor fits into the room.",
+        "image": "/portfolio/e02e251bf1deae.png",
+        "caption": "Multiplayer menu inside the game world",
         "smallMedia": false
       },
       {
         "heading": "Blueprint implementation",
-        "text": "The linked walkthrough shows the interface and network-related functionality in use.",
-        "smallMedia": true
+        "text": "Open the demonstration to follow the menu into the multiplayer workflow. My part of the project was the main menu and its interface.",
+        "smallMedia": true,
+        "caption": ""
       }
     ],
     "source": "Wix project page",
@@ -679,15 +683,16 @@ export const projects: Project[] = [
     ],
     "sections": [
       {
-        "heading": "Original Blueprint prototype",
-        "text": "The original university character creator uses a Blueprint-driven interface to swap modular character meshes. The image and demonstration show that original prototype, preserved for a before-and-after comparison.",
-        "image": "https://static.wixstatic.com/media/220016_26ea127c25524f58acf18f1ff42fb2c3~mv2.png",
-        "caption": "Character customisation interface.",
+        "heading": "What the original interface does",
+        "text": "The original Blueprint interface lets you swap one mesh at a time. The preview shows the result on the character, so you can check each choice alongside the parts already selected.",
+        "image": "/portfolio/690b2549d6f29a.png",
+        "caption": "Character creator and customisation controls",
         "smallMedia": false
       },
       {
         "heading": "C++ refactor in progress",
-        "text": "The remaster introduces a reusable character-customisation component and a generated catalogue of meshes and preview images, reducing the manual data setup in the original Blueprint workflow. The next stage is the new UMG interface and connecting the catalogue to the finished customisation flow."
+        "text": "The remaster introduces a reusable character-customisation component and a generated catalogue of meshes and preview images, reducing the manual data setup in the original Blueprint workflow. The next stage is the new UMG interface and connecting the catalogue to the finished customisation flow.",
+        "caption": ""
       }
     ],
     "source": "Original university project · 2026 C++ remaster in progress",
@@ -761,7 +766,8 @@ export const projects: Project[] = [
       },
       {
         "heading": "Why I wanted to remaster it",
-        "text": "The interesting part of this project is being able to compare what I built for university with what I would build now. I kept the original demonstration alongside a new gameplay recording rather than presenting the remaster as an entirely new project. It gave me a chance to revisit C++ simulation architecture, debugging, optimisation and tool usability in one place."
+        "text": "The interesting part of this project is being able to compare what I built for university with what I would build now. I kept the original demonstration alongside a new gameplay recording rather than presenting the remaster as an entirely new project. It gave me a chance to revisit C++ simulation architecture, debugging, optimisation and tool usability in one place.",
+        "caption": ""
       }
     ],
     "videos": [

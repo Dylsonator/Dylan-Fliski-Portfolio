@@ -40,7 +40,7 @@ const META: Record<string, PageMeta> = {
     title: 'Web Development Work | Dylan Fliski',
     description: 'Explore two real portfolio websites built by Dylan Fliski: a Games Programming portfolio and a Web Development services site, with live demos, screenshots and project breakdowns.',
   },
-  '/web/demos': { title: 'Interactive Website Concepts | Dylan Fliski', description: 'Explore six fictional business websites and try their working interfaces.' },
+  '/web/demos': { title: 'Interactive Website Concepts | Dylan Fliski', description: 'Try ten fictional business websites, including a salon booking system, a garage diary, a takeaway menu and a cabin availability checker.' },
   '/web/about': {
     title: 'About Dylan Fliski | Independent UK Web Developer',
     description: 'Meet Dylan, a Cheltenham-based independent web developer creating custom, responsive websites for businesses across the UK.',
